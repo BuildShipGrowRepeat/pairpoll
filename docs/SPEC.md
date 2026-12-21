@@ -21,6 +21,7 @@ Meet the requirement as simply as possible. No speculative abstractions, no conf
 - No voter comments, no custom branding, no other voting formats.
 - Abuse limits: invisible Cloudflare Turnstile check on sign-in and when a voter starts; caps per account; one run per browser per poll; a voter cap per poll; files and data deleted automatically after 30 days; the creator sees each voter (name, time) and can delete any entry.
 - Hosting on Cloudflare. Media in R2.
+- Six languages: English, Spanish, German, Russian, Polish, Ukrainian. Public pages have one address per language (`/es/…`, English slugs), linked by a menu and never redirected automatically. Private pages keep one address and follow the saved choice, then the browser. A creator's own words are never translated. Terms, Privacy, docs and owner pages stay English.
 - Organic search and AI-assistant visibility are a main goal. Launch page set: home, 13 use pages, 6 "free alternative to" pages, 7 guides, agent docs, About.
 - About page names Vladimir Terekhov, Attract Group, and his other projects (getkira.com, viralix.video, milltrue.com) in one short line.
 - Positioning: "a free poll for images and videos, ranked head to head". Not only for ads. Avoid the words "bracket", "tier list" and "rate my photos" as positioning.

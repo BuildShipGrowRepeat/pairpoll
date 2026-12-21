@@ -54,7 +54,7 @@ export const pl = {
   homeLetPeoplePickTwoAtATime: "Pokaż je parami i daj ludziom wybrać.",
   homeAFreePollForImagesAndVideos2: "Darmowa ankieta z obrazami lub filmami. Prześlij od 2 do 16 plików i wyślij jeden link. Głosujący wybierają lepszą opcję z każdej pary, aż będzie jasne, co podoba im się najbardziej.",
   homeCreateAFreePoll: "Utwórz darmową ankietę",
-  homeTryTheSamplePoll: "Wypróbuj przykładową ankietę",
+  homeTryTheSamplePoll: "Wypróbuj przykład",
   homeFreeAndOpenSourceVotersDonT: "Za darmo i open source. Głosujący nie zakładają konta.",
   homeHowItWorks: "Jak to działa",
   homeChoosingFromAFullGridIsHard: "Trudno wybrać jedną opcję, gdy widać wszystkie naraz. Łatwiej wybrać jedną z dwóch, dlatego pokazujemy tylko dwie opcje naraz.",

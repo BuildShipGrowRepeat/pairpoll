@@ -1,7 +1,7 @@
 ---
 seoTitle: "Verpackungsdesign testen, mit deinen Kunden | Pairpoll"
 description: "Verpackungsdesign kostenlos testen, bevor du druckst: 2 bis 16 Designs hochladen, einen Link schicken und deine Kunden immer das bessere von zwei wählen lassen."
-title: "Teste dein Verpackungsdesign mit deiner Kundschaft"
+title: "Teste deine Verpackung mit deiner Kundschaft"
 name: "Verpackungen"
 blurb: "Wähle zwischen Verpackungsdesigns, bevor du druckst."
 lead: "Lade 2 bis 16 Verpackungsdesigns hoch und schick einen Link an deine Kunden, die Leser deines Newsletters oder deine Kontakte im Handel. Jede Person sieht immer zwei auf einmal und wählt das bessere, bis ihre Top-Liste feststeht. Du siehst, welches Design insgesamt vorn liegt."

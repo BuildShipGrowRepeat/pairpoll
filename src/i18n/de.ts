@@ -345,7 +345,7 @@ export const de = {
   editorQuestion: "Frage",
   editorVotersSeeItAboveEveryPair: "Sie steht beim Abstimmen über jedem Paar.",
   // Input placeholder.
-  editorWhichThumbnailWouldYouClick: "Auf welches Thumbnail würdest du klicken?",
+  editorWhichThumbnailWouldYouClick: "Welches Thumbnail klickst du an?",
   editorPeopleCompare: "Verglichen werden",
   editorImages: "Bilder",
   editorVideos: "Videos",

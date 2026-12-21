@@ -51,7 +51,7 @@ export const es = {
   // Page title.
   homeFreeImageAndVideoPollRankedHead: "Encuesta con imágenes o videos, gratis y por pares | Pairpoll",
   homeTooManyGoodOptions: "¿Demasiadas opciones buenas?",
-  homeLetPeoplePickTwoAtATime: "Muéstralas por pares y deja que la gente elija",
+  homeLetPeoplePickTwoAtATime: "Muéstralas por pares y deja que la gente elija.",
   homeAFreePollForImagesAndVideos2: "Crea una encuesta gratis. Sube de 2 a 16 imágenes o videos y envía un enlace. Cada persona elige la mejor opción de cada par hasta definir sus favoritas.",
   homeCreateAFreePoll: "Crear encuesta gratis",
   homeTryTheSamplePoll: "Probar un ejemplo",

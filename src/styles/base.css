@@ -306,6 +306,14 @@ pre {
   border-bottom-color: var(--line);
 }
 
+/* Longer words in the translations: hyphenate them on phones so that every column fits. */
+@media (max-width: 39.99rem) {
+  :root:not(:lang(en)) .prose :is(th, td) {
+    hyphens: auto;
+    hyphenate-limit-chars: 8;
+  }
+}
+
 .prose hr {
   border: 0;
   border-top: 2px solid var(--well);

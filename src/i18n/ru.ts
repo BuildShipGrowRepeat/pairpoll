@@ -534,11 +534,11 @@ export const ru = {
   usePictureAssistant: "Ассистент",
   usePictureUploadLink: "Ссылка на загрузку",
   // Rank label in the agent illustration.
-  usePictureFirst: "Первое место",
+  usePictureFirst: "Первое",
   // Rank label in the agent illustration.
-  usePictureSecond: "Второе место",
+  usePictureSecond: "Второе",
   // Rank label in the agent illustration.
-  usePictureThird: "Третье место",
+  usePictureThird: "Третье",
   usePictureKnockout: "Турнир на выбывание",
   usePicture16Items: "16 вариантов",
   usePicture15PicksForTop1: "15 сравнений для топ-1",
