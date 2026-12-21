@@ -1,19 +1,22 @@
 ---
-import { getCollection } from "astro:content";
+import { messagesFor } from "../../i18n";
+import { localizedEntries, entrySlug } from "../../i18n/public";
 import Marketing from "../../layouts/Marketing.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import LinkList from "../../components/LinkList.astro";
 import CtaBand from "../../components/CtaBand.astro";
 
-const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+const t = messagesFor(Astro.locals.language);
+
+const guides = (await localizedEntries("guides", Astro.locals.language)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Marketing
-  title="Guides to image polls and pairwise ranking | Pairpoll"
-  description="Short guides on voting in pairs: how pairwise ranking works, how many voters you need, how to test ads before you spend, and preference vs A/B tests."
+  title={t("guidesIndexGuidesToImagePollsAndPairwiseRanking")}
+  description={t("guidesIndexShortGuidesOnVotingInPairsHow")}
 >
   <div class="wrap">
-    <PageIntro title="Guides" lead="Short answers to the questions that come up when you rank images or videos with real people." />
-    <LinkList columns={2} items={guides.map((guide) => ({ href: `/guides/${guide.id}`, name: guide.data.title, blurb: guide.data.blurb }))} />
+    <PageIntro title={t("guidesIndexGuides")} lead={t("guidesIndexShortAnswersToTheQuestionsThatCome")} />
+    <LinkList columns={2} items={guides.map((guide) => ({ href: `/guides/${entrySlug(guide)}`, name: guide.data.title, blurb: guide.data.blurb }))} />
   </div>
   <div class="spacer"></div>
   <CtaBand />

@@ -1,10 +1,13 @@
 ---
+import { messagesFor } from "../../../../i18n";
 import { env } from "cloudflare:workers";
 import Voter from "../../../../layouts/Voter.astro";
 import VoterApp from "../../../../components/voter/VoterApp.astro";
 import { authenticateSession } from "../../../../server/auth";
 import { ServerError } from "../../../../server/errors";
 import { getPoll, publicItemView } from "../../../../server/polls";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -37,6 +40,6 @@ const preview = {
   }),
 };
 ---
-<Voter title={`Preview: ${poll.question}`}>
+<Voter title={t("previewPreviewQuestion", { question: poll.question })}>
   <VoterApp poll={preview} previewBack={`/app/polls/${id}`} />
 </Voter>

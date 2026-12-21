@@ -9,10 +9,10 @@ import EmptyState from "../components/EmptyState.astro";
 import DuelCard from "../components/DuelCard.astro";
 import RankingList from "../components/RankingList.astro";
 import Sticker from "../components/Sticker.astro";
-import { demoSets } from "../components/demo/sets";
+import { localizedDemo } from "../components/demo/sets";
 
 // Component preview for builders and review. Served at /design by `astro dev` only (see astro.config.mjs).
-const art = demoSets.thumbnails.items;
+const art = localizedDemo("thumbnails", "en").items;
 ---
 <Marketing title="Design system | Pairpoll" description="Pairpoll components." noindex>
   <div class="wrap preview">

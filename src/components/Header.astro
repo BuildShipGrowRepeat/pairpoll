@@ -1,25 +1,29 @@
 ---
+import { englishPath } from "../i18n/language";
+import { messagesFor } from "../i18n";
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+
+const t = messagesFor(Astro.locals.language);
 
 interface Props {
   signedIn?: boolean;
 }
 const { signedIn = false } = Astro.props;
-const account = signedIn ? { href: "/app", label: "Your polls" } : { href: "/signin", label: "Sign in" };
+const account = signedIn ? { href: "/app", label: t("headerYourPolls") } : { href: "/signin", label: t("headerSignIn") };
 
 const links = [
-  { href: "/for", label: "Uses" },
-  { href: "/guides", label: "Guides" },
-  { href: "/docs", label: "Docs" },
+  { href: "/for", label: t("headerUses") },
+  { href: "/guides", label: t("headerGuides") },
+  { href: "/docs", label: t("headerDocs") },
 ];
-const path = Astro.url.pathname;
+const path = Astro.locals.language === "en" ? Astro.url.pathname : englishPath(Astro.url.pathname);
 const current = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 <header class="site-header">
   <div class="wrap site-header-row">
     <Logo />
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" aria-label={t("headerMain")}>
       <ul>
         {
           links.map((link) => (
@@ -34,9 +38,9 @@ const current = (href: string) => path === href || path.startsWith(`${href}/`);
       </ul>
     </nav>
     <ThemeToggle />
-    <a class="btn btn--primary btn--sm" href="/app/new">Create a poll</a>
+    <a class="btn btn--primary btn--sm" href="/app/new">{t("headerCreateAPoll")}</a>
     <details class="site-menu">
-      <summary aria-label="Menu">
+      <summary aria-label={t("headerMenu")}>
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 8h16M4 16h16"></path>
         </svg>

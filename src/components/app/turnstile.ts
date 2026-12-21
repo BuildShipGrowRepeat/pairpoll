@@ -1,3 +1,6 @@
+import { browserLanguage, browserMessages } from "../../i18n/browser";
+
+const t = browserMessages();
 // Invisible Cloudflare Turnstile check. The widget is rendered once and run on submit,
 // so every submission gets a fresh single-use token.
 interface TurnstileApi {
@@ -12,7 +15,7 @@ declare global {
   }
 }
 
-const FAILED = "The security check did not load. Reload the page and try again.";
+const FAILED = t("turnstileTheSecurityCheckDidNotLoadReload");
 let script: Promise<TurnstileApi> | null = null;
 
 function load(): Promise<TurnstileApi> {
@@ -38,13 +41,14 @@ export function createCheck(container: HTMLElement, sitekey: string, action: str
     const current = pending;
     pending = null;
     if (token) current?.resolve(token);
-    else current?.reject(new Error("The security check failed. Try again."));
+    else current?.reject(new Error(t("turnstileTheSecurityCheckFailedTryAgain")));
   };
 
   const ready = load().then((turnstile) => {
     widget = turnstile.render(container, {
       sitekey,
       action,
+      language: browserLanguage(),
       execution: "execute",
       appearance: "interaction-only",
       callback: (token: string) => settle(token),

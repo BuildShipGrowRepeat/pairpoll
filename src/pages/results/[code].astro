@@ -1,10 +1,13 @@
 ---
+import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import Voter from "../../layouts/Voter.astro";
 import { ServerError } from "../../server/errors";
 import { getSharedResults } from "../../server/results";
 import "../../styles/app.css";
 import "../../styles/voter.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -20,14 +23,13 @@ if (!results) Astro.response.status = 404;
 // A voter's top list is never longer than the poll, so neither are the points.
 const topSize = Math.min(results?.topSize ?? 1, results?.items.length ?? 1);
 const best = Math.max(1, ...(results?.ranking.map((entry) => entry.points) ?? []));
-const plural = (count: number, one: string) => `${count} ${count === 1 ? one : `${one}s`}`;
-const items = new Map(results?.items.map((item) => [item.id, item]));
+const items = new Map(results?.items.map((item, index) => [item.id, { ...item, label: t("resultsItemNumber", { number: index + 1 }) }]));
 const media = (id: string) => {
   const item = items.get(id)!;
   return { src: `/api/v1/media/${item.posterId ?? item.mediaId}`, video: results!.kind === "video" && !item.posterId, label: item.label };
 };
 ---
-<Voter title={results ? `Results: ${results.question}` : "Results not found | Pairpoll"}>
+<Voter title={results ? t("sharedResultsResultsQuestion", { question: results.question }) : t("sharedResultsResultsNotFoundPairpoll")}>
   {
     results ? (
       <div class="shared stack">
@@ -35,16 +37,16 @@ const media = (id: string) => {
           <h1 class="shared-title">{results.question}</h1>
           <p class="page-head-meta">
             <span class:list={["badge", results.status === "open" ? "badge--live" : "badge--done"]}>
-              {results.status === "open" ? "Voting open" : "Voting closed"}
+              {results.status === "open" ? t("sharedResultsVotingOpen") : t("sharedResultsVotingClosed")}
             </span>
-            <span>{plural(results.finished, "voter")} finished</span>
+            <span>{t("countVotersFinished", { count: results.finished })}</span>
           </p>
         </header>
 
         <section aria-labelledby="ranking-title">
-          <h2 class="section-title" id="ranking-title">Overall ranking</h2>
+          <h2 class="section-title" id="ranking-title">{t("sharedResultsOverallRanking")}</h2>
           {results.finished === 0 ? (
-            <p class="empty-line">No one has finished voting yet. Check back later.</p>
+            <p class="empty-line">{t("sharedResultsNoOneHasFinishedVotingYetCheck")}</p>
           ) : (
             <ol class="rank">
               {results.ranking.map((entry, index) => {
@@ -60,8 +62,8 @@ const media = (id: string) => {
                       <span class="rank-bar" aria-hidden="true"><i style={`--share: ${(entry.points / best) * 100}%`}></i></span>
                     </span>
                     <span class="rank-meta">
-                      <span class="rank-points">{plural(entry.points, "point")}</span>
-                      {entry.firsts > 0 && plural(entry.firsts, "first place")}
+                      <span class="rank-points">{t("countPoints", { count: entry.points })}</span>
+                      {entry.firsts > 0 && t("countFirstPlaces", { count: entry.firsts })}
                     </span>
                   </li>
                 );
@@ -70,19 +72,19 @@ const media = (id: string) => {
           )}
           {results.finished > 0 && (
             <p class="shared-note">
-              Each voter's top {topSize === 1 ? "pick scores 1 point" : `${topSize} score points: first place ${topSize}, then one less for each place`}.
+              {topSize === 1 ? t("sharedResultsSinglePoint") : t("sharedResultsTopPoints", { count: topSize })}
             </p>
           )}
         </section>
 
         {results.runs && results.runs.length > 0 && (
           <section aria-labelledby="voters-title">
-            <h2 class="section-title" id="voters-title">Voters</h2>
+            <h2 class="section-title" id="voters-title">{t("sharedResultsVoters")}</h2>
             <ul class="voter-list">
               {results.runs.map((run) => (
                 <li class="voter-row">
                   <p class="voter-name">{run.name}</p>
-                  <ol class="voter-top" aria-label={`${run.name}'s top list`}>
+                  <ol class="voter-top" aria-label={t("sharedResultsNameSTopList", { name: run.name })}>
                     {(run.ranking ?? []).map((id, index) => {
                       const item = media(id);
                       return (
@@ -103,8 +105,8 @@ const media = (id: string) => {
       </div>
     ) : (
       <section class="status">
-        <h1>These results aren't shared</h1>
-        <p>The link may be wrong, or the person who made the poll turned the results page off.</p>
+        <h1>{t("sharedResultsTheseResultsArenTShared")}</h1>
+        <p>{t("sharedResultsTheLinkMayBeWrongOrThe")}</p>
       </section>
     )
   }

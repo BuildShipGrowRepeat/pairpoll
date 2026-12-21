@@ -1,18 +1,21 @@
 ---
+import { messagesFor } from "../../i18n";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Marketing from "../../layouts/Marketing.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import PagePicture from "../../components/art/PagePicture.astro";
 
+const t = messagesFor(Astro.locals.language);
+
 export async function getStaticPaths() {
-  const alternatives = await getCollection("alternatives");
+  const alternatives = await getCollection("alternatives", (entry) => !entry.id.includes("/"));
   return alternatives.map((alt) => ({ params: { slug: alt.id }, props: { alt } }));
 }
 
 const { alt } = Astro.props as { alt: CollectionEntry<"alternatives"> };
 const { Content } = await render(alt);
-const checked = alt.data.checked.toLocaleDateString("en-GB", {
+const checked = alt.data.checked.toLocaleDateString(Astro.locals.language === "en" ? "en-GB" : Astro.locals.language, {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -23,19 +26,19 @@ const checked = alt.data.checked.toLocaleDateString("en-GB", {
   <div class="wrap reading-page">
     <PageIntro title={alt.data.title} lead={alt.data.lead}>
       <div class="actions intro-actions">
-        <a class="btn btn--primary btn--lg" href="/app/new">Create a free poll</a>
+        <a class="btn btn--primary btn--lg" href="/app/new">{t("alternativeCreateAFreePoll")}</a>
       </div>
     </PageIntro>
 
     {alt.data.picture && <div class="wide-reading"><PagePicture kind={alt.data.picture} /></div>}
 
     <section aria-labelledby="compare-title" class="compare wide-reading">
-      <h2 id="compare-title">{alt.data.tool} and Pairpoll side by side</h2>
+      <h2 id="compare-title">{t("alternativeComparisonTitle", { tool: alt.data.tool })}</h2>
       <div>
         <table>
           <thead>
             <tr>
-              <th scope="col"><span class="visually-hidden">Topic</span></th>
+              <th scope="col"><span class="visually-hidden">{t("alternativeTopic")}</span></th>
               <th scope="col">{alt.data.tool}</th>
               <th scope="col">Pairpoll</th>
             </tr>
@@ -48,7 +51,7 @@ const checked = alt.data.checked.toLocaleDateString("en-GB", {
                   <td data-label={alt.data.tool}>
                     {row.them}
                     <a class="source" href={row.source} rel="noopener">
-                      Source<span class="visually-hidden">: {alt.data.tool}, {row.topic}</span>
+                      {t("alternativeSource")}<span class="visually-hidden">{t("alternativeSourceDetail", { tool: alt.data.tool, topic: row.topic })}</span>
                     </a>
                   </td>
                   <td data-label="Pairpoll">{row.pairpoll}</td>
@@ -59,8 +62,7 @@ const checked = alt.data.checked.toLocaleDateString("en-GB", {
         </table>
       </div>
       <p class="checked">
-        Facts about {alt.data.tool} checked on {checked} on {alt.data.tool}'s own pages. Plans change, so check the source
-        before you decide.
+        {t("alternativeFactsChecked", { tool: alt.data.tool, date: checked })}
       </p>
     </section>
 

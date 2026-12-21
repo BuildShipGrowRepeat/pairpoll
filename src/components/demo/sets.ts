@@ -1,3 +1,6 @@
+import { messagesFor, type MessageKey } from "../../i18n";
+import type { Language } from "../../i18n/language";
+
 // Sample items for the demo. Original placeholder artwork made for Pairpoll (public/demo).
 export interface DemoItem {
   id: string;
@@ -11,92 +14,98 @@ export interface DemoSet {
   items: DemoItem[];
 }
 
-const art = (id: string, name: string): DemoItem => ({ id, name, src: `/demo/${id}.svg` });
+const art = (id: string, name: MessageKey) => ({ id, name, src: `/demo/${id}.svg` });
 
 export const demoSets = {
   thumbnails: {
-    question: "Which thumbnail would you click?",
+    question: "demoQuestionWhichThumbnailWouldYouClick",
     ratio: "16 / 9",
     items: [
-      art("sunrise-hike", "Sunrise hike"),
-      art("ramen-at-home", "Ramen at home"),
-      art("rocket-launch", "Rocket launch"),
-      art("plant-care", "Plant care"),
-      art("bike-repair", "Bike repair"),
-      art("city-at-night", "City at night"),
+      art("sunrise-hike", "demoItemSunriseHike"),
+      art("ramen-at-home", "demoItemRamenAtHome"),
+      art("rocket-launch", "demoItemRocketLaunch"),
+      art("plant-care", "demoItemPlantCare"),
+      art("bike-repair", "demoItemBikeRepair"),
+      art("city-at-night", "demoItemCityAtNight"),
     ],
   },
   "ad-creatives": {
-    question: "Which ad would make you stop scrolling?",
+    question: "demoQuestionWhichAdWouldMakeYouStopScrolling",
     ratio: "1 / 1",
     items: [
-      art("ad-can-close-up", "Can close-up"),
-      art("ad-bold-headline", "Bold headline"),
-      art("ad-new-badge", "New badge"),
-      art("ad-on-the-beach", "On the beach"),
+      art("ad-can-close-up", "demoItemAdCanCloseUp"),
+      art("ad-bold-headline", "demoItemAdBoldHeadline"),
+      art("ad-new-badge", "demoItemAdNewBadge"),
+      art("ad-on-the-beach", "demoItemAdOnTheBeach"),
     ],
   },
   logos: {
-    question: "Which logo suits a garden shop?",
+    question: "demoQuestionWhichLogoSuitsAGardenShop",
     ratio: "1 / 1",
     items: [
-      art("logo-leaf-mark", "Leaf mark"),
-      art("logo-monogram", "Monogram"),
-      art("logo-round-badge", "Round badge"),
-      art("logo-wordmark", "Wordmark"),
+      art("logo-leaf-mark", "demoItemLogoLeafMark"),
+      art("logo-monogram", "demoItemLogoMonogram"),
+      art("logo-round-badge", "demoItemLogoRoundBadge"),
+      art("logo-wordmark", "demoItemLogoWordmark"),
     ],
   },
   designs: {
-    question: "Which page would you keep reading?",
+    question: "demoQuestionWhichPageWouldYouKeepReading",
     ratio: "4 / 3",
     items: [
-      art("design-split-hero", "Split hero"),
-      art("design-big-photo", "Big photo"),
-      art("design-card-grid", "Card grid"),
-      art("design-centered", "Centered"),
+      art("design-split-hero", "demoItemDesignSplitHero"),
+      art("design-big-photo", "demoItemDesignBigPhoto"),
+      art("design-card-grid", "demoItemDesignCardGrid"),
+      art("design-centered", "demoItemDesignCentered"),
     ],
   },
   photos: {
-    question: "Which photo should go on the wall?",
+    question: "demoQuestionWhichPhotoShouldGoOnTheWall",
     ratio: "3 / 2",
     items: [
-      art("photo-wide-lake", "Wide lake"),
-      art("photo-boat-close-up", "Boat close-up"),
-      art("photo-golden-hour", "Golden hour"),
-      art("photo-from-the-dock", "From the dock"),
+      art("photo-wide-lake", "demoItemPhotoWideLake"),
+      art("photo-boat-close-up", "demoItemPhotoBoatCloseUp"),
+      art("photo-golden-hour", "demoItemPhotoGoldenHour"),
+      art("photo-from-the-dock", "demoItemPhotoFromTheDock"),
     ],
   },
   "product-images": {
-    question: "Which photo would make you open the listing?",
+    question: "demoQuestionWhichPhotoWouldMakeYouOpenTheListing",
     ratio: "1 / 1",
     items: [
-      art("product-white-background", "White background"),
-      art("product-on-a-desk", "On a desk"),
-      art("product-with-coffee", "With coffee"),
-      art("product-from-above", "From above"),
+      art("product-white-background", "demoItemProductWhiteBackground"),
+      art("product-on-a-desk", "demoItemProductOnADesk"),
+      art("product-with-coffee", "demoItemProductWithCoffee"),
+      art("product-from-above", "demoItemProductFromAbove"),
     ],
   },
   "video-cuts": {
-    question: "Which opening makes you want to keep watching?",
+    question: "demoQuestionWhichOpeningMakesYouWantToKeepWatching",
     ratio: "16 / 9",
     items: [
-      art("cut-problem-first", "Problem first"),
-      art("cut-product-first", "Product first"),
-      art("cut-face-first", "Face first"),
-      art("cut-result-first", "Result first"),
+      art("cut-problem-first", "demoItemCutProblemFirst"),
+      art("cut-product-first", "demoItemCutProductFirst"),
+      art("cut-face-first", "demoItemCutFaceFirst"),
+      art("cut-result-first", "demoItemCutResultFirst"),
     ],
   },
   "app-screenshots": {
-    question: "Which first screenshot makes you want the app?",
+    question: "demoQuestionWhichFirstScreenshotMakesYouWantTheApp",
     ratio: "9 / 16",
     items: [
-      art("app-caption-above", "Caption above"),
-      art("app-one-big-feature", "One big feature"),
-      art("app-dark-version", "Dark version"),
-      art("app-plain-screen", "Plain screen"),
+      art("app-caption-above", "demoItemAppCaptionAbove"),
+      art("app-one-big-feature", "demoItemAppOneBigFeature"),
+      art("app-dark-version", "demoItemAppDarkVersion"),
+      art("app-plain-screen", "demoItemAppPlainScreen"),
     ],
   },
-} satisfies Record<string, DemoSet>;
+} satisfies Record<string, { question: MessageKey; ratio: string; items: (DemoItem & { name: MessageKey })[] }>;
 
 export type DemoSetName = keyof typeof demoSets;
 export const demoSetNames = Object.keys(demoSets) as [DemoSetName, ...DemoSetName[]];
+
+export function localizedDemo(set: DemoSetName, language: Language): DemoSet {
+  const t = messagesFor(language);
+  const demo = demoSets[set];
+  return { ...demo, question: t(demo.question), items: demo.items.map((item) => ({ ...item, name: t(item.name) })) };
+}

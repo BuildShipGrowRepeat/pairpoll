@@ -1,7 +1,10 @@
+import { browserMessages } from "../../i18n/browser";
 // Creator results: overall ranking, voters, sharing, export, close and delete, with live refresh.
 import {
-  announce, api, confirmDialog, copyField, dateTime, fromNow, h, plural, thumb, type Poll, type Results,
+  announce, api, confirmDialog, copyField, dateTime, fromNow, h, thumb, type Poll, type Results,
 } from "./client";
+
+const t = browserMessages();
 
 const REFRESH = 5000;
 
@@ -15,7 +18,7 @@ export function mountResults(root: HTMLElement) {
     error.hidden = !message;
   };
 
-  const labels = () => new Map(results.items.map((item, index) => [item.id, item.label || `Item ${index + 1}`]));
+  const labels = () => new Map(results.items.map((item, index) => [item.id, item.label || t("resultsItemNumber", { number: index + 1 })]));
   const itemById = () => new Map(results.items.map((item) => [item.id, item]));
 
   function renderHead() {
@@ -24,16 +27,16 @@ export function mountResults(root: HTMLElement) {
     document.title = `${poll.question} | Pairpoll`;
     const full = poll.status === "open" && poll.admittedCount >= poll.voterCap;
     const badge = poll.status === "closed"
-      ? h("span", { class: "badge badge--done" }, "Closed")
+      ? h("span", { class: "badge badge--done" }, t("resultsClosed"))
       : full
-        ? h("span", { class: "badge badge--warn" }, "Full")
-        : h("span", { class: "badge badge--live" }, "Open");
+        ? h("span", { class: "badge badge--warn" }, t("resultsFull"))
+        : h("span", { class: "badge badge--live" }, t("resultsOpen"));
     const days = Math.max(1, Math.ceil((poll.expiresAt - Date.now()) / 86_400_000));
     $("[data-meta]").replaceChildren(
       badge,
-      h("span", null, `${poll.admittedCount} of ${poll.voterCap} voters`),
-      h("span", null, `${results.finished} finished`),
-      h("span", { title: dateTime(poll.expiresAt) }, `Deleted in ${plural(days, "day")}`),
+      h("span", null, t("resultsCountOfLimitVoters", { count: poll.admittedCount, limit: poll.voterCap })),
+      h("span", null, t("resultsCountFinished", { count: results.finished })),
+      h("span", { title: dateTime(poll.expiresAt) }, t("countDeletedInDays", { count: days })),
     );
   }
 
@@ -41,11 +44,11 @@ export function mountResults(root: HTMLElement) {
     const names = labels();
     const items = itemById();
     $("[data-ranking-note]").textContent = results.finished
-      ? `From ${plural(results.finished, "finished voter")}`
+      ? t("countFinishedVoters", { count: results.finished })
       : "";
     if (!results.finished) {
       $("[data-ranking]").replaceChildren(
-        h("p", { class: "empty-line" }, "No one has finished yet. The ranking appears here as soon as someone does."),
+        h("p", { class: "empty-line" }, t("resultsNoOneHasFinishedYetTheRanking")),
       );
       return;
     }
@@ -76,8 +79,8 @@ export function mountResults(root: HTMLElement) {
             h(
               "span",
               { class: "rank-meta" },
-              h("span", { class: "rank-points" }, plural(entry.points, "point")),
-              entry.firsts ? plural(entry.firsts, "first place") : null,
+              h("span", { class: "rank-points" }, t("countPoints", { count: entry.points })),
+              entry.firsts ? t("countFirstPlaces", { count: entry.firsts }) : null,
             ),
           ),
         ),
@@ -94,10 +97,10 @@ export function mountResults(root: HTMLElement) {
   function renderVoters() {
     const items = itemById();
     const { runs } = results;
-    $("[data-voters-note]").textContent = runs.length ? `${runs.length} started, ${results.finished} finished` : "";
+    $("[data-voters-note]").textContent = runs.length ? t("resultsStartedStartedFinishedFinished", { started: runs.length, finished: results.finished }) : "";
     if (!runs.length) {
       $("[data-voters]").replaceChildren(
-        h("p", { class: "empty-line" }, results.poll.status === "open" ? "No one has started yet. Send the voting link to get votes." : "No one voted."),
+        h("p", { class: "empty-line" }, results.poll.status === "open" ? t("resultsNoOneHasStartedYetSendThe") : t("resultsNoOneVoted")),
       );
       return;
     }
@@ -117,16 +120,16 @@ export function mountResults(root: HTMLElement) {
                 "p",
                 { class: "voter-time", title: dateTime(run.completedAt ?? run.createdAt) },
                 run.ranking
-                  ? h("span", { class: "badge badge--done" }, "Finished")
-                  : h("span", { class: "badge" }, `Pick ${Math.min(run.index + 1, run.total)} of ${run.total}`),
+                  ? h("span", { class: "badge badge--done" }, t("resultsFinished"))
+                  : h("span", { class: "badge" }, t("resultsPickNumberOfTotal", { number: Math.min(run.index + 1, run.total), total: run.total })),
                 " ",
-                run.ranking ? `${fromNow(run.completedAt!)}` : `Started ${fromNow(run.createdAt)}`,
+                run.ranking ? `${fromNow(run.completedAt!)}` : t("resultsStartedTime", { time: fromNow(run.createdAt) }),
               ),
             ),
             run.ranking
               ? h(
                   "ol",
-                  { class: "voter-top", "aria-label": `${run.name}'s top list` },
+                  { class: "voter-top", "aria-label": t("resultsNameSTopList", { name: run.name }) },
                   run.ranking.map((itemId, place) =>
                     h(
                       "li",
@@ -143,11 +146,11 @@ export function mountResults(root: HTMLElement) {
               {
                 type: "button",
                 class: "btn btn--quiet btn--sm",
-                "aria-label": `Remove ${run.name}`,
+                "aria-label": t("resultsRemoveName", { name: run.name }),
                 dataset: { focus: `remove-${run.id}` },
                 onclick: () => removeVoter(run.id, run.name),
               },
-              "Remove",
+              t("resultsRemove"),
             ),
           ),
         ),
@@ -159,10 +162,10 @@ export function mountResults(root: HTMLElement) {
     const { poll } = results;
     const link = `${location.origin}/p/${poll.code}`;
     $("[data-link-block]").replaceChildren(
-      h("h2", null, "Voting link"),
+      h("h2", null, t("resultsVotingLink")),
       poll.status === "open"
-        ? copyField(link, "Voting link")
-        : h("p", null, "Voting is closed. People who open the link see that the poll is closed."),
+        ? copyField(link, t("resultsVotingLink"))
+        : h("p", null, t("resultsVotingIsClosedPeopleWhoOpenThe")),
     );
 
     const shared = poll.shareCode ? `${location.origin}/results/${poll.shareCode}` : null;
@@ -174,25 +177,25 @@ export function mountResults(root: HTMLElement) {
       h(
         "label",
         { class: "switch" },
-        h("span", null, h("span", { class: "check-label" }, "Results page"), h("span", { class: "check-hint" }, "A read-only page with the overall ranking that anyone with the link can see.")),
+        h("span", null, h("span", { class: "check-label" }, t("resultsResultsPage")), h("span", { class: "check-hint" }, t("resultsAReadOnlyPageWithTheOverall"))),
         enabled,
       ),
       ...(shared
         ? [
-            copyField(shared, "Results page link"),
+            copyField(shared, t("resultsResultsPageLink")),
             h(
               "label",
               { class: "check" },
               names,
-              h("span", null, h("span", { class: "check-label" }, "Show voter names"), h("span", { class: "check-hint" }, "Adds each finished voter's name and top list.")),
+              h("span", null, h("span", { class: "check-label" }, t("resultsShowVoterNames")), h("span", { class: "check-hint" }, t("resultsAddsEachFinishedVoterSNameAnd"))),
             ),
           ]
         : []),
     );
 
     $("[data-export]").replaceChildren(
-      h("a", { class: "btn btn--secondary btn--sm", href: `/api/v1/polls/${id}/export?format=csv`, download: "pairpoll-results.csv" }, "Download CSV"),
-      h("a", { class: "btn btn--secondary btn--sm", href: `/api/v1/polls/${id}/export?format=json`, download: "pairpoll-results.json" }, "Download JSON"),
+      h("a", { class: "btn btn--secondary btn--sm", href: `/api/v1/polls/${id}/export?format=csv`, download: "pairpoll-results.csv" }, t("resultsDownloadCSV")),
+      h("a", { class: "btn btn--secondary btn--sm", href: `/api/v1/polls/${id}/export?format=json`, download: "pairpoll-results.json" }, t("resultsDownloadJSON")),
     );
     $("[data-close]").hidden = poll.status !== "open";
   }
@@ -216,7 +219,7 @@ export function mountResults(root: HTMLElement) {
       results = next;
       render();
       if (statusChanged) renderSide();
-      if (newlyFinished > 0) announce(`${plural(newlyFinished, "more voter")} finished.`);
+      if (newlyFinished > 0) announce(t("countMoreVotersFinished", { count: newlyFinished }));
       showError(null);
     } catch (problem) {
       showError((problem as Error).message);
@@ -225,15 +228,15 @@ export function mountResults(root: HTMLElement) {
 
   async function removeVoter(runId: string, name: string) {
     const ok = await confirmDialog({
-      title: `Remove ${name}?`,
-      body: `Their top list is removed from the results. Their place still counts toward the limit of ${results.poll.voterCap} voters.`,
-      confirm: "Remove voter",
+      title: t("resultsRemoveName2", { name: name }),
+      body: t("resultsTheirTopListIsRemovedFromThe", { limit: results.poll.voterCap }),
+      confirm: t("resultsRemoveVoter"),
       danger: true,
     });
     if (!ok) return;
     try {
       await api(`/polls/${id}/runs/${runId}`, "DELETE");
-      announce(`${name} removed.`);
+      announce(t("resultsNameRemoved", { name: name }));
       await refresh();
       $<HTMLElement>("#voters-title").setAttribute("tabindex", "-1");
       $<HTMLElement>("#voters-title").focus();
@@ -248,7 +251,7 @@ export function mountResults(root: HTMLElement) {
       results = { ...results, poll: { ...results.poll, shareCode: poll.shareCode, shareNames: poll.shareNames } };
       renderSide();
       root.querySelector<HTMLElement>(focus)?.focus();
-      announce(enabled ? "Results page is on." : "Results page is off.");
+      announce(enabled ? t("resultsResultsPageIsOn") : t("resultsResultsPageIsOff"));
     } catch (problem) {
       showError((problem as Error).message);
       renderSide();
@@ -257,9 +260,9 @@ export function mountResults(root: HTMLElement) {
 
   $("[data-close]").addEventListener("click", async () => {
     const ok = await confirmDialog({
-      title: "Close this poll?",
-      body: "No one can start or continue voting. Results stay here until the poll is deleted. Closing can't be undone.",
-      confirm: "Close poll",
+      title: t("resultsCloseThisPoll"),
+      body: t("resultsNoOneCanStartOrContinueVoting"),
+      confirm: t("resultsClosePoll"),
     });
     if (!ok) return;
     try {
@@ -267,7 +270,7 @@ export function mountResults(root: HTMLElement) {
       await refresh();
       $<HTMLElement>("[data-question]").setAttribute("tabindex", "-1");
       $<HTMLElement>("[data-question]").focus();
-      announce("The poll is closed.");
+      announce(t("resultsThePollIsClosed"));
     } catch (problem) {
       showError((problem as Error).message);
     }
@@ -275,9 +278,9 @@ export function mountResults(root: HTMLElement) {
 
   $("[data-delete]").addEventListener("click", async () => {
     const ok = await confirmDialog({
-      title: "Delete this poll?",
-      body: "The poll, its files and all votes are deleted. The voting link stops working right away.",
-      confirm: "Delete poll",
+      title: t("resultsDeleteThisPoll"),
+      body: t("resultsThePollItsFilesAndAllVotes"),
+      confirm: t("resultsDeletePoll"),
       danger: true,
     });
     if (!ok) return;

@@ -1,9 +1,12 @@
 ---
+import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
 import { authenticateSession } from "../../server/auth";
 import { ownerAccess } from "../../server/owner";
 import "../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -11,9 +14,9 @@ const auth = await authenticateSession(env.DB, Astro.request);
 if (!auth) return Astro.redirect("/signin?next=/app/account");
 const owner = ownerAccess(auth, env.OWNER_EMAILS);
 ---
-<App title="Account">
+<App title={t("accountAccount")}>
   <div class="page-head">
-    <h1>Account</h1>
+    <h1>{t("accountAccount")}</h1>
   </div>
 
   <div class="notice notice--danger account-error" role="alert" data-error hidden></div>
@@ -21,41 +24,41 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
   <ul class="settings-list account-list">
     <li class="settings-row">
       <div>
-        <h2>Email</h2>
+        <h2>{t("accountEmail")}</h2>
         <p class="account-email">{auth.email}</p>
       </div>
     </li>
     <li class="settings-row">
       <div>
-        <h2>Sign out</h2>
-        <p>Sign out of this browser.</p>
+        <h2>{t("accountSignOut")}</h2>
+        <p>{t("accountSignOutOfThisBrowser")}</p>
       </div>
-      <button class="btn btn--secondary" type="button" data-signout>Sign out</button>
+      <button class="btn btn--secondary" type="button" data-signout>{t("accountSignOut")}</button>
     </li>
     <li class="settings-row">
       <div>
-        <h2>Sign out everywhere</h2>
-        <p>Sign out of every browser, including this one. Your API keys keep working.</p>
+        <h2>{t("accountSignOutEverywhere")}</h2>
+        <p>{t("accountSignOutOfEveryBrowserIncludingThis")}</p>
       </div>
-      <button class="btn btn--secondary" type="button" data-everywhere>Sign out everywhere</button>
+      <button class="btn btn--secondary" type="button" data-everywhere>{t("accountSignOutEverywhere")}</button>
     </li>
     {
       owner && (
         <li class="settings-row">
           <div>
-            <h2>Service owner</h2>
-            <p>Reports, take-downs and blocked accounts.</p>
+            <h2>{t("accountServiceOwner")}</h2>
+            <p>{t("accountReportsTakeDownsAndBlockedAccounts")}</p>
           </div>
-          <a class="btn btn--secondary" href="/app/owner">Open owner page</a>
+          <a class="btn btn--secondary" href="/app/owner">{t("accountOpenOwnerPage")}</a>
         </li>
       )
     }
     <li class="settings-row">
       <div>
-        <h2>Delete account</h2>
-        <p>Deletes your account, every poll, all files and all votes. Voting links stop working right away.</p>
+        <h2>{t("accountDeleteAccount")}</h2>
+        <p>{t("accountDeletesYourAccountEveryPollAllFiles")}</p>
       </div>
-      <button class="btn btn--danger" type="button" data-delete>Delete account</button>
+      <button class="btn btn--danger" type="button" data-delete>{t("accountDeleteAccount")}</button>
     </li>
   </ul>
 </App>
@@ -74,7 +77,10 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
 </style>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog } from "../../components/app/client";
+
+  const t = browserMessages();
 
   const error = document.querySelector<HTMLElement>("[data-error]")!;
 
@@ -96,9 +102,9 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
   const everywhere = document.querySelector<HTMLButtonElement>("[data-everywhere]")!;
   everywhere.addEventListener("click", async () => {
     const ok = await confirmDialog({
-      title: "Sign out everywhere?",
-      body: "Every browser signed in to this account is signed out, including this one. API keys keep working.",
-      confirm: "Sign out everywhere",
+      title: t("accountSignOutEverywhere2"),
+      body: t("accountEveryBrowserSignedInToThisAccount"),
+      confirm: t("accountSignOutEverywhere"),
     });
     if (ok) run(everywhere, "/account/logout-everywhere", "POST", "everywhere");
   });
@@ -106,9 +112,9 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
   const remove = document.querySelector<HTMLButtonElement>("[data-delete]")!;
   remove.addEventListener("click", async () => {
     const ok = await confirmDialog({
-      title: "Delete your account?",
-      body: "Your account, every poll, all files and all votes are deleted. Voting links and API keys stop working right away. This can't be undone. You can sign up again with this email later, usually after a day.",
-      confirm: "Delete account",
+      title: t("accountDeleteYourAccount"),
+      body: t("accountYourAccountEveryPollAllFilesAnd"),
+      confirm: t("accountDeleteAccount"),
       danger: true,
       typed: "delete",
     });

@@ -1,7 +1,11 @@
 ---
+import RichMessage from "../components/RichMessage.astro";
+import { messagesFor } from "../i18n";
 import Base from "./Base.astro";
 import Logo from "../components/Logo.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+
+const t = messagesFor(Astro.locals.language);
 
 // Voter page shell: noindex, no site navigation, one narrow column so the pair gets the screen.
 // The page fills the `report` slot with its "Report this poll" link.
@@ -10,7 +14,7 @@ interface Props {
 }
 const { title } = Astro.props;
 ---
-<Base title={title} noindex description="Pick the better of two until your top list is settled.">
+<Base title={title} noindex description={t("voterPickTheBetterOfTwoUntilYour")}>
   <header class="voter-header">
     <Logo />
     <ThemeToggle />
@@ -19,7 +23,7 @@ const { title } = Astro.props;
     <slot />
   </main>
   <footer class="voter-footer">
-    <span>Made with <Logo /></span>
+    <span><RichMessage message={t("voterMadeWith")}><Logo slot="brand" /></RichMessage></span>
     <slot name="report" />
   </footer>
 </Base>

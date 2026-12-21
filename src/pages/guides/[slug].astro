@@ -1,11 +1,15 @@
 ---
+import RichMessage from "../../components/RichMessage.astro";
+import { messagesFor } from "../../i18n";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Marketing from "../../layouts/Marketing.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import PagePicture from "../../components/art/PagePicture.astro";
 
+const t = messagesFor(Astro.locals.language);
+
 export async function getStaticPaths() {
-  const guides = await getCollection("guides");
+  const guides = await getCollection("guides", (entry) => !entry.id.includes("/"));
   return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
 }
 
@@ -13,7 +17,7 @@ const { guide } = Astro.props as { guide: CollectionEntry<"guides"> };
 const { Content } = await render(guide);
 const { title, description, published, updated } = guide.data;
 const format = (date: Date) =>
-  date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  date.toLocaleDateString(Astro.locals.language === "en" ? "en-GB" : Astro.locals.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const iso = (date: Date) => date.toISOString().slice(0, 10);
 
 const jsonLd = {
@@ -35,7 +39,7 @@ const jsonLd = {
         {
           updated ? (
             <>
-              Updated <time datetime={iso(updated)}>{format(updated)}</time>
+              <RichMessage message={t("guideUpdatedDate")}><time slot="date" datetime={iso(updated)}>{format(updated)}</time></RichMessage>
             </>
           ) : (
             <time datetime={iso(published)}>{format(published)}</time>
@@ -47,7 +51,7 @@ const jsonLd = {
     <div class="prose">
       <Content />
     </div>
-    <p class="guide-more reading-footer"><a href="/guides">All guides</a></p>
+    <p class="guide-more reading-footer"><a href="/guides">{t("guideAllGuides")}</a></p>
   </article>
   <CtaBand />
 </Marketing>

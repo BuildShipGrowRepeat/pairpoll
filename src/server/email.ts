@@ -1,3 +1,5 @@
+import { messagesFor } from "../i18n";
+import { isLanguage } from "../i18n/language";
 import { env } from "cloudflare:workers";
 import { isLocalDevelopment } from "./security";
 
@@ -9,6 +11,8 @@ export async function sendSignInEmail(
   link: string,
   dev: boolean,
 ): Promise<void> {
+  const language = request.headers.get("X-Pairpoll-Language") ?? "en";
+  const t = messagesFor(isLanguage(language) ? language : "en");
   if (!isLocalDevelopment(request, dev)) {
     // Resend HTTP API. A failed send is logged, never shown: the page must not reveal which emails exist.
     try {
@@ -18,8 +22,8 @@ export async function sendSignInEmail(
         body: JSON.stringify({
           from: "Pairpoll <signin@pairpoll.com>",
           to,
-          subject: "Your Pairpoll sign-in link",
-          text: `Open this link to sign in to Pairpoll:\n\n${link}\n\nIt works once and expires in 15 minutes. If you did not ask for it, ignore this email.`,
+          subject: t("emailSubject"),
+          text: t("emailBody", { link }),
         }),
       });
       if (!response.ok) console.error("Sign-in email failed:", response.status, await response.text());

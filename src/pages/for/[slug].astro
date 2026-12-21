@@ -1,4 +1,6 @@
 ---
+import { messagesFor } from "../../i18n";
+import { localizedEntries, entrySlug } from "../../i18n/public";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Marketing from "../../layouts/Marketing.astro";
 import DemoHero from "../../components/DemoHero.astro";
@@ -6,15 +8,17 @@ import LinkList from "../../components/LinkList.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import PagePicture from "../../components/art/PagePicture.astro";
 
+const t = messagesFor(Astro.locals.language);
+
 export async function getStaticPaths() {
-  const uses = await getCollection("uses");
+  const uses = await getCollection("uses", (entry) => !entry.id.includes("/"));
   return uses.map((use) => ({ params: { slug: use.id }, props: { use } }));
 }
 
 const { use } = Astro.props as { use: CollectionEntry<"uses"> };
 const { Content } = await render(use);
-const others = (await getCollection("uses"))
-  .filter((other) => other.id !== use.id)
+const others = (await localizedEntries("uses", Astro.locals.language))
+  .filter((other) => entrySlug(other) !== entrySlug(use))
   .sort((a, b) => a.data.order - b.data.order);
 ---
 <Marketing title={use.data.seoTitle} description={use.data.description}>
@@ -30,10 +34,10 @@ const others = (await getCollection("uses"))
   {
     others.length > 0 && (
       <section class="wrap use-others" aria-labelledby="others-title">
-        <h2 id="others-title">Other things to rank</h2>
+        <h2 id="others-title">{t("useOtherThingsToRank")}</h2>
         <LinkList
           columns={4}
-          items={others.map((other) => ({ href: `/for/${other.id}`, name: other.data.name, blurb: other.data.blurb }))}
+          items={others.map((other) => ({ href: `/for/${entrySlug(other)}`, name: other.data.name, blurb: other.data.blurb }))}
         />
       </section>
     )

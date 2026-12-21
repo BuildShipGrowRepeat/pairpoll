@@ -1,6 +1,10 @@
 ---
+import RichMessage from "./RichMessage.astro";
+import { messagesFor } from "../i18n";
 import { PUBLIC_GA_ID } from "astro:env/client";
 import Button from "./Button.astro";
+
+const t = messagesFor(Astro.locals.language);
 
 // Google Analytics consent: a blocking pop-up until the visitor accepts or rejects.
 // Nothing from Google loads before Accept. Renders nothing while PUBLIC_GA_ID is empty.
@@ -8,13 +12,13 @@ import Button from "./Button.astro";
 {
   PUBLIC_GA_ID && (
     <dialog class="consent" data-consent data-ga-id={PUBLIC_GA_ID} aria-labelledby="consent-title" autofocus>
-      <h2 id="consent-title">Analytics cookies</h2>
+      <h2 id="consent-title">{t("consentAnalyticsCookies")}</h2>
       <p>
-        Pairpoll uses Google Analytics cookies to see which pages people visit, only if you accept. Details are on the <a href="/privacy">privacy page</a>.
+        <RichMessage message={t("consentExplanation")}><a slot="privacy" href="/privacy">{t("consentPrivacyLink")}</a></RichMessage>
       </p>
       <div class="consent-actions">
-        <Button variant="secondary" data-consent-choice="rejected">Reject</Button>
-        <Button data-consent-choice="accepted">Accept</Button>
+        <Button variant="secondary" data-consent-choice="rejected">{t("consentReject")}</Button>
+        <Button data-consent-choice="accepted">{t("consentAccept")}</Button>
       </div>
     </dialog>
   )

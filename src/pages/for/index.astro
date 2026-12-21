@@ -1,22 +1,25 @@
 ---
-import { getCollection } from "astro:content";
+import { messagesFor } from "../../i18n";
+import { localizedEntries, entrySlug } from "../../i18n/public";
 import Marketing from "../../layouts/Marketing.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import LinkList from "../../components/LinkList.astro";
 import CtaBand from "../../components/CtaBand.astro";
 
-const uses = (await getCollection("uses")).sort((a, b) => a.data.order - b.data.order);
+const t = messagesFor(Astro.locals.language);
+
+const uses = (await localizedEntries("uses", Astro.locals.language)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Marketing
-  title="Image and video polls: what you can rank | Pairpoll"
-  description="Use Pairpoll as an image poll or video poll: thumbnails, ad creatives, logos, designs, photos and more, ranked head to head by the people you choose."
+  title={t("usesIndexImageAndVideoPollsWhatYouCan")}
+  description={t("usesIndexUsePairpollAsAnImagePollOr")}
 >
   <div class="wrap">
     <PageIntro
-      title="What you can rank"
-      lead="Anything people can judge by looking. Each page shows how a poll works for that kind of choice."
+      title={t("usesIndexWhatYouCanRank")}
+      lead={t("usesIndexAnythingPeopleCanJudgeByLookingEach")}
     />
-    <LinkList columns={3} items={uses.map((use) => ({ href: `/for/${use.id}`, name: use.data.name, blurb: use.data.blurb }))} />
+    <LinkList columns={3} items={uses.map((use) => ({ href: `/for/${entrySlug(use)}`, name: use.data.name, blurb: use.data.blurb }))} />
   </div>
   <div class="spacer"></div>
   <CtaBand />

@@ -1,8 +1,12 @@
 ---
+import RichMessage from "../../components/RichMessage.astro";
+import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import Marketing from "../../layouts/Marketing.astro";
 import { authenticateSession } from "../../server/auth";
 import "../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -11,18 +15,17 @@ const code = (Astro.url.searchParams.get("code") ?? "").toUpperCase().replace(/[
 const auth = await authenticateSession(env.DB, Astro.request);
 if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/device${code ? `?code=${code}` : ""}`)}`);
 ---
-<Marketing title="Approve the CLI | Pairpoll" description="Let the Pairpoll CLI use your account." noindex signedIn>
+<Marketing title={t("deviceApproveTheCLIPairpoll")} description={t("deviceLetThePairpollCLIUseYourAccount")} noindex signedIn>
   <div class="wrap auth">
     <div class="auth-panel" data-device>
       <section data-step="form">
-        <h1>Approve the CLI</h1>
+        <h1>{t("deviceApproveTheCLI")}</h1>
         <p class="lead">
-          Check that this code matches the one in your terminal. Approving lets the CLI act as{" "}
-          <strong>{auth.email}</strong>: create, open, close and delete polls, read results and remove voters.
+          <RichMessage message={t("deviceApproveExplanation")}><strong slot="email">{auth.email}</strong></RichMessage>
         </p>
         <form novalidate>
           <div class="field">
-            <label class="field-label" for="code">Code from the terminal</label>
+            <label class="field-label" for="code">{t("deviceCodeFromTheTerminal")}</label>
             <input
               class="input device-code"
               id="code"
@@ -37,15 +40,15 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
             />
             <p class="field-error" id="code-error" aria-live="polite"></p>
           </div>
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Approve</button>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">{t("deviceApprove")}</button>
         </form>
-        <p class="auth-foot">Didn't start this yourself? Close this page. Nothing happens unless you approve.</p>
+        <p class="auth-foot">{t("deviceDidnTStartThisYourselfCloseThis")}</p>
       </section>
 
       <section data-step="done" hidden>
-        <h1 tabindex="-1">The CLI is signed in</h1>
-        <p class="lead">Go back to your terminal. You can close this page.</p>
-        <p class="auth-foot">The CLI got its own key, listed as "Pairpoll CLI" under <a href="/app/keys">API keys</a>. Revoke it there at any time.</p>
+        <h1 tabindex="-1">{t("deviceTheCLIIsSignedIn")}</h1>
+        <p class="lead">{t("deviceGoBackToYourTerminalYouCan")}</p>
+        <p class="auth-foot"><RichMessage message={t("deviceRevokeExplanation")}><a slot="keys" href="/app/keys">{t("deviceKeysLink")}</a></RichMessage></p>
       </section>
     </div>
   </div>
@@ -61,7 +64,10 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
 </style>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { api, ApiError } from "../../components/app/client";
+
+  const t = browserMessages();
 
   const root = document.querySelector<HTMLElement>("[data-device]")!;
   const form = root.querySelector("form")!;
@@ -78,7 +84,7 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const code = input.value.toUpperCase().replace(/[\s-]/g, "");
-    if (code.length !== 8) return fail("Enter the 8-character code shown in your terminal.");
+    if (code.length !== 8) return fail(t("deviceEnterThe8CharacterCodeShownIn"));
     error.textContent = "";
     input.removeAttribute("aria-invalid");
     button.disabled = true;
@@ -91,7 +97,7 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
     } catch (problem) {
       fail(
         problem instanceof ApiError && problem.code === "invalid_device_code"
-          ? "That code didn't work. It may be mistyped or older than 10 minutes. Start sign-in again in the terminal."
+          ? t("deviceThatCodeDidnTWorkItMay")
           : (problem as Error).message,
       );
       button.disabled = false;

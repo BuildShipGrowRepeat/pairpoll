@@ -1,9 +1,13 @@
 ---
+import RichMessage from "../../components/RichMessage.astro";
+import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
 import { authenticateSession, listKeys } from "../../server/auth";
 import { listConnectedApps } from "../../server/oauth";
 import "../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -14,13 +18,12 @@ const apps = await listConnectedApps(env, Astro.url.origin, auth.accountId);
 const json = JSON.stringify(keys).replace(/</g, "\\u003c");
 const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
 ---
-<App title="API keys">
+<App title={t("keysAPIKeys")}>
   <div class="page-head">
     <div>
-      <h1>API keys</h1>
+      <h1>{t("keysAPIKeys")}</h1>
       <p class="page-head-lead">
-        A key lets a script, the <a href="/docs/cli">CLI</a> or an <a href="/docs/mcp">AI agent</a> create polls and read results
-        for you. Anyone with a key can do that, so keep it private.
+        <RichMessage message={t("keysIntro")}><a slot="cli" href="/docs/cli">CLI</a><a slot="agent" href="/docs/mcp">{t("keysAgentLink")}</a></RichMessage>
       </p>
     </div>
   </div>
@@ -28,11 +31,11 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
   <div class="keys stack">
     <form class="key-form" data-create novalidate>
       <div class="field">
-        <label class="field-label" for="key-name">Key name</label>
-        <p class="field-hint" id="key-name-hint">So you know later where it's used, like "Laptop CLI".</p>
+        <label class="field-label" for="key-name">{t("keysKeyName")}</label>
+        <p class="field-hint" id="key-name-hint">{t("keysSoYouKnowLaterWhereItS")}</p>
         <div class="key-form-row">
-          <input class="input" id="key-name" name="name" maxlength="80" autocomplete="off" aria-describedby="key-name-hint" placeholder="API key" />
-          <button class="btn btn--primary" type="submit">Create key</button>
+          <input class="input" id="key-name" name="name" maxlength="80" autocomplete="off" aria-describedby="key-name-hint" placeholder={t("keysAPIKey")} />
+          <button class="btn btn--primary" type="submit">{t("keysCreateKey")}</button>
         </div>
       </div>
     </form>
@@ -41,18 +44,18 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
     <div data-new-key></div>
 
     <section aria-labelledby="keys-title">
-      <h2 class="section-title" id="keys-title">Your keys</h2>
+      <h2 class="section-title" id="keys-title">{t("keysYourKeys")}</h2>
       <script type="application/json" data-keys set:html={json} />
       <ul class="settings-list key-list" data-list></ul>
-      <p class="empty-line" data-empty hidden>No keys yet.</p>
+      <p class="empty-line" data-empty hidden>{t("keysNoKeysYet")}</p>
     </section>
 
     <section aria-labelledby="apps-title">
-      <h2 class="section-title" id="apps-title">Connected apps</h2>
-      <p class="field-hint">Claude, ChatGPT and other apps you approved with Pairpoll.</p>
+      <h2 class="section-title" id="apps-title">{t("keysConnectedApps")}</h2>
+      <p class="field-hint">{t("keysClaudeChatGPTAndOtherAppsYouApproved")}</p>
       <script type="application/json" data-apps set:html={appsJson} />
       <ul class="settings-list key-list" data-app-list></ul>
-      <p class="empty-line" data-app-empty hidden>No connected apps.</p>
+      <p class="empty-line" data-app-empty hidden>{t("keysNoConnectedApps")}</p>
     </section>
   </div>
 </App>
@@ -84,7 +87,10 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
 </style>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog, copyField, announce, dateTime, h } from "../../components/app/client";
+
+  const t = browserMessages();
 
   interface Key {
     id: string;
@@ -115,18 +121,18 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
   };
 
   function row(key: Key) {
-    const revoke = h("button", { type: "button", class: "btn btn--quiet btn--sm revoke" }, "Revoke");
+    const revoke = h("button", { type: "button", class: "btn btn--quiet btn--sm revoke" }, t("keysRevoke"));
     const item = h(
       "li",
       { class: "settings-row" },
-      h("div", null, h("h3", { class: "key-name" }, key.name), h("p", null, `Created ${dateTime(key.createdAt)}`)),
+      h("div", null, h("h3", { class: "key-name" }, key.name), h("p", null, t("keysCreatedDate", { date: dateTime(key.createdAt) }))),
       revoke,
     );
     revoke.addEventListener("click", async () => {
       const ok = await confirmDialog({
-        title: `Revoke "${key.name}"?`,
-        body: "Anything using this key stops working right away. This can't be undone.",
-        confirm: "Revoke key",
+        title: t("keysRevokeName", { name: key.name }),
+        body: t("keysAnythingUsingThisKeyStopsWorkingRight"),
+        confirm: t("keysRevokeKey"),
         danger: true,
       });
       if (!ok) return;
@@ -136,7 +142,7 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
         item.remove();
         empty.hidden = list.children.length > 0;
         (next?.querySelector("button") ?? form.querySelector("input"))?.focus();
-        announce(`${key.name} revoked.`);
+        announce(t("keysNameRevoked", { name: key.name }));
         fail("");
       } catch (problem) {
         fail((problem as Error).message);
@@ -149,18 +155,18 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
   empty.hidden = keys.length > 0;
 
   function appRow(app: ConnectedApp) {
-    const disconnect = h("button", { type: "button", class: "btn btn--quiet btn--sm revoke" }, "Disconnect");
+    const disconnect = h("button", { type: "button", class: "btn btn--quiet btn--sm revoke" }, t("keysDisconnect"));
     const item = h(
       "li",
       { class: "settings-row" },
-      h("div", null, h("h3", { class: "key-name" }, app.name), h("p", null, `Connected ${dateTime(app.connectedAt)} · ${app.redirectHost}`)),
+      h("div", null, h("h3", { class: "key-name" }, app.name), h("p", null, t("keysConnectedDateHost", { date: dateTime(app.connectedAt), host: app.redirectHost }))),
       disconnect,
     );
     disconnect.addEventListener("click", async () => {
       const ok = await confirmDialog({
-        title: `Disconnect "${app.name}"?`,
-        body: "The app stops being able to use your Pairpoll account. You can approve it again later.",
-        confirm: "Disconnect",
+        title: t("keysDisconnectName", { name: app.name }),
+        body: t("keysTheAppStopsBeingAbleToUse"),
+        confirm: t("keysDisconnect"),
         danger: true,
       });
       if (!ok) return;
@@ -168,7 +174,7 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
         await api(`/oauth/grants/${encodeURIComponent(app.id)}`, "DELETE");
         item.remove();
         appEmpty.hidden = appList.children.length > 0;
-        announce(`${app.name} disconnected.`);
+        announce(t("keysNameDisconnected", { name: app.name }));
         fail("");
       } catch (problem) {
         fail((problem as Error).message);
@@ -189,15 +195,15 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
       const key = await api<Key & { key: string }>("/keys", "POST", { name: input.value.trim() || undefined });
       fail("");
       input.value = "";
-      const heading = h("h2", { tabindex: "-1" }, `Copy "${key.name}" now`);
+      const heading = h("h2", { tabindex: "-1" }, t("keysCopyNameNow", { name: key.name }));
       shown.replaceChildren(
         h(
           "div",
           { class: "key-once" },
           heading,
-          h("p", null, "This is the only time the key is shown. If you lose it, revoke it and create a new one."),
-          copyField(key.key, "New API key", "Copy key"),
-          h("button", { type: "button", class: "btn btn--quiet btn--sm key-done", onclick: () => { shown.replaceChildren(); input.focus(); } }, "I've saved it"),
+          h("p", null, t("keysThisIsTheOnlyTimeTheKey")),
+          copyField(key.key, t("keysNewAPIKey"), t("keysCopyKey")),
+          h("button", { type: "button", class: "btn btn--quiet btn--sm key-done", onclick: () => { shown.replaceChildren(); input.focus(); } }, t("keysIVeSavedIt")),
         ),
       );
       heading.focus();

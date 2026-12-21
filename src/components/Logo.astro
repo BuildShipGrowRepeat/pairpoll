@@ -1,12 +1,15 @@
 ---
+import { messagesFor } from "../i18n";
 import Mark from "./Mark.astro";
+
+const t = messagesFor(Astro.locals.language);
 
 interface Props {
   href?: string;
 }
 const { href = "/" } = Astro.props;
 ---
-<a class="logo" href={href} aria-label="Pairpoll home">
+<a class="logo" href={href} aria-label={t("logoPairpollHome")}>
   <Mark />
   <span class="logo-word" aria-hidden="true">Pairpoll</span>
 </a>

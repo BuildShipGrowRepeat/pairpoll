@@ -1,27 +1,32 @@
 ---
+import { messagesFor } from "../../i18n";
 import Marketing from "../../layouts/Marketing.astro";
 import "../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
+
+export const prerender = false;
 
 // The emailed link lands here. Signing in needs a click (a POST), so mail scanners
 // that open links cannot use them up.
 ---
-<Marketing title="Finish signing in | Pairpoll" description="Finish signing in to Pairpoll." noindex>
+<Marketing title={t("confirmFinishSigningInPairpoll")} description={t("confirmFinishSigningInToPairpoll")} noindex>
   <div class="wrap auth">
     <div class="auth-panel" data-confirm>
       <section data-step="ready">
-        <h1>Finish signing in</h1>
-        <p class="lead">Sign in to Pairpoll in this browser.</p>
+        <h1>{t("confirmFinishSigningIn")}</h1>
+        <p class="lead">{t("confirmSignInToPairpollInThisBrowser")}</p>
         <form class="auth-body">
-          <button class="btn btn--primary btn--lg btn--block" type="submit">Sign in</button>
+          <button class="btn btn--primary btn--lg btn--block" type="submit">{t("confirmSignIn")}</button>
           <p class="field-error" role="alert" data-error></p>
         </form>
       </section>
 
       <section data-step="invalid" hidden>
-        <h1 tabindex="-1">This link no longer works</h1>
-        <p class="lead">Sign-in links work once and expire after 15 minutes. Ask for a new one.</p>
+        <h1 tabindex="-1">{t("confirmThisLinkNoLongerWorks")}</h1>
+        <p class="lead">{t("confirmSignInLinksWorkOnceAndExpire")}</p>
         <div class="auth-body">
-          <a class="btn btn--primary btn--lg btn--block" href="/signin">Get a new link</a>
+          <a class="btn btn--primary btn--lg btn--block" href="/signin">{t("confirmGetANewLink")}</a>
         </div>
       </section>
     </div>
@@ -29,8 +34,11 @@ import "../../styles/app.css";
 </Marketing>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { api, ApiError } from "../../components/app/client";
   import { localPath } from "../../lib/local-path";
+
+  const t = browserMessages();
 
   const root = document.querySelector<HTMLElement>("[data-confirm]")!;
   const form = root.querySelector("form")!;
@@ -52,7 +60,7 @@ import "../../styles/app.css";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     button.disabled = true;
-    button.textContent = "Signing in…";
+    button.textContent = t("confirmSigningIn");
     error.textContent = "";
     try {
       await api("/auth/consume", "POST", { token });
@@ -63,7 +71,7 @@ import "../../styles/app.css";
       if (problem instanceof ApiError && problem.code === "invalid_link") return invalid();
       error.textContent = (problem as Error).message;
       button.disabled = false;
-      button.textContent = "Sign in";
+      button.textContent = t("confirmSignIn");
     }
   });
 </script>

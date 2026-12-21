@@ -1,6 +1,9 @@
 ---
+import { messagesFor } from "../i18n";
 import PairDemo from "./demo/PairDemo.astro";
 import type { DemoSetName } from "./demo/sets";
+
+const t = messagesFor(Astro.locals.language);
 
 // Top of the home page and use pages: headline, lead and actions on the left, the playable demo on the right.
 // The home page passes its own headline lines, action names and note.
@@ -18,9 +21,9 @@ const {
   lead,
   set,
   question,
-  create = "Create a poll",
-  tryLabel = "Try the demo",
-  note = "Voters don't sign up. Files are deleted after 30 days.",
+  create = t("demoHeroCreateAPoll"),
+  tryLabel = t("demoHeroTryTheDemo"),
+  note = t("demoHeroVotersDonTSignUpFilesAre"),
 } = Astro.props;
 const lines = Array.isArray(title) ? title : [title];
 ---

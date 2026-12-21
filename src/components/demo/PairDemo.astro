@@ -1,7 +1,10 @@
 ---
+import { messagesFor } from "../../i18n";
 import DuelCard from "../DuelCard.astro";
-import { demoSets, type DemoSetName } from "./sets";
+import { localizedDemo, type DemoSetName } from "./sets";
 import { replay } from "../../lib/knockout";
+
+const t = messagesFor(Astro.locals.language);
 
 // A playable sample poll: pick the better of two until the top 3 is settled. Nothing is stored.
 interface Props {
@@ -10,7 +13,7 @@ interface Props {
   id?: string;
 }
 const { set = "thumbnails", question, id = "demo" } = Astro.props;
-const demo = demoSets[set];
+const demo = localizedDemo(set, Astro.locals.language);
 const ids = demo.items.map((item) => item.id);
 // The page renders the first pair of a fixed draw; "Start again" in the browser draws a new one.
 const first = replay(ids, 1, [], 3);
@@ -27,28 +30,28 @@ const pairStyle = `max-width: ${(2 * 18 * w) / h + 3}rem`;
       <span class="pegs" aria-hidden="true">
         {Array.from({ length: first.total }, (_, i) => <span class:list={["peg", i === 0 && "is-now"]} />)}
       </span>
-      <span data-count aria-live="polite">Pick 1 of {first.total}</span>
+      <span data-count aria-live="polite">{t("pairDemoPickNumberOfTotal", { number: 1, total: first.total })}</span>
     </p>
   </div>
 
   <div class:list={["duel", { "duel--portrait": w < h }]} data-stage style={pairStyle}>
     <div class="duel-pair">
-      <DuelCard id={a.id} src={a.src} alt={a.name} pickLabel={`Pick ${a.name}`} ratio={demo.ratio} />
-      <span class="duel-or" aria-hidden="true">or</span>
-      <DuelCard id={b.id} src={b.src} alt={b.name} pickLabel={`Pick ${b.name}`} ratio={demo.ratio} />
+      <DuelCard id={a.id} src={a.src} alt={a.name} pickLabel={t("pairDemoPickName", { name: a.name })} ratio={demo.ratio} />
+      <span class="duel-or" aria-hidden="true">{t("pairDemoOr")}</span>
+      <DuelCard id={b.id} src={b.src} alt={b.name} pickLabel={t("pairDemoPickName", { name: b.name })} ratio={demo.ratio} />
     </div>
   </div>
 
   <div class="pair-demo-result" data-result hidden>
-    <h2 tabindex="-1" data-result-title>Your top 3</h2>
+    <h2 tabindex="-1" data-result-title>{t("pairDemoYourTop3")}</h2>
     <ol class="rank" data-rank></ol>
     <div class="actions">
-      <a class="btn btn--primary" href="/app/new">Create your own poll</a>
-      <button type="button" class="btn btn--quiet" data-restart>Start over</button>
+      <a class="btn btn--primary" href="/app/new">{t("pairDemoCreateYourOwnPoll")}</a>
+      <button type="button" class="btn btn--quiet" data-restart>{t("pairDemoStartOver")}</button>
     </div>
   </div>
 
-  <p class="pair-demo-note">Sample pictures. Nothing you pick is saved.</p>
+  <p class="pair-demo-note">{t("pairDemoSamplePicturesNothingYouPickIsSaved")}</p>
 
   <template data-rank-template>
     <li class="rank-item">
@@ -139,8 +142,11 @@ const pairStyle = `max-width: ${(2 * 18 * w) / h + 3}rem`;
 </style>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { replay } from "../../lib/knockout";
   import type { DemoItem } from "./sets";
+
+  const t = browserMessages();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -175,13 +181,13 @@ const pairStyle = `max-width: ${(2 * 18 * w) / h + 3}rem`;
           const item = byId.get(itemId)!;
           const card = cards[i];
           card.dataset.item = item.id;
-          card.setAttribute("aria-label", `Pick ${item.name}`);
+          card.setAttribute("aria-label", t("pairDemoPickName", { name: item.name }));
           const img = card.querySelector("img")!;
           img.src = item.src;
           img.alt = item.name;
           card.classList.remove("is-picked", "is-passed");
         });
-        count.textContent = `Pick ${index + 1} of ${state.total}`;
+        count.textContent = t("pairDemoPickNumberOfTotal", { number: index + 1, total: state.total });
         stage.hidden = false;
         result.hidden = true;
         // The new pair slides in; restart the animation on the same cards.
@@ -201,7 +207,7 @@ const pairStyle = `max-width: ${(2 * 18 * w) / h + 3}rem`;
           return row;
         }),
       );
-      count.textContent = "Done";
+      count.textContent = t("pairDemoDone");
       stage.hidden = true;
       result.hidden = false;
       result.querySelector<HTMLElement>("[data-result-title]")!.focus();

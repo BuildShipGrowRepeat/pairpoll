@@ -1,6 +1,9 @@
 ---
+import { messagesFor } from "../../i18n";
 import Badge from "../Badge.astro";
 import type { Poll } from "./client";
+
+const t = messagesFor(Astro.locals.language);
 
 // Create or edit a draft poll. With no poll, the draft is created when the first file is added.
 // The client script (editor.ts) owns all behaviour; this renders the shell with the saved values.
@@ -15,16 +18,16 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
   <script type="application/json" data-initial set:html={json} />
   <a class="back-link" href="/app">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 15-5-5 5-5"></path></svg>
-    Your polls
+    {t("editorYourPolls")}
   </a>
 
   <div data-editing>
     <div class="page-head">
       <div>
-        <h1 data-title>{poll ? "Edit draft" : "New poll"}</h1>
+        <h1 data-title>{poll ? t("editorEditDraft") : t("editorNewPoll")}</h1>
         <p class="page-head-meta">
-          <Badge>Draft</Badge>
-          <span class="save-state" data-save-state role="status">{poll ? "Saved" : "Not saved yet"}</span>
+          <Badge>{t("editorDraft")}</Badge>
+          <span class="save-state" data-save-state role="status">{poll ? t("editorSaved") : t("editorNotSavedYet")}</span>
         </p>
       </div>
     </div>
@@ -32,14 +35,14 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
     <div class="editor">
       <div class="editor-main">
         <div class="field">
-          <label class="field-label" for="question">Question</label>
-          <p class="field-hint" id="question-hint">Voters see it above every pair.</p>
+          <label class="field-label" for="question">{t("editorQuestion")}</label>
+          <p class="field-hint" id="question-hint">{t("editorVotersSeeItAboveEveryPair")}</p>
           <input
             class="input"
             id="question"
             maxlength="200"
             autocomplete="off"
-            placeholder="Which thumbnail would you click?"
+            placeholder={t("editorWhichThumbnailWouldYouClick")}
             value={poll?.question ?? ""}
             aria-describedby="question-hint question-error"
           />
@@ -47,19 +50,19 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
         </div>
 
         <fieldset class="field fieldset">
-          <legend class="field-label">People compare</legend>
+          <legend class="field-label">{t("editorPeopleCompare")}</legend>
           <div class="segmented">
             <input type="radio" name="kind" id="kind-image" value="image" checked={kind === "image"} disabled={Boolean(poll)} />
-            <label for="kind-image">Images</label>
+            <label for="kind-image">{t("editorImages")}</label>
             <input type="radio" name="kind" id="kind-video" value="video" checked={kind === "video"} disabled={Boolean(poll)} />
-            <label for="kind-video">Videos</label>
+            <label for="kind-video">{t("editorVideos")}</label>
           </div>
-          <p class="field-hint" data-kind-hint hidden={!poll}>Set when the draft was created. For the other kind, create a new poll.</p>
+          <p class="field-hint" data-kind-hint hidden={!poll}>{t("editorSetWhenTheDraftWasCreatedFor")}</p>
         </fieldset>
 
         <section class="items-section" aria-labelledby="items-title">
           <div class="section-title-row">
-            <h2 class="section-title" id="items-title" data-items-title>{kind === "video" ? "Videos" : "Images"}</h2>
+            <h2 class="section-title" id="items-title" data-items-title>{kind === "video" ? t("editorVideos") : t("editorImages")}</h2>
             <p data-items-count aria-live="polite"></p>
           </div>
           <div class="dropzone" data-dropzone>
@@ -68,8 +71,8 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
               <rect x="49" y="5" width="38" height="30" rx="4" stroke-dasharray="5 4"></rect>
               <path d="M20 26V14m-5 5 5-5 5 5M68 26V14m-5 5 5-5 5 5" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
-            <p><strong data-drop-label>Drop images here</strong></p>
-            <button class="btn btn--secondary" type="button" data-pick>Choose files</button>
+            <p><strong data-drop-label>{t("editorDropImagesHere")}</strong></p>
+            <button class="btn btn--secondary" type="button" data-pick>{t("editorChooseFiles")}</button>
             <p data-drop-hint></p>
             <input type="file" multiple hidden data-file-input />
           </div>
@@ -77,11 +80,11 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
         </section>
       </div>
 
-      <aside class="editor-side" aria-label="Settings">
+      <aside class="editor-side" aria-label={t("editorSettings")}>
         <div class="card stack">
           <fieldset class="field fieldset">
-            <legend class="field-label">Top list size</legend>
-            <p class="field-hint">Each voter ends with this many places.</p>
+            <legend class="field-label">{t("editorTopListSize")}</legend>
+            <p class="field-hint">{t("editorEachVoterEndsWithThisManyPlaces")}</p>
             <div class="segmented">
               {
                 [1, 3, 5].map((size) => (
@@ -97,14 +100,14 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
           <label class="check" data-plays-once-row hidden={kind !== "video"}>
             <input type="checkbox" id="plays-once" checked={poll ? poll.playsOnce : true} />
             <span>
-              <span class="check-label">Each video plays once</span>
-              <span class="check-hint">No pausing, skipping or replays. Voting unlocks after both videos in a pair have played.</span>
+              <span class="check-label">{t("editorEachVideoPlaysOnce")}</span>
+              <span class="check-hint">{t("editorNoPausingSkippingOrReplaysVotingUnlocks")}</span>
             </span>
           </label>
 
           <div class="field">
-            <label class="field-label" for="voter-cap">Maximum voters</label>
-            <p class="field-hint" id="voter-cap-hint">1 to 200. Everyone who starts counts.</p>
+            <label class="field-label" for="voter-cap">{t("editorMaximumVoters")}</label>
+            <p class="field-hint" id="voter-cap-hint">{t("editor1To200EveryoneWhoStartsCounts")}</p>
             <input
               class="input input--short"
               id="voter-cap"
@@ -120,13 +123,13 @@ const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
         </div>
 
         <div class="stack-sm">
-          <button class="btn btn--primary btn--lg btn--block" type="button" data-open disabled>Open poll</button>
-          <a class="btn btn--secondary btn--block" data-preview aria-disabled="true">Preview as a voter</a>
+          <button class="btn btn--primary btn--lg btn--block" type="button" data-open disabled>{t("editorOpenPoll")}</button>
+          <a class="btn btn--secondary btn--block" data-preview aria-disabled="true">{t("editorPreviewAsAVoter")}</a>
           <p class="field-hint" data-open-hint aria-live="polite"></p>
           <div class="notice notice--danger" role="alert" data-editor-error hidden></div>
         </div>
 
-        <button class="btn btn--quiet btn--sm delete-draft" type="button" data-delete hidden={!poll}>Delete draft</button>
+        <button class="btn btn--quiet btn--sm delete-draft" type="button" data-delete hidden={!poll}>{t("editorDeleteDraft")}</button>
       </aside>
     </div>
   </div>

@@ -1,31 +1,35 @@
 ---
+import RichMessage from "./RichMessage.astro";
+import { messagesFor } from "../i18n";
 import { PUBLIC_GA_ID } from "astro:env/client";
 import Logo from "./Logo.astro";
 
+const t = messagesFor(Astro.locals.language);
+
 const groups = [
   {
-    title: "Product",
+    title: t("footerProduct"),
     links: [
-      { href: "/app/new", label: "Create a poll" },
-      { href: "/for", label: "Uses" },
-      { href: "/alternatives", label: "Alternatives" },
-      { href: "/guides", label: "Guides" },
+      { href: "/app/new", label: t("footerCreateAPoll") },
+      { href: "/for", label: t("footerUses") },
+      { href: "/alternatives", label: t("footerAlternatives") },
+      { href: "/guides", label: t("footerGuides") },
     ],
   },
   {
-    title: "For agents",
+    title: t("footerForAgents"),
     links: [
-      { href: "/docs", label: "Docs" },
-      { href: "/docs/agents", label: "Agents overview" },
+      { href: "/docs", label: t("footerDocs") },
+      { href: "/docs/agents", label: t("footerAgentsOverview") },
     ],
   },
   {
     title: "Pairpoll",
     links: [
-      { href: "/about", label: "About" },
-      { href: "/feedback", label: "Feedback" },
-      { href: "/terms", label: "Terms" },
-      { href: "/privacy", label: "Privacy" },
+      { href: "/about", label: t("footerAbout") },
+      { href: "/feedback", label: t("footerFeedback") },
+      { href: "/terms", label: t("footerTerms") },
+      { href: "/privacy", label: t("footerPrivacy") },
     ],
   },
 ];
@@ -34,7 +38,7 @@ const groups = [
   <div class="wrap site-footer-grid">
     <div class="site-footer-brand">
       <Logo />
-      <p>A free poll for images and videos, ranked head to head. <a href="https://github.com/BuildShipGrowRepeat/pairpoll">Open source</a>.</p>
+      <p><RichMessage message={t("footerTagline")}><a slot="github" href="https://github.com/BuildShipGrowRepeat/pairpoll">{t("footerGithubLink")}</a></RichMessage></p>
     </div>
     {
       groups.map((group) => (
@@ -49,7 +53,7 @@ const groups = [
             {group.title === "Pairpoll" && PUBLIC_GA_ID && (
               <li>
                 <button type="button" class="site-footer-button" data-cookie-settings>
-                  Cookie settings
+                  {t("footerCookieSettings")}
                 </button>
               </li>
             )}
@@ -60,7 +64,7 @@ const groups = [
   </div>
   <div class="wrap site-footer-base">
     <p>
-      Made by Vladimir Terekhov at <a href="https://attractgroup.com">Attract Group</a>.
+      <RichMessage message={t("footerAttribution")}><a slot="company" href="https://attractgroup.com">Attract Group</a></RichMessage>
     </p>
   </div>
 </footer>

@@ -1,24 +1,27 @@
 ---
-import { getCollection } from "astro:content";
+import { messagesFor } from "../../i18n";
+import { localizedEntries, entrySlug } from "../../i18n/public";
 import Marketing from "../../layouts/Marketing.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import LinkList from "../../components/LinkList.astro";
 import CtaBand from "../../components/CtaBand.astro";
 
-const alternatives = (await getCollection("alternatives")).sort((a, b) => a.data.order - b.data.order);
+const t = messagesFor(Astro.locals.language);
+
+const alternatives = (await localizedEntries("alternatives", Astro.locals.language)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Marketing
-  title="Free alternatives to poll and preference tools | Pairpoll"
-  description="How Pairpoll compares with other tools for image and video polls and preference tests. Each page lists facts from the other tool's own site, with links."
+  title={t("alternativesIndexFreeAlternativesToPollAndPreferenceTools")}
+  description={t("alternativesIndexHowPairpollComparesWithOtherToolsFor")}
 >
   <div class="wrap">
     <PageIntro
-      title="Pairpoll compared with other tools"
-      lead="Each page compares one tool with Pairpoll, using facts from that tool's own pages, and says when the other tool fits better."
+      title={t("alternativesIndexPairpollComparedWithOtherTools")}
+      lead={t("alternativesIndexEachPageComparesOneToolWithPairpoll")}
     />
     <LinkList
       columns={2}
-      items={alternatives.map((alt) => ({ href: `/alternatives/${alt.id}`, name: `${alt.data.tool} alternative`, blurb: alt.data.blurb }))}
+      items={alternatives.map((alt) => ({ href: `/alternatives/${entrySlug(alt)}`, name: t("alternativesIndexToolAlternative", { tool: alt.data.tool }), blurb: alt.data.blurb }))}
     />
   </div>
   <div class="spacer"></div>

@@ -13,7 +13,7 @@ const page = {
 
 // /for/<slug>: one use case. `name` is the short label in lists; `blurb` is one line for hubs.
 const uses = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/uses" }),
+  loader: glob({ pattern: ["*.md", "{es,de,ru,pl,uk}/*.md"], base: "./src/content/uses" }),
   schema: z.object({
     ...page,
     name: z.string(),
@@ -29,7 +29,7 @@ const uses = defineCollection({
 // /alternatives/<slug>: a free alternative to another tool. Every fact needs a source on the
 // tool's own site (see docs/research.md); `checked` is the day the facts were last checked.
 const alternatives = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/alternatives" }),
+  loader: glob({ pattern: ["*.md", "{es,de,ru,pl,uk}/*.md"], base: "./src/content/alternatives" }),
   schema: z.object({
     ...page,
     tool: z.string(),
@@ -53,7 +53,7 @@ const alternatives = defineCollection({
 
 // /guides/<slug>: how-to articles.
 const guides = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/guides" }),
+  loader: glob({ pattern: ["*.md", "{es,de,ru,pl,uk}/*.md"], base: "./src/content/guides" }),
   schema: z.object({
     ...page,
     blurb: z.string(),

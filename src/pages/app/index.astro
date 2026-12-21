@@ -1,4 +1,5 @@
 ---
+import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
 import EmptyState from "../../components/EmptyState.astro";
@@ -7,6 +8,8 @@ import SheetStrip from "../../components/app/SheetStrip.astro";
 import { authenticateSession } from "../../server/auth";
 import { getPoll, listPolls } from "../../server/polls";
 import "../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -18,24 +21,23 @@ const polls = await Promise.all(summaries.map((poll) => getPoll(env.DB, auth.acc
 const now = Date.now();
 const daysLeft = (ms: number) => Math.max(1, Math.ceil((ms - now) / 86_400_000));
 const count = (poll: (typeof polls)[number]) => {
-  if (poll.status !== "draft") return `${poll.admittedCount} of ${poll.voterCap} voters`;
-  const noun = poll.kind === "image" ? "image" : "video";
-  return `${poll.items.length} ${poll.items.length === 1 ? noun : `${noun}s`}`;
+  if (poll.status !== "draft") return t("pollsCountOfLimitVoters", { count: poll.admittedCount, limit: poll.voterCap });
+  return t(poll.kind === "image" ? "countImages" : "countVideos", { count: poll.items.length });
 };
 ---
-<App title="Your polls">
+<App title={t("pollsYourPolls")}>
   <div class="page-head">
-    <h1>Your polls</h1>
-    {polls.length > 0 && <a class="btn btn--primary" href="/app/new">Create a poll</a>}
+    <h1>{t("pollsYourPolls")}</h1>
+    {polls.length > 0 && <a class="btn btn--primary" href="/app/new">{t("pollsCreateAPoll")}</a>}
   </div>
 
   <div class="notice notice--danger list-error" role="alert" data-list-error hidden></div>
 
   {
     polls.length === 0 ? (
-      <EmptyState title="No polls yet">
-        Upload 2 to 16 images or videos, ask a question and share one link.
-        <a slot="actions" class="btn btn--primary" href="/app/new">Create a poll</a>
+      <EmptyState title={t("pollsNoPollsYet")}>
+        {t("pollsUpload2To16ImagesOrVideos")}
+        <a slot="actions" class="btn btn--primary" href="/app/new">{t("pollsCreateAPoll")}</a>
       </EmptyState>
     ) : (
       <ul class="poll-list">
@@ -50,16 +52,16 @@ const count = (poll: (typeof polls)[number]) => {
                 <PollStatus status={poll.status} full={poll.admittedCount >= poll.voterCap} />
                 <span>{count(poll)}</span>
                 <span class:list={[daysLeft(poll.expiresAt) <= 3 && "expiring"]}>
-                  Deleted in {daysLeft(poll.expiresAt)} {daysLeft(poll.expiresAt) === 1 ? "day" : "days"}
+                  {t("countDeletedInDays", { count: daysLeft(poll.expiresAt) })}
                 </span>
               </p>
             </div>
             <div class="poll-row-actions">
               <button class="btn btn--quiet btn--sm" type="button" data-duplicate>
-                Duplicate
+                {t("pollsDuplicate")}
               </button>
               <button class="btn btn--quiet btn--sm" type="button" data-delete>
-                Delete
+                {t("pollsDelete")}
               </button>
             </div>
           </li>
@@ -81,7 +83,10 @@ const count = (poll: (typeof polls)[number]) => {
 </style>
 
 <script>
+  import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog, type Poll } from "../../components/app/client";
+
+  const t = browserMessages();
 
   const error = document.querySelector<HTMLElement>("[data-list-error]")!;
   const fail = (message: string) => {
@@ -96,22 +101,22 @@ const count = (poll: (typeof polls)[number]) => {
     row.querySelector<HTMLButtonElement>("[data-duplicate]")!.addEventListener("click", async (event) => {
       const button = event.currentTarget as HTMLButtonElement;
       button.disabled = true;
-      button.textContent = "Duplicating…";
+      button.textContent = t("pollsDuplicating");
       try {
         const copy = await api<Poll>(`/polls/${id}/duplicate`, "POST");
         location.href = `/app/polls/${copy.id}`;
       } catch (problem) {
         fail((problem as Error).message);
         button.disabled = false;
-        button.textContent = "Duplicate";
+        button.textContent = t("pollsDuplicate");
       }
     });
 
     row.querySelector<HTMLButtonElement>("[data-delete]")!.addEventListener("click", async () => {
       const ok = await confirmDialog({
-        title: "Delete this poll?",
-        body: `"${question}" and all its files and votes will be deleted. The voting link stops working right away.`,
-        confirm: "Delete poll",
+        title: t("pollsDeleteThisPoll"),
+        body: t("pollsQuestionAndAllItsFilesAndVotes", { question: question }),
+        confirm: t("pollsDeletePoll"),
         danger: true,
       });
       if (!ok) return;

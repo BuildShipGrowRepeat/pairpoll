@@ -12,6 +12,8 @@ Updated 21 Dec 2026. Everything in `docs/SPEC.md` is built. Live at https://pair
 
 ## What exists
 
+- In the i18n worktree, Part A provides six-language support (`en`, `es`, `de`, `ru`, `pl`, `uk`). English messages live in `src/i18n/en.ts`; other catalogs and content translations are still empty. Localized public routes appear only when their translations exist. Private pages (including the now server-rendered sign-in confirmation) use `Accept-Language` and `no-store`. Part A is local working-tree code.
+
 - One Cloudflare Worker (Astro 7 + `@astrojs/cloudflare`). `src/worker.ts` serves the site, OAuth provider and daily cleanup cron. D1 `DB` for data, R2 `MEDIA` for files, and KV `OAUTH_KV` for hashed OAuth clients, grants and tokens. Migrations `0001`–`0003`.
 - Voting: `src/lib/knockout.ts` replays top-1/3/5 knockouts for 2–16 items (every size, top size and bye arrangement tested). Plays-once videos, resume in the same browser, voter cap, Turnstile on sign-in and join.
 - REST API `/api/v1` (contract in `docs/API.md`): email sign-in, sessions, API keys, CLI device approval, polls, uploads, voting, results, CSV/JSON export, share links, media with ranges, account deletion, owner moderation.

@@ -1,8 +1,11 @@
+import { browserMessages } from "../../i18n/browser";
 // The voter's flow: intro with the rules, name and start; the pairs; the voter's own top list;
 // and every state a poll link can be in. Used by /p/<code> and by the creator's preview.
 import { ApiError, announce, h, mediaUrl, sticker, type PublicPoll, type VoterState } from "../app/client";
 import { createCheck } from "../app/turnstile";
 import { pairCount, type Driver } from "./driver";
+
+const t = browserMessages();
 
 type Item = PublicPoll["items"][number];
 interface Tile {
@@ -26,12 +29,12 @@ export interface VoterOptions {
 }
 
 const STATUS: Record<StatusKey, [string, string]> = {
-  draft: ["This poll isn't open yet", "The person who made it hasn't started the vote. Try this link again later."],
-  closed: ["This poll is closed", "Voting has ended, so no more picks can be made."],
-  full: ["This poll is full", "It has reached its limit of voters, so no one else can start."],
-  expired: ["This poll has ended", "Polls and their files are deleted 30 days after they're made."],
-  removed: ["Your vote was removed", "The person who made this poll removed your vote. You can't vote again in this browser."],
-  gone: ["This poll isn't available", "It may have been deleted. Ask the person who sent the link."],
+  draft: [t("voterThisPollIsnTOpenYet"), t("voterThePersonWhoMadeItHasnT")],
+  closed: [t("voterThisPollIsClosed"), t("voterVotingHasEndedSoNoMorePicks")],
+  full: [t("voterThisPollIsFull"), t("voterItHasReachedItsLimitOfVoters")],
+  expired: [t("voterThisPollHasEnded"), t("voterPollsAndTheirFilesAreDeleted30")],
+  removed: [t("voterYourVoteWasRemoved"), t("voterThePersonWhoMadeThisPollRemoved")],
+  gone: [t("voterThisPollIsnTAvailable"), t("voterItMayHaveBeenDeletedAskThe")],
 };
 
 const ERROR_STATUS: Record<string, StatusKey> = {
@@ -70,7 +73,6 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Phones load only metadata until the voter taps play; desktops may buffer ahead.
   const preload = window.matchMedia("(pointer: fine)").matches ? "auto" : "metadata";
-  const noun = isVideo ? "video" : "image";
   const ratios = new Map<string, Promise<number | null>>();
   let check: ReturnType<typeof createCheck> | null = null;
   let onVisible: (() => void) | null = null;
@@ -149,13 +151,13 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
     const total = pairCount(ids, poll.topSize);
     const places = Math.min(poll.topSize, ids.length);
     const rules = [
-      `You'll see ${total} pairs of ${noun}s, one pair at a time.`,
+      t(isVideo ? "voterVideoPairs" : "voterImagePairs", { count: total }),
       ...(playsOnce
-        ? ["Tap each video to play it. It plays once, with sound, and can't be paused or replayed.", "When both have played, pick the one you like more."]
+        ? [t("voterTapEachVideoToPlayItIt"), t("voterWhenBothHavePlayedPickTheOne")]
         : isVideo
-          ? ["Watch both as much as you like, then pick the one you like more."]
-          : ["Tap the one you like more. To look closer, open it larger first."]),
-      places === 1 ? "At the end you'll see your own pick." : `At the end you'll see your own top ${places}.`,
+          ? [t("voterWatchBothAsMuchAsYouLike")]
+          : [t("voterTapTheOneYouLikeMoreTo")]),
+      places === 1 ? t("voterAtTheEndYouLlSeeYour") : t("voterAtTheEndYouLlSeeYour2", { places: places }),
     ];
 
     const name = h("input", {
@@ -168,7 +170,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       "aria-describedby": "voter-name-hint voter-name-error",
     });
     const error = h("p", { class: "field-error", id: "voter-name-error", "aria-live": "polite" });
-    const start = h("button", { type: "submit", class: "btn btn--primary btn--lg btn--block" }, "All clear, start");
+    const start = h("button", { type: "submit", class: "btn btn--primary btn--lg btn--block" }, t("voterAllClearStart"));
     const widget = h("div", { class: "turnstile" });
     const list = h("ol", { class: "rules" }, rules.map((rule) => h("li", null, rule)));
     const form = h(
@@ -177,8 +179,8 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       h(
         "div",
         { class: "field" },
-        h("label", { class: "field-label", for: "voter-name" }, "Your name"),
-        h("p", { class: "field-hint", id: "voter-name-hint" }, options.previewBack ? "In the preview, any name works." : "The person who made this poll sees your name. They can choose to show it to others with the results."),
+        h("label", { class: "field-label", for: "voter-name" }, t("voterYourName")),
+        h("p", { class: "field-hint", id: "voter-name-hint" }, options.previewBack ? t("voterInThePreviewAnyNameWorks") : t("voterThePersonWhoMadeThisPollSees")),
         name,
         error,
       ),
@@ -200,15 +202,15 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         name.setAttribute("aria-invalid", "true");
         name.focus();
       };
-      if (!value) return problem("Enter your name to start.");
+      if (!value) return problem(t("voterEnterYourNameToStart"));
       start.disabled = true;
-      start.textContent = "Starting…";
+      start.textContent = t("voterStarting");
       try {
         const state = await driver.join(value, () => (check ? check.token() : Promise.resolve("")));
         render(state, true);
       } catch (thrown) {
         start.disabled = false;
-        start.textContent = "All clear, start";
+        start.textContent = t("voterAllClearStart");
         fail(thrown, problem);
       }
     });
@@ -251,7 +253,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         "p",
         { class: "vote-count" },
         h("span", { class: "pegs", "aria-hidden": "true" }, pegs),
-        `Pair ${state.index + 1} of ${state.total}`,
+        t("voterPairNumberOfTotal", { number: state.index + 1, total: state.total }),
       ),
     );
     document.title = `${poll.question} | Pairpoll`;
@@ -267,12 +269,12 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
     const duel = h(
       "div",
       { class: `duel${ratio < 1.2 ? " duel--portrait" : ""}${entering ? " is-dealt" : ""}`, style: `--ratio-n: ${ratio}` },
-      h("div", { class: "duel-pair" }, tiles[0].card, h("span", { class: "duel-or", "aria-hidden": "true" }, "or"), tiles[1].card),
+      h("div", { class: "duel-pair" }, tiles[0].card, h("span", { class: "duel-or", "aria-hidden": "true" }, t("voterOr")), tiles[1].card),
     );
     tiles.forEach((tile) => tile.card.querySelector<HTMLElement>(".frame")!.style.setProperty("--ratio", String(ratio)));
 
     const say = (text: string, error = false) => {
-      statusLine.replaceChildren(h("span", { class: "visually-hidden" }, `Pair ${current.index + 1} of ${current.total}. `), text);
+      statusLine.replaceChildren(h("span", { class: "visually-hidden" }, t("voterPairNumberOfTotal2", { number: current.index + 1, total: current.total })), text);
       statusLine.classList.toggle("is-error", error);
     };
 
@@ -287,7 +289,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         tile.card.querySelectorAll("button").forEach((button) => (button.disabled = true));
       });
       pegs[current.index]?.classList.replace("is-now", "is-popped");
-      say("Picked.");
+      say(t("voterPicked"));
       // Long enough to see the sticker land; the next pair is usable about 260 ms after the pick.
       const pause = wait(reduce.matches ? 120 : 260);
       try {
@@ -302,24 +304,24 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
           tile.card.querySelectorAll("button").forEach((button) => (button.disabled = false));
           tile.sync?.();
         });
-        fail(error, (message) => say(`${message} Your pick wasn't saved; pick again.`, true));
+        fail(error, (message) => say(t("voterErrorYourPickWasnTSavedPick", { error: message }), true));
       }
     }
 
     function imageTile(item: Item, slot: number): Tile {
-      const label = slot ? "second" : "first";
+      const second = slot === 1;
       const src = mediaUrl(item.mediaId);
       const card = h(
         "div",
         { class: "duel-card", dataset: { item: item.id } },
         h(
           "button",
-          { type: "button", class: "duel-hit", "aria-label": `Pick the ${label} image`, onclick: () => pick(item.id) },
+          { type: "button", class: "duel-hit", "aria-label": t(second ? "voterPickSecondImage" : "voterPickFirstImage"), onclick: () => pick(item.id) },
           h("span", { class: "frame" }, h("img", { src, alt: "", draggable: "false" })),
         ),
         h(
           "button",
-          { type: "button", class: "duel-zoom", "aria-label": `View the ${label} image larger`, title: "View larger", onclick: () => viewLarger(src, label, () => pick(item.id)) },
+          { type: "button", class: "duel-zoom", "aria-label": t(second ? "voterZoomSecondImage" : "voterZoomFirstImage"), title: t("voterViewLarger"), onclick: () => viewLarger(src, second, () => pick(item.id)) },
           svg(ZOOM_ICON, "0 0 20 20", { fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linecap": "round", "stroke-linejoin": "round" }),
         ),
         sticker(),
@@ -341,7 +343,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         controlslist: "nodownload noplaybackrate noremoteplayback",
         controls: !playsOnce,
         tabindex: playsOnce ? "-1" : undefined,
-        "aria-label": `Video ${number}`,
+        "aria-label": t("voterVideoNumber", { number: number }),
         oncontextmenu: (event: Event) => event.preventDefault(),
       });
       video.src = mediaUrl(item.mediaId) + (!playsOnce && !poster ? "#t=0.1" : "");
@@ -349,7 +351,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       const pickButton = h(
         "button",
         { type: "button", class: "btn btn--primary btn--block duel-pick", onclick: () => pick(item.id) },
-        `Pick video ${number}`,
+        t("voterPickVideoNumber", { number: number }),
       );
       const card = h("div", { class: "duel-card", dataset: { item: item.id } }, h("div", { class: "duel-face" }, frame), sticker(), pickButton);
       const tile: Tile = { item, card, video, pickButton };
@@ -358,9 +360,9 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       // Plays once: a cover starts playback on tap; no controls, so no pause, seek or replay.
       const cover = h(
         "button",
-        { type: "button", class: "tile-cover", "aria-label": `Play video ${number}`, onclick: () => play() },
+        { type: "button", class: "tile-cover", "aria-label": t("voterPlayVideoNumber", { number: number }), onclick: () => play() },
         h("span", { class: "tile-play" }, svg(PLAY_ICON, "0 0 24 24", { fill: "#fff" })),
-        h("span", { class: "tile-cover-label" }, `Video ${number}`),
+        h("span", { class: "tile-cover-label" }, t("voterVideoNumber", { number: number })),
       );
       const note = h("div", { class: "tile-note", role: "status" });
       const seal = h(
@@ -370,7 +372,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
           "span",
           null,
           svg(CHECK_ICON, "0 0 24 24", { fill: "none", stroke: "#fff", "stroke-width": "2.5", "stroke-linecap": "round", "stroke-linejoin": "round" }),
-          "Played",
+          t("voterPlayed"),
         ),
       );
       const disc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -407,7 +409,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         playing = slot;
         setNote();
         tiles.forEach((t) => t.sync?.());
-        say(`Playing video ${number}.`);
+        say(t("voterPlayingVideoNumber", { number: number }));
         video.currentTime = 0;
         try {
           await video.play();
@@ -415,7 +417,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
           // The browser blocked playback; the cover takes another tap.
           playing = null;
           tiles.forEach((t) => t.sync?.());
-          say(`Tap video ${number} to play it.`);
+          say(t("voterTapVideoNumberToPlayIt", { number: number }));
         }
       }
 
@@ -424,14 +426,14 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       };
 
       video.addEventListener("waiting", () => {
-        if (playing === slot) setNote(h("span", { class: "spinner", "aria-hidden": "true" }), "Loading…");
+        if (playing === slot) setNote(h("span", { class: "spinner", "aria-hidden": "true" }), t("voterLoading"));
       });
       video.addEventListener("playing", () => {
         if (playing === slot) setNote();
       });
       video.addEventListener("pause", () => {
         if (playing !== slot || video.ended || document.visibilityState === "hidden") return;
-        setNote(h("button", { type: "button", class: "btn btn--primary", onclick: resume }, "Keep watching"));
+        setNote(h("button", { type: "button", class: "btn btn--primary", onclick: resume }, t("voterKeepWatching")));
       });
       video.addEventListener("error", () => {
         if (current.played[slot]) return;
@@ -439,7 +441,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         tiles.forEach((t) => t.sync?.());
         cover.hidden = true;
         setNote(
-          "This video didn't load.",
+          t("voterThisVideoDidnTLoad"),
           h("button", {
             type: "button",
             class: "btn btn--secondary",
@@ -449,9 +451,9 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
               tiles.forEach((t) => t.sync?.());
               cover.focus();
             },
-          }, "Try again"),
+          }, t("voterTryAgain")),
         );
-        say(`Video ${number} didn't load. Try again.`, true);
+        say(t("voterVideoNumberDidnTLoadTryAgain", { number: number }), true);
       });
       video.addEventListener("ended", () => void record());
 
@@ -463,16 +465,16 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
           current = next;
           tiles.forEach((t) => t.sync?.());
           if (current.played.every(Boolean)) {
-            say("Both played. Pick the one you like more.");
+            say(t("voterBothPlayedPickTheOneYouLike"));
             if (stage.contains(document.activeElement) || document.activeElement === document.body) tiles[0].pickButton?.focus();
           } else {
             const other = 1 - slot;
-            say(`Now play video ${other + 1}.`);
+            say(t("voterNowPlayVideoNumber", { number: other + 1 }));
             tiles[other].card.querySelector<HTMLElement>(".tile-cover")?.focus();
           }
         } catch (error) {
           fail(error, (message) =>
-            setNote(message, h("button", { type: "button", class: "btn btn--secondary", onclick: () => void record() }, "Try again")),
+            setNote(message, h("button", { type: "button", class: "btn btn--secondary", onclick: () => void record() }, t("voterTryAgain"))),
           );
         }
       }
@@ -489,14 +491,12 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
 
     if (playsOnce) {
       const remaining = current.played.findIndex((played) => !played);
-      say(remaining === -1 ? "Both played. Pick the one you like more." : current.played.some(Boolean) ? `Now play video ${remaining + 1}.` : "Tap a video to play it. Each plays once.");
+      say(remaining === -1 ? t("voterBothPlayedPickTheOneYouLike") : current.played.some(Boolean) ? t("voterNowPlayVideoNumber", { number: remaining + 1 }) : t("voterTapAVideoToPlayItEach"));
     } else if (keys) {
       statusLine.replaceChildren(
-        h("span", { class: "visually-hidden" }, `Pair ${current.index + 1} of ${current.total}. `),
-        "Click the one you like more, or press ",
-        h("kbd", null, "←"),
-        " ",
-        h("kbd", null, "→"),
+        h("span", { class: "visually-hidden" }, t("voterPairNumberOfTotal2", { number: current.index + 1, total: current.total })),
+        ...t("voterKeyboardInstructions").split(/(\{left\}|\{right\})/g).map((part) =>
+          part === "{left}" ? h("kbd", null, "←") : part === "{right}" ? h("kbd", null, "→") : part),
       );
       onKey = (side) => {
         if (busy) return;
@@ -504,22 +504,22 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         void pick(tiles[side].item.id);
       };
     } else {
-      say(isVideo ? "Watch both, then pick the one you like more." : "Tap the one you like more.");
+      say(isVideo ? t("voterWatchBothThenPickTheOneYou") : t("voterTapTheOneYouLikeMore"));
     }
     if (entering && hadFocus) stage.querySelector<HTMLElement>(".duel-hit, .tile-cover:not([hidden]), .duel-pick:not([hidden]), video[controls]")?.focus();
-    if (entering) announce(`Pair ${state.index + 1} of ${state.total}.`);
+    if (entering) announce(t("voterPairNumberOfTotal3", { number: state.index + 1, total: state.total }));
   }
 
-  function viewLarger(src: string, label: string, onPick: () => void) {
+  function viewLarger(src: string, second: boolean, onPick: () => void) {
     const dialog = h(
       "dialog",
-      { class: "dialog viewer", "aria-label": `The ${label} image` },
+      { class: "dialog viewer", "aria-label": t(second ? "voterSecondImage" : "voterFirstImage") },
       h("img", { src, alt: "" }),
       h(
         "div",
         { class: "actions" },
-        h("button", { type: "button", class: "btn btn--primary", onclick: () => (dialog.close(), onPick()) }, "Pick this one"),
-        h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close() }, "Close"),
+        h("button", { type: "button", class: "btn btn--primary", onclick: () => (dialog.close(), onPick()) }, t("voterPickThisOne")),
+        h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close() }, t("voterClose")),
       ),
     );
     dialog.addEventListener("click", (event) => {
@@ -533,13 +533,13 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
   // End --------------------------------------------------------------------------
 
   function done(ranking: string[], already: boolean) {
-    document.title = `Your top list | Pairpoll`;
-    const title = ranking.length === 1 ? "Your pick" : `Your top ${ranking.length}`;
+    document.title = t("voterTopListTitle");
+    const title = ranking.length === 1 ? t("voterYourPick") : t("voterYourTopCount", { count: ranking.length });
     const lead = options.previewBack
-      ? "This was a preview. Nothing was saved."
+      ? t("voterThisWasAPreviewNothingWasSaved")
       : already
-        ? "You already voted in this poll. This is your top list."
-        : "Your picks are saved. You can close this page.";
+        ? t("voterYouAlreadyVotedInThisPollThis")
+        : t("voterYourPicksAreSavedYouCanClose");
     const list = h(
       "ol",
       { class: `top-list${ranking.length > 1 ? " has-many" : ""}`, dataset: { count: String(ranking.length) } },
@@ -551,7 +551,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
         return h(
           "li",
           null,
-          h("span", { class: "top-place" }, String(place + 1), h("span", { class: "visually-hidden" }, `: ${noun} ${place + 1} of your list`)),
+          h("span", { class: "top-place" }, String(place + 1), h("span", { class: "visually-hidden" }, t(isVideo ? "voterVideoPlace" : "voterImagePlace", { number: place + 1 }))),
           h("div", { class: "top-frame" }, h("span", { class: "frame", style: "--ratio: 16 / 9" }, media)),
         );
       }),
@@ -567,8 +567,8 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
           ? h(
               "div",
               { class: "actions" },
-              h("button", { type: "button", class: "btn btn--primary", onclick: () => location.reload() }, "Start again"),
-              h("a", { class: "btn btn--secondary", href: options.previewBack }, "Back to the draft"),
+              h("button", { type: "button", class: "btn btn--primary", onclick: () => location.reload() }, t("voterStartAgain")),
+              h("a", { class: "btn btn--secondary", href: options.previewBack }, t("voterBackToTheDraft")),
             )
           : null,
       ),
@@ -590,21 +590,21 @@ export function mountReport(button: HTMLButtonElement, code: string, send: (reas
   button.addEventListener("click", () => {
     const reason = h("textarea", { class: "input", id: "report-reason", maxlength: "500", required: true, rows: "4" });
     const error = h("p", { class: "field-error", "aria-live": "polite" });
-    const submit = h("button", { type: "submit", class: "btn btn--primary" }, "Send report");
+    const submit = h("button", { type: "submit", class: "btn btn--primary" }, t("voterSendReport"));
     const body = h(
       "form",
       { novalidate: true },
-      h("h2", { id: "report-title" }, "Report this poll"),
-      h("p", null, "Tell us what's wrong, for example spam, abuse or someone else's work. The person who made the poll doesn't see reports."),
-      h("div", { class: "field" }, h("label", { class: "field-label", for: "report-reason" }, "What's wrong?"), reason, error),
-      h("div", { class: "actions dialog-actions" }, submit, h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close() }, "Cancel")),
+      h("h2", { id: "report-title" }, t("voterReportThisPoll")),
+      h("p", null, t("voterTellUsWhatSWrongForExample")),
+      h("div", { class: "field" }, h("label", { class: "field-label", for: "report-reason" }, t("voterWhatSWrong")), reason, error),
+      h("div", { class: "actions dialog-actions" }, submit, h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close() }, t("voterCancel"))),
     );
     const dialog = h("dialog", { class: "dialog", "aria-labelledby": "report-title", dataset: { code } }, body);
     body.addEventListener("submit", async (event) => {
       event.preventDefault();
       const text = reason.value.trim();
       if (!text) {
-        error.textContent = "Say briefly what's wrong.";
+        error.textContent = t("voterSayBrieflyWhatSWrong");
         reason.focus();
         return;
       }
@@ -613,9 +613,9 @@ export function mountReport(button: HTMLButtonElement, code: string, send: (reas
         await send(text);
         dialog.replaceChildren(
           h("div", { class: "stack-sm" },
-            h("h2", { tabindex: "-1" }, "Thanks for reporting"),
-            h("p", null, "We'll review this poll."),
-            h("div", { class: "actions dialog-actions" }, h("button", { type: "button", class: "btn btn--primary", onclick: () => dialog.close() }, "Close"))),
+            h("h2", { tabindex: "-1" }, t("voterThanksForReporting")),
+            h("p", null, t("voterWeLlReviewThisPoll")),
+            h("div", { class: "actions dialog-actions" }, h("button", { type: "button", class: "btn btn--primary", onclick: () => dialog.close() }, t("voterClose")))),
         );
         dialog.querySelector("h2")!.focus();
       } catch (problem) {

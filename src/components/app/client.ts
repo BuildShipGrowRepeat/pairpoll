@@ -1,8 +1,12 @@
+import { apiErrorMessage } from "../../i18n/api-errors";
+import { browserLanguage, browserMessages } from "../../i18n/browser";
 // Browser helpers shared by the creator app and the voter page: API calls, safe DOM building,
 // formatting, copying, confirmation dialogs and screen-reader announcements.
 import type { getPoll } from "../../server/polls";
 import type { getResults } from "../../server/results";
 import type { getPublicPoll, VoterState } from "../../server/runs";
+
+const t = browserMessages();
 
 export type Poll = Awaited<ReturnType<typeof getPoll>>;
 export type Item = Poll["items"][number];
@@ -21,11 +25,13 @@ export class ApiError extends Error {
   }
 }
 
-const OFFLINE = "Pairpoll could not be reached. Check your connection and try again.";
+const OFFLINE = t("clientPairpollCouldNotBeReachedCheckYour");
 
 function toError(status: number, data: unknown): ApiError {
   const error = (data as { error?: { code?: string; message?: string; details?: unknown } } | null)?.error;
-  return new ApiError(status, error?.code ?? "internal_error", error?.message ?? "Something went wrong. Try again.", error?.details);
+  const code = error?.code ?? "internal_error";
+  const message = error?.message ?? t("clientSomethingWentWrongTryAgain");
+  return new ApiError(status, code, apiErrorMessage(browserLanguage(), code, message, error?.details), error?.details);
 }
 
 /** JSON request to /api/v1. Throws ApiError with the server's code and message. */
@@ -34,7 +40,7 @@ export async function api<T>(path: string, method = "GET", body?: unknown): Prom
   try {
     response = await fetch(`/api/v1${path}`, {
       method,
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      headers: body === undefined ? undefined : { "Content-Type": "application/json", ...(path === "/auth/link" && { "X-Pairpoll-Language": browserLanguage() }) },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
     });
@@ -61,7 +67,7 @@ export function upload<T>(path: string, file: Blob, name: string | null, onProgr
     };
     xhr.onload = () => (xhr.status < 300 ? resolve(xhr.response as T) : reject(toError(xhr.status, xhr.response)));
     xhr.onerror = () => reject(new ApiError(0, "network", OFFLINE));
-    xhr.onabort = () => reject(new ApiError(0, "aborted", "The upload was stopped."));
+    xhr.onabort = () => reject(new ApiError(0, "aborted", t("clientTheUploadWasStopped")));
     xhr.send(file);
   });
   return { done, abort: () => xhr.abort() };
@@ -127,7 +133,7 @@ export function sticker(): HTMLElement {
   return h("span", { class: "sticker", "aria-hidden": "true" }, svg);
 }
 
-const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+const relative = new Intl.RelativeTimeFormat(browserLanguage(), { numeric: "auto" });
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["day", 86_400_000],
   ["hour", 3_600_000],
@@ -140,20 +146,19 @@ export function fromNow(ms: number, now = Date.now()): string {
   for (const [unit, size] of UNITS) {
     if (Math.abs(diff) >= size) return relative.format(Math.round(diff / size), unit);
   }
-  return "just now";
+  return t("clientJustNow");
 }
 
 export function dateTime(ms: number): string {
-  return new Date(ms).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return new Date(ms).toLocaleString(browserLanguage() === "en" && /^en(?:-|$)/i.test(navigator.language) ? navigator.language : browserLanguage(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
 export function fileSize(bytes: number): string {
-  if (bytes < 1_000_000) return `${Math.max(1, Math.round(bytes / 1000))} KB`;
-  return `${(bytes / 1_000_000).toFixed(bytes < 10_000_000 ? 1 : 0)} MB`;
-}
-
-export function plural(count: number, one: string, many = `${one}s`): string {
-  return `${count} ${count === 1 ? one : many}`;
+  if (bytes < 1_000_000) return t("clientKilobytes", { size: Math.max(1, Math.round(bytes / 1000)) });
+  const digits = bytes < 10_000_000 ? 1 : 0;
+  const size = browserLanguage() === "en" ? (bytes / 1_000_000).toFixed(digits)
+    : new Intl.NumberFormat(browserLanguage(), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(bytes / 1_000_000);
+  return t("clientMegabytes", { size });
 }
 
 let announcer: HTMLElement | null = null;
@@ -166,20 +171,20 @@ export function announce(message: string) {
 
 /** Copies text and confirms on the button itself for two seconds. */
 export async function copyText(button: HTMLButtonElement, text: string) {
-  const label = button.dataset.label ?? button.textContent ?? "Copy";
+  const label = button.dataset.label ?? button.textContent ?? t("clientCopy");
   button.dataset.label = label;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = "Copied";
-    announce("Copied to the clipboard.");
+    button.textContent = t("clientCopied");
+    announce(t("clientCopiedToTheClipboard"));
   } catch {
-    button.textContent = "Select and copy";
+    button.textContent = t("clientSelectAndCopy");
   }
   window.setTimeout(() => (button.textContent = label), 2000);
 }
 
 /** A read-only text field with a copy button, used for links and API keys. */
-export function copyField(value: string, label: string, buttonLabel = "Copy link"): HTMLElement {
+export function copyField(value: string, label: string, buttonLabel = t("clientCopyLink")): HTMLElement {
   const input = h("input", { class: "input copy-input", readonly: true, value, "aria-label": label, onfocus: () => input.select() });
   const button = h("button", { type: "button", class: "btn btn--primary", onclick: () => copyText(button, value) }, buttonLabel);
   return h("div", { class: "copy-field" }, input, button);
@@ -217,12 +222,12 @@ export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
         h("h2", { id: "confirm-title" }, options.title),
         h("p", null, options.body),
         input &&
-          h("div", { class: "field" }, h("label", { class: "field-label", for: "confirm-typed" }, `Type ${options.typed} to confirm`), input),
+          h("div", { class: "field" }, h("label", { class: "field-label", for: "confirm-typed" }, t("clientTypeWordToConfirm", { word: options.typed! })), input),
         h(
           "div",
           { class: "actions dialog-actions" },
           confirm,
-          h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close("cancel") }, "Cancel"),
+          h("button", { type: "button", class: "btn btn--quiet", onclick: () => dialog.close("cancel") }, t("clientCancel")),
         ),
       ),
     );

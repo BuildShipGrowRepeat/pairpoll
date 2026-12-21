@@ -1,0 +1,34 @@
+---
+import { getEntry } from "astro:content";
+import { translatedPages } from "../../i18n/public";
+import Home from "../index.astro";
+import About from "../about.astro";
+import Feedback from "../feedback.astro";
+import Uses from "../for/index.astro";
+import Guides from "../guides/index.astro";
+import Alternatives from "../alternatives/index.astro";
+import Use from "../for/[slug].astro";
+import Guide from "../guides/[slug].astro";
+import Alternative from "../alternatives/[slug].astro";
+
+export async function getStaticPaths() {
+  return (await translatedPages()).map(({ language, path }) => ({
+    params: { lang: language, path: path.slice(1) || undefined },
+    props: { language, path },
+  }));
+}
+const { language, path } = Astro.props;
+const [, section, slug] = path.split("/");
+const use = section === "for" && slug ? await getEntry("uses", `${language}/${slug}`) : undefined;
+const guide = section === "guides" && slug ? await getEntry("guides", `${language}/${slug}`) : undefined;
+const alt = section === "alternatives" && slug ? await getEntry("alternatives", `${language}/${slug}`) : undefined;
+---
+{path === "/" && <Home />}
+{path === "/about" && <About />}
+{path === "/feedback" && <Feedback />}
+{path === "/for" && <Uses />}
+{path === "/guides" && <Guides />}
+{path === "/alternatives" && <Alternatives />}
+{use && <Use use={use} />}
+{guide && <Guide guide={guide} />}
+{alt && <Alternative alt={alt} />}

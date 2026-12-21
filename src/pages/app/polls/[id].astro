@@ -1,4 +1,5 @@
 ---
+import { messagesFor } from "../../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../../layouts/App.astro";
 import EmptyState from "../../../components/EmptyState.astro";
@@ -9,6 +10,8 @@ import { ServerError } from "../../../server/errors";
 import { getPoll } from "../../../server/polls";
 import { getResults } from "../../../server/results";
 import "../../../styles/app.css";
+
+const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
@@ -26,12 +29,12 @@ try {
 }
 const results = poll && poll.status !== "draft" ? await getResults(env.DB, auth.accountId, id) : null;
 ---
-<App title={poll ? poll.question : "Poll not found"}>
+<App title={poll ? poll.question : t("pollPagePollNotFound")}>
   {
     !poll ? (
-      <EmptyState title="This poll isn't here">
-        It may have been deleted, or it expired 30 days after it was created.
-        <a slot="actions" class="btn btn--primary" href="/app">Your polls</a>
+      <EmptyState title={t("pollPageThisPollIsnTHere")}>
+        {t("pollPageItMayHaveBeenDeletedOrIt")}
+        <a slot="actions" class="btn btn--primary" href="/app">{t("pollPageYourPolls")}</a>
       </EmptyState>
     ) : results ? (
       <Results results={results} />

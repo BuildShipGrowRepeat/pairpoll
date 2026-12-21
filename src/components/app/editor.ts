@@ -1,14 +1,17 @@
+import { browserMessages } from "../../i18n/browser";
 // Draft editor: settings with autosave, uploads one file per request with progress and retry,
 // poster frames for videos, reorder and remove, preview, and opening the poll.
 import {
-  announce, api, ApiError, confirmDialog, copyField, fileSize, h, plural, sheetStrip, sticker, thumb, upload, type Item, type Poll,
+  announce, api, ApiError, confirmDialog, copyField, fileSize, h, sheetStrip, sticker, thumb, upload, type Item, type Poll,
 } from "./client";
+
+const t = browserMessages();
 
 type Kind = "image" | "video";
 
 const KINDS = {
-  image: { mimes: ["image/jpeg", "image/png", "image/webp", "image/gif"], max: 10_000_000, types: "JPEG, PNG, WebP or GIF", noun: "image" },
-  video: { mimes: ["video/mp4", "video/webm"], max: 30_000_000, types: "MP4 or WebM", noun: "video" },
+  image: { mimes: ["image/jpeg", "image/png", "image/webp", "image/gif"], max: 10_000_000 },
+  video: { mimes: ["video/mp4", "video/webm"], max: 30_000_000 },
 } as const;
 const MAX_ITEMS = 16;
 
@@ -108,7 +111,7 @@ export function mountEditor(root: HTMLElement) {
 
   let kind: Kind = poll?.kind ?? (kindInputs.find((input) => input.checked)?.value as Kind) ?? "image";
   const rows: Row[] = (poll?.items ?? []).map((item) => ({
-    key: item.id, name: item.label || "Untitled", status: "ready", item, progress: 1,
+    key: item.id, name: item.label || t("editorUntitled"), status: "ready", item, progress: 1,
   }));
   let focusAfter: { key: string; action: string } | null = null;
 
@@ -139,13 +142,13 @@ export function mountEditor(root: HTMLElement) {
   let saving: Promise<unknown> = Promise.resolve();
   function save(changes: Record<string, unknown>) {
     if (!poll) return;
-    setSave("Saving…");
+    setSave(t("editorSaving"));
     saving = saving.then(async () => {
       try {
         poll = await api<Poll>(`/polls/${poll!.id}`, "PATCH", changes);
-        setSave("Saved");
+        setSave(t("editorSaved"));
       } catch (problem) {
-        setSave(`Not saved. ${(problem as Error).message}`, true);
+        setSave(t("editorNotSavedError", { error: (problem as Error).message }), true);
       }
     });
   }
@@ -155,7 +158,7 @@ export function mountEditor(root: HTMLElement) {
     window.clearTimeout(questionTimer);
     const value = questionValue();
     if (!value) {
-      fieldError(question, questionError, "Enter a question. Voters see it above every pair.");
+      fieldError(question, questionError, t("editorEnterAQuestionVotersSeeItAbove"));
       return;
     }
     if (poll && value !== poll.question) save({ question: value });
@@ -173,7 +176,7 @@ export function mountEditor(root: HTMLElement) {
   cap.addEventListener("input", () => fieldError(cap, capError, ""));
   cap.addEventListener("change", () => {
     const value = capValue();
-    if (value === null) return fieldError(cap, capError, "Enter a whole number from 1 to 200.");
+    if (value === null) return fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
     if (poll && value !== poll.voterCap) save({ voterCap: value });
   });
 
@@ -188,7 +191,7 @@ export function mountEditor(root: HTMLElement) {
     kind = next;
     kindInputs.forEach((input) => (input.checked = input.value === next));
     $("[data-plays-once-row]").hidden = next !== "video";
-    $("[data-items-title]").textContent = next === "video" ? "Videos" : "Images";
+    $("[data-items-title]").textContent = next === "video" ? t("editorVideos") : t("editorImages");
     fileInput.accept = KINDS[next].mimes.join(",");
   }
 
@@ -208,11 +211,11 @@ export function mountEditor(root: HTMLElement) {
         poll = created;
         cap.value = String(created.voterCap);
         history.replaceState(null, "", `/app/polls/${created.id}`);
-        document.title = "Edit draft | Pairpoll";
-        $("[data-title]").textContent = "Edit draft";
+        document.title = t("editorEditDraftPairpoll");
+        $("[data-title]").textContent = t("editorEditDraft");
         $("[data-kind-hint]").hidden = false;
         $("[data-delete]").hidden = false;
-        setSave("Saved");
+        setSave(t("editorSaved"));
         return created;
       })
       .finally(() => (creating = null));
@@ -230,12 +233,12 @@ export function mountEditor(root: HTMLElement) {
     const other = kind === "image" ? "video" : "image";
     if (!rules.mimes.includes(file.type as never)) {
       if ((KINDS[other].mimes as readonly string[]).includes(file.type)) {
-        return `This is ${other === "image" ? "an image" : "a video"}. This poll compares ${kind}s.`;
+        return t(kind === "image" ? "editorWrongVideo" : "editorWrongImage");
       }
-      return `This file type isn't supported. Use ${rules.types}.`;
+      return t(kind === "image" ? "editorImageType" : "editorVideoType");
     }
-    if (file.size > rules.max) return `This file is ${fileSize(file.size)}. ${rules.noun[0].toUpperCase()}${rules.noun.slice(1)}s can be up to ${rules.max / 1_000_000} MB.`;
-    if (file.size === 0) return "This file is empty.";
+    if (file.size > rules.max) return t(kind === "image" ? "editorImageSize" : "editorVideoSize", { size: fileSize(file.size), limit: rules.max / 1_000_000 });
+    if (file.size === 0) return t("editorThisFileIsEmpty");
   }
 
   function addFiles(files: File[]) {
@@ -248,7 +251,7 @@ export function mountEditor(root: HTMLElement) {
     }
     for (const file of files) {
       let error = check(file);
-      if (!error && counted().length >= MAX_ITEMS) error = `A poll holds up to ${MAX_ITEMS} ${kind}s.`;
+      if (!error && counted().length >= MAX_ITEMS) error = t(kind === "image" ? "editorImageLimit" : "editorVideoLimit", { limit: MAX_ITEMS });
       const row: Row = { key: crypto.randomUUID(), name: file.name, file, status: error ? "error" : "queued", progress: 0, error };
       if (!error) {
         if (kind === "image") row.preview = URL.createObjectURL(file);
@@ -264,7 +267,7 @@ export function mountEditor(root: HTMLElement) {
       }
       rows.push(row);
     }
-    announce(`${plural(files.length, "file")} added.`);
+    announce(t("countFilesAdded", { count: files.length }));
     update();
     void pump();
   }
@@ -311,7 +314,7 @@ export function mountEditor(root: HTMLElement) {
       if (!rows.includes(row)) return;
       row.status = "ready";
       row.file = undefined;
-      announce(`${row.name} uploaded.`);
+      announce(t("editorNameUploaded", { name: row.name }));
     } catch (problem) {
       if (!rows.includes(row)) return;
       const error = problem as ApiError;
@@ -319,7 +322,7 @@ export function mountEditor(root: HTMLElement) {
       row.error = error.message;
       row.canRetry = !(error instanceof ApiError) || ![400, 409, 411, 413, 415].includes(error.status) || error.code === "poll_changed";
       if (error.code === "poll_limit") showError(error.message);
-      announce(`${row.name} failed to upload.`);
+      announce(t("editorNameFailedToUpload", { name: row.name }));
     }
     update();
   }
@@ -329,7 +332,7 @@ export function mountEditor(root: HTMLElement) {
     const element = list.querySelector<HTMLElement>(`[data-key="${row.key}"]`);
     element?.querySelector<HTMLElement>(".progress")?.style.setProperty("--done", String(share));
     const meta = element?.querySelector(".item-meta");
-    if (meta) meta.textContent = share < 1 ? `Uploading ${Math.round(share * 100)}%` : "Saving…";
+    if (meta) meta.textContent = share < 1 ? t("editorUploadingPercent", { percent: Math.round(share * 100) }) : t("editorSaving");
   }
 
   async function remove(row: Row) {
@@ -349,7 +352,7 @@ export function mountEditor(root: HTMLElement) {
     const index = rows.indexOf(row);
     rows.splice(index, 1);
     if (row.preview) URL.revokeObjectURL(row.preview);
-    announce(`${row.name} removed.`);
+    announce(t("editorNameRemoved", { name: row.name }));
     const next = rows[index] ?? rows[index - 1];
     focusAfter = next ? { key: next.key, action: "remove" } : null;
     update();
@@ -366,14 +369,14 @@ export function mountEditor(root: HTMLElement) {
     [rows[a], rows[b]] = [rows[b], rows[a]];
     focusAfter = { key: row.key, action: delta < 0 ? "up" : "down" };
     render();
-    announce(`${row.name} moved to position ${to + 1}.`);
-    setSave("Saving…");
+    announce(t("editorNameMovedToPositionPosition", { name: row.name, position: to + 1 }));
+    setSave(t("editorSaving"));
     try {
       await api(`/polls/${poll.id}/items/reorder`, "POST", { ids: ready().map((r) => r.item!.id) });
-      setSave("Saved");
+      setSave(t("editorSaved"));
     } catch (problem) {
       [rows[a], rows[b]] = [rows[b], rows[a]];
-      setSave(`Not saved. ${(problem as Error).message}`, true);
+      setSave(t("editorNotSavedError", { error: (problem as Error).message }), true);
       render();
     }
   }
@@ -387,10 +390,10 @@ export function mountEditor(root: HTMLElement) {
   }
 
   function rowMeta(row: Row) {
-    if (row.busy) return "Removing…";
-    if (row.status === "queued") return "Waiting to upload";
-    if (row.status === "uploading") return row.progress < 1 ? `Uploading ${Math.round(row.progress * 100)}%` : "Saving…";
-    if (row.status === "error") return row.error ?? "The upload failed.";
+    if (row.busy) return t("editorRemoving");
+    if (row.status === "queued") return t("editorWaitingToUpload");
+    if (row.status === "uploading") return row.progress < 1 ? t("editorUploadingPercent", { percent: Math.round(row.progress * 100) }) : t("editorSaving");
+    if (row.status === "error") return row.error ?? t("editorTheUploadFailed");
     return fileSize(row.item!.bytes);
   }
 
@@ -419,15 +422,15 @@ export function mountEditor(root: HTMLElement) {
           h(
             "div",
             { class: "item-actions" },
-            isReady && button("up", "Move up", "up", () => move(row, -1), locked || index === 0),
-            isReady && button("down", "Move down", "down", () => move(row, 1), locked || index === order.length - 1),
-            row.status === "error" && row.canRetry && button("retry", "Retry", "retry", () => {
+            isReady && button("up", t("editorMoveUp"), "up", () => move(row, -1), locked || index === 0),
+            isReady && button("down", t("editorMoveDown"), "down", () => move(row, 1), locked || index === order.length - 1),
+            row.status === "error" && row.canRetry && button("retry", t("editorRetry"), "retry", () => {
               row.status = "queued";
               focusAfter = { key: row.key, action: "remove" };
               update();
               void pump();
             }),
-            button("remove", isReady || row.status === "error" ? "Remove" : "Cancel upload", "remove", () => remove(row)),
+            button("remove", isReady || row.status === "error" ? t("editorRemove") : t("editorCancelUpload"), "remove", () => remove(row)),
           ),
         );
       }),
@@ -458,16 +461,16 @@ export function mountEditor(root: HTMLElement) {
     dropzone.classList.toggle("is-compact", rows.length > 0);
     pick.disabled = !enabled;
     $("[data-drop-label]").textContent = !canAdd()
-      ? "Enter the question first"
+      ? t("editorEnterTheQuestionFirst")
       : total >= MAX_ITEMS
-        ? `This poll has the maximum of ${MAX_ITEMS} ${rules.noun}s`
-        : `Drop ${rules.noun}s here`;
-    $("[data-drop-hint]").textContent = `${rules.types}, up to ${rules.max / 1_000_000} MB each. 2 to ${MAX_ITEMS} ${rules.noun}s.`;
-    $("[data-items-count]").textContent = total ? `${total} of ${MAX_ITEMS}` : "";
+        ? t(kind === "image" ? "editorMaximumImages" : "editorMaximumVideos", { limit: MAX_ITEMS })
+        : t(kind === "image" ? "editorDropImagesHere" : "editorDropVideosHere");
+    $("[data-drop-hint]").textContent = t(kind === "image" ? "editorImageHint" : "editorVideoHint", { size: rules.max / 1_000_000, limit: MAX_ITEMS });
+    $("[data-items-count]").textContent = total ? t("editorCountOfLimit", { count: total, limit: MAX_ITEMS }) : "";
 
     let hint = "";
-    if (pending()) hint = "Wait for the uploads to finish.";
-    else if (readyCount < 2) hint = `Add at least ${2 - readyCount} more ${readyCount === 1 ? rules.noun : `${rules.noun}s`} to open the poll.`;
+    if (pending()) hint = t("editorWaitForTheUploadsToFinish");
+    else if (readyCount < 2) hint = t(kind === "image" ? "editorAddImages" : "editorAddVideos", { count: 2 - readyCount });
     openHint.textContent = hint;
     const openable = Boolean(poll) && !hint;
     openButton.disabled = !openable;
@@ -514,17 +517,17 @@ export function mountEditor(root: HTMLElement) {
     const target = poll;
     if (!questionValue()) return saveQuestion();
     if (capValue() === null) {
-      fieldError(cap, capError, "Enter a whole number from 1 to 200.");
+      fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
       return cap.focus();
     }
     const ok = await confirmDialog({
-      title: "Open this poll?",
-      body: "People can vote as soon as you share the link. Items and settings can't change after this.",
-      confirm: "Open poll",
+      title: t("editorOpenThisPoll"),
+      body: t("editorPeopleCanVoteAsSoonAsYou"),
+      confirm: t("editorOpenPoll"),
     });
     if (!ok) return;
     openButton.disabled = true;
-    openButton.textContent = "Opening…";
+    openButton.textContent = t("editorOpening");
     window.clearTimeout(questionTimer);
     await saving;
     try {
@@ -534,13 +537,13 @@ export function mountEditor(root: HTMLElement) {
       const saved = poll!;
       if (Object.entries(shown).some(([key, value]) => saved[key as keyof typeof shown] !== value)) {
         poll = await api<Poll>(`/polls/${target.id}`, "PATCH", shown);
-        setSave("Saved");
+        setSave(t("editorSaved"));
       }
       await api(`/polls/${target.id}/items/reorder`, "POST", { ids: ready().map((row) => row.item!.id) });
       showOpened(await api<Poll>(`/polls/${target.id}/open`, "POST"));
     } catch (problem) {
       showError((problem as Error).message);
-      openButton.textContent = "Open poll";
+      openButton.textContent = t("editorOpenPoll");
       update();
     }
   });
@@ -560,7 +563,7 @@ export function mountEditor(root: HTMLElement) {
       if (!Object.keys(changes).length) return true;
       try {
         poll = await api<Poll>(`/polls/${poll!.id}`, "PATCH", changes);
-        setSave("Saved");
+        setSave(t("editorSaved"));
         return true;
       } catch (problem) {
         showError((problem as Error).message);
@@ -574,9 +577,9 @@ export function mountEditor(root: HTMLElement) {
   $("[data-delete]").addEventListener("click", async () => {
     if (!poll) return;
     const ok = await confirmDialog({
-      title: "Delete this draft?",
-      body: "The draft and its files will be deleted.",
-      confirm: "Delete draft",
+      title: t("editorDeleteThisDraft"),
+      body: t("editorTheDraftAndItsFilesWillBe"),
+      confirm: t("editorDeleteDraft"),
       danger: true,
     });
     if (!ok) return;
@@ -595,7 +598,7 @@ export function mountEditor(root: HTMLElement) {
           type: "button",
           class: "btn btn--secondary",
           onclick: () => navigator.share({ title: opened.question, url: link }).catch(() => {}),
-        }, "Share…")
+        }, t("editorShare"))
       : null;
     const panel = $("[data-opened]");
     panel.replaceChildren(
@@ -603,15 +606,15 @@ export function mountEditor(root: HTMLElement) {
         "div",
         { class: "opened" },
         h("div", { class: "opened-mark" }, sheetStrip(opened.kind, opened.items), sticker()),
-        h("h1", { tabindex: "-1" }, "Your poll is open"),
-        h("p", null, "Send this link to the people you want to ask. They don't need an account."),
-        copyField(link, "Voting link"),
-        h("div", { class: "actions" }, share, h("a", { class: "btn btn--secondary", href: `/app/polls/${opened.id}` }, "See results")),
+        h("h1", { tabindex: "-1" }, t("editorYourPollIsOpen")),
+        h("p", null, t("editorSendThisLinkToThePeopleYou")),
+        copyField(link, t("editorVotingLink")),
+        h("div", { class: "actions" }, share, h("a", { class: "btn btn--secondary", href: `/app/polls/${opened.id}` }, t("editorSeeResults"))),
       ),
     );
     $("[data-editing]").hidden = true;
     panel.hidden = false;
-    document.title = "Poll open | Pairpoll";
+    document.title = t("editorPollOpenPairpoll");
     panel.querySelector("h1")!.focus();
   }
 

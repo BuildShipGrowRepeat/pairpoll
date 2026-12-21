@@ -1,17 +1,20 @@
 ---
+import { messagesFor } from "../i18n";
+
+const t = messagesFor(Astro.locals.language);
 // Closing call to action on content pages.
 interface Props {
   title?: string;
 }
-const { title = "Make your own poll" } = Astro.props;
+const { title = t("ctaBandMakeYourOwnPoll") } = Astro.props;
 ---
 <section class="cta-band" aria-label={title}>
   <div class="wrap cta-band-row">
     <div>
       <h2>{title}</h2>
-      <p>Free. Upload 2 to 16 images or videos and share one link. Voters don't sign up.</p>
+      <p>{t("ctaBandFreeUpload2To16ImagesOr")}</p>
     </div>
-    <a class="btn btn--primary btn--lg" href="/app/new">Create a poll</a>
+    <a class="btn btn--primary btn--lg" href="/app/new">{t("ctaBandCreateAPoll")}</a>
   </div>
 </section>
 

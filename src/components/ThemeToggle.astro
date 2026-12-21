@@ -1,20 +1,23 @@
 ---
+import { messagesFor } from "../i18n";
+
+const t = messagesFor(Astro.locals.language);
 // Light, dark or system. System follows the device and is the default; light or dark is kept in
 // localStorage and applied before first paint by the inline script in Base.astro.
 // One per page (in the header). The menu is a popover: the browser closes it on Escape and on a click outside.
 const choices = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
+  { value: "light", label: t("themeToggleLight") },
+  { value: "dark", label: t("themeToggleDark") },
+  { value: "system", label: t("themeToggleSystem") },
 ];
 ---
-<button type="button" class="theme-toggle" popovertarget="theme-menu" aria-label="Theme" title="Theme">
+<button type="button" class="theme-toggle" popovertarget="theme-menu" aria-label={t("themeToggleTheme")} title={t("themeToggleTheme")}>
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle>
     <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
   </svg>
 </button>
-<div id="theme-menu" class="theme-menu" popover aria-label="Theme">
+<div id="theme-menu" class="theme-menu" popover aria-label={t("themeToggleTheme")}>
   {
     choices.map((choice) => (
       <button type="button" data-theme-choice={choice.value} aria-pressed="false">

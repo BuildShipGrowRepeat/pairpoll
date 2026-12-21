@@ -2,11 +2,14 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
+import { hasPageTranslation } from "./src/i18n/index.ts";
+import { languages } from "./src/i18n/language.ts";
 
 export default defineConfig({
   site: "https://pairpoll.com",
   // Clean URLs without a trailing slash (/about, not /about/), matching the canonical tags.
   trailingSlash: "never",
+  i18n: { defaultLocale: "en", locales: [...languages], routing: "manual" },
   build: { format: "file" },
   // "compile" optimises images at build time and avoids the paid Cloudflare Images binding.
   // E2E_STATE_DIR (set only by playwright.config.ts) points local D1/R2 state at a throwaway directory.
@@ -27,6 +30,20 @@ export default defineConfig({
   // Without this the adapter adds a KV binding for Astro sessions; we keep state in D1.
   session: false,
   integrations: [
+    {
+      name: "localized-errors",
+      hooks: {
+        "astro:config:setup": ({ injectRoute }) => {
+          for (const language of languages.slice(1)) {
+            for (const status of [404, 500]) {
+              if (hasPageTranslation(language, `error${status}`)) {
+                injectRoute({ pattern: `/${language}/${status}`, entrypoint: `./src/pages/${status}.astro`, prerender: true });
+              }
+            }
+          }
+        },
+      },
+    },
     {
       // The component preview at /design exists in `astro dev` only, never in the build.
       name: "dev-design-preview",

@@ -1,5 +1,8 @@
 ---
+import { messagesFor } from "../../i18n";
 import { demoSets } from "../demo/sets";
+
+const t = messagesFor(Astro.locals.language);
 
 interface Props {
   kind: "agents" | "pairwise-tool";
@@ -13,38 +16,38 @@ const photos = demoSets.photos.items;
   <div class="agent-flow">
     <div class="assistant-card">
       <svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="6" /><path d="M8 34c1-9 5-13 12-13s11 4 12 13" /></svg>
-      <b>Assistant</b>
+      <b>{t("usePictureAssistant")}</b>
     </div>
     <i></i>
-    <span class="picture-key">Upload link</span>
+    <span class="picture-key">{t("usePictureUploadLink")}</span>
     <i></i>
     <span class="picture-key link-key">pairpoll.com/p/7hq2xk</span>
     <i></i>
-    <ol class="picture-rank agent-rank"><li><b>1</b><span>First</span></li><li><b>2</b><span>Second</span></li><li><b>3</b><span>Third</span></li></ol>
+    <ol class="picture-rank agent-rank"><li><b>1</b><span>{t("usePictureFirst")}</span></li><li><b>2</b><span>{t("usePictureSecond")}</span></li><li><b>3</b><span>{t("usePictureThird")}</span></li></ol>
   </div>
 )}
 
 {kind === "pairwise-tool" && (
   <div class="picture-panels pick-count-panels">
     <div class="picture-panel is-pairpoll bracket-panel">
-      <header><b>Knockout</b><span>16 items</span></header>
+      <header><b>{t("usePictureKnockout")}</b><span>{t("usePicture16Items")}</span></header>
       <div class="small-bracket">
         <span class="frame"><img src={photos[0].src} alt="" loading="lazy" /></span>
         <span class="frame"><img src={photos[1].src} alt="" loading="lazy" /></span>
         <i></i>
         <span class="frame winner"><img src={photos[0].src} alt="" loading="lazy" /></span>
       </div>
-      <strong>15 picks for top 1</strong>
+      <strong>{t("usePicture15PicksForTop1")}</strong>
     </div>
     <div class="picture-panel every-pair-panel">
-      <header><b>Every pair</b><span>16 items</span></header>
+      <header><b>{t("usePictureEveryPair")}</b><span>{t("usePicture16Items")}</span></header>
       <div class="pair-cloud">
         {[
           "A · B", "A · C", "A · D", "A · E", "A · F", "B · C",
           "B · D", "B · E", "B · F", "C · D", "C · E", "C · F",
         ].map((pair) => <span>{pair}</span>)}
       </div>
-      <strong>120 picks</strong>
+      <strong>{t("usePicture120Picks")}</strong>
     </div>
   </div>
 )}

@@ -1,15 +1,20 @@
 ---
-import { getCollection } from "astro:content";
+import RichMessage from "../components/RichMessage.astro";
+import { languagePath } from "../i18n/language";
+import { messagesFor } from "../i18n";
+import { localizedEntries, entrySlug } from "../i18n/public";
 import Marketing from "../layouts/Marketing.astro";
 import DemoHero from "../components/DemoHero.astro";
 import DemoVideo from "../components/DemoVideo.astro";
 import { demoSets } from "../components/demo/sets";
 
+const t = messagesFor(Astro.locals.language);
+
 const description =
-  "A free image and video poll. Upload 2 to 16, share one link, and people pick the better of two. You get every voter's top list and the overall ranking.";
+  t("homeAFreeImageAndVideoPollUpload");
 
 // Every use page, in its own order.
-const uses = (await getCollection("uses")).sort((a, b) => a.data.order - b.data.order);
+const uses = (await localizedEntries("uses", Astro.locals.language)).sort((a, b) => a.data.order - b.data.order);
 
 const art = demoSets.thumbnails.items;
 const sampleRanking = [
@@ -18,13 +23,14 @@ const sampleRanking = [
   { src: art[0].src, share: 45 },
 ];
 
+const homeUrl = new URL(languagePath("/", Astro.locals.language), Astro.site).href;
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: "Pairpoll",
-    url: "https://pairpoll.com/",
-    description: "A free poll for images and videos, ranked head to head.",
+    url: homeUrl,
+    description: t("homeAFreePollForImagesAndVideos"),
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,
@@ -32,25 +38,25 @@ const jsonLd = [
     author: { "@type": "Person", name: "Vladimir Terekhov" },
     sameAs: ["https://github.com/BuildShipGrowRepeat/pairpoll"],
   },
-  { "@context": "https://schema.org", "@type": "WebSite", name: "Pairpoll", url: "https://pairpoll.com/" },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Pairpoll", url: homeUrl },
 ];
 ---
-<Marketing title="Free image and video poll, ranked head to head | Pairpoll" description={description} jsonLd={jsonLd}>
+<Marketing title={t("homeFreeImageAndVideoPollRankedHead")} description={description} jsonLd={jsonLd}>
   <DemoHero
-    title={["Too many good options?", "Let people pick, two at a time."]}
-    lead="A free poll for images and videos. Upload 2 to 16, send one link, and people pick the better of two until their favourites are clear."
-    create="Create a free poll"
-    tryLabel="Try the sample poll"
-    note="Free and open source. Voters don't sign up."
+    title={[t("homeTooManyGoodOptions"), t("homeLetPeoplePickTwoAtATime")]}
+    lead={t("homeAFreePollForImagesAndVideos2")}
+    create={t("homeCreateAFreePoll")}
+    tryLabel={t("homeTryTheSamplePoll")}
+    note={t("homeFreeAndOpenSourceVotersDonT")}
   />
 
   <section class="section wrap" aria-labelledby="how-title">
     <div class="section-head">
-      <h2 id="how-title">How it works</h2>
-      <p class="lead">Choosing from a full grid is hard. Choosing between two is easy, so that is all a voter ever sees.</p>
+      <h2 id="how-title">{t("homeHowItWorks")}</h2>
+      <p class="lead">{t("homeChoosingFromAFullGridIsHard")}</p>
     </div>
     <div class="how">
-    <DemoVideo name="pairpoll-product-demo" label="Pairpoll product demo: making a poll, voting and reading the ranking" />
+    <DemoVideo name="pairpoll-product-demo" label={t("homePairpollProductDemoMakingAPollVoting")} />
     <ol class="steps">
       <li class="step">
         <div class="step-art" aria-hidden="true">
@@ -60,13 +66,13 @@ const jsonLd = [
             <span class="is-empty"><span class="frame"></span></span>
           </div>
         </div>
-        <h3>Put your options together</h3>
-        <p>Add 2 to 16 images or videos and the question voters will see.</p>
+        <h3>{t("homePutYourOptionsTogether")}</h3>
+        <p>{t("homeAdd2To16ImagesOrVideos")}</p>
       </li>
       <li class="step">
         <div class="step-art" aria-hidden="true"><span class="link-key">pairpoll.com/p/7hq2xk</span></div>
-        <h3>Send one link</h3>
-        <p>Share it with friends, your team or your audience. Each person picks the better of two, a few times over.</p>
+        <h3>{t("homeSendOneLink")}</h3>
+        <p>{t("homeShareItWithFriendsYourTeamOr")}</p>
       </li>
       <li class="step">
         <div class="step-art" aria-hidden="true">
@@ -82,8 +88,8 @@ const jsonLd = [
             }
           </ol>
         </div>
-        <h3>See the favourites</h3>
-        <p>You get each person's top list and an overall ranking.</p>
+        <h3>{t("homeSeeTheFavourites")}</h3>
+        <p>{t("homeYouGetEachPersonSTopList")}</p>
       </li>
     </ol>
     </div>
@@ -91,14 +97,14 @@ const jsonLd = [
 
   <section class="section wrap" aria-labelledby="uses-title">
     <div class="section-head">
-      <h2 id="uses-title">What you can rank</h2>
-      <p class="lead">Anything people can judge by looking. Images or videos, one kind per poll.</p>
+      <h2 id="uses-title">{t("homeWhatYouCanRank")}</h2>
+      <p class="lead">{t("homeAnythingPeopleCanJudgeByLookingImages")}</p>
     </div>
     <ul class="uses">
       {
         uses.map((use) => (
           <li>
-            <a class="use" href={`/for/${use.id}`}>
+            <a class="use" href={`/for/${entrySlug(use)}`}>
               <b>{use.data.name}</b>
               <span>{use.data.blurb}</span>
             </a>
@@ -110,73 +116,71 @@ const jsonLd = [
 
   <section class="section wrap" aria-labelledby="facts-title">
     <div class="section-head">
-      <h2 id="facts-title">Good to know</h2>
+      <h2 id="facts-title">{t("homeGoodToKnow")}</h2>
     </div>
     <dl class="facts">
-      <div><dt>Voters don't sign up</dt><dd>They open the link, type a name and start picking.</dd></div>
-      <div><dt>Top 1, 3 or 5</dt><dd>You choose how long each voter's top list is.</dd></div>
-      <div><dt>Videos can play once</dt><dd>Turn this on and each video plays to the end before a voter can pick.</dd></div>
-      <div><dt>Up to 200 voters</dt><dd>That is the limit for one poll. Each browser votes once.</dd></div>
+      <div><dt>{t("homeVotersDonTSignUp")}</dt><dd>{t("homeTheyOpenTheLinkTypeAName")}</dd></div>
+      <div><dt>{t("homeTop13Or5")}</dt><dd>{t("homeYouChooseHowLongEachVoterS")}</dd></div>
+      <div><dt>{t("homeVideosCanPlayOnce")}</dt><dd>{t("homeTurnThisOnAndEachVideoPlays")}</dd></div>
+      <div><dt>{t("homeUpTo200Voters")}</dt><dd>{t("homeThatIsTheLimitForOnePoll")}</dd></div>
     </dl>
   </section>
 
   <div class="section wrap">
     <section class="agents" aria-labelledby="agents-title">
       <div>
-        <h2 id="agents-title">Your AI agent can run the poll</h2>
+        <h2 id="agents-title">{t("homeYourAIAgentCanRunThePoll")}</h2>
         <p class="lead">
-          Ask your assistant to set up a poll, send you the link and read the results.
+          {t("homeAskYourAssistantToSetUpA")}
         </p>
-        <ul class="clients" aria-label="Works with">
+        <ul class="clients" aria-label={t("homeWorksWith")}>
           <li>Claude</li>
           <li>ChatGPT</li>
           <li>Claude Code</li>
           <li>Codex</li>
           <li>Cursor</li>
         </ul>
-        <p><a href="/docs/agents"><b>Read the agent docs</b></a></p>
+        <p><a href="/docs/agents"><b>{t("homeReadTheAgentDocs")}</b></a></p>
       </div>
       <div class="agents-media">
-        <DemoVideo name="pairpoll-agent-demo" label="Pairpoll agent demo: an AI agent creates a poll and reads the results" />
-        <pre class="terminal" aria-label="Example command">pairpoll create ./thumbnails \
+        <DemoVideo name="pairpoll-agent-demo" label={t("homePairpollAgentDemoAnAIAgentCreates")} />
+        <pre class="terminal" aria-label={t("homeExampleCommand")}>pairpoll create ./thumbnails \
   --question "Which thumbnail would you click?" \
   --top 3 --open</pre>
       </div>
       <dl class="agents-list">
           <div>
-            <dt>MCP server</dt>
+            <dt>{t("homeMCPServer")}</dt>
             <dd>
-              Add <code>pairpoll.com/mcp</code> to Claude or ChatGPT as a custom connector and sign in. Claude Code, Codex and
-              Cursor connect with an API key. You add the files in a browser page your assistant links to.
+              <RichMessage message={t("homeMcpInstructions")}><code slot="endpoint">pairpoll.com/mcp</code></RichMessage>
             </dd>
           </div>
           <div>
             <dt>CLI</dt>
-            <dd>The <code>pairpoll</code> command makes a poll from a folder of files in one step.</dd>
+            <dd><RichMessage message={t("homeCliInstructions")}><code slot="command">pairpoll</code></RichMessage></dd>
           </div>
           <div>
             <dt>API</dt>
-            <dd>REST endpoints under <code>/api/v1</code>, with an API key you create in your account.</dd>
+            <dd><RichMessage message={t("homeApiInstructions")}><code slot="endpoint">/api/v1</code></RichMessage></dd>
           </div>
       </dl>
     </section>
   </div>
 
   <section class="section wrap open" aria-labelledby="free-title">
-    <h2 id="free-title">Free and open source</h2>
+    <h2 id="free-title">{t("homeFreeAndOpenSource")}</h2>
     <p class="lead">
-      Pairpoll is free to use, and its <a href="https://github.com/BuildShipGrowRepeat/pairpoll">code is on GitHub</a>.
-      Polls, files and votes are deleted 30 days after a poll is created. <a href="/about">About Pairpoll</a>
+      <RichMessage message={t("homeFreeAndAbout")}><a slot="github" href="https://github.com/BuildShipGrowRepeat/pairpoll">{t("homeGithubLink")}</a><a slot="about" href="/about">{t("homeAboutPairpoll")}</a></RichMessage>
     </p>
   </section>
 
   <div class="wrap">
     <section class="cta" aria-labelledby="cta-title">
       <div>
-        <h2 id="cta-title">Got a few options? Find the favourite.</h2>
-        <p>It's free, and your voters don't need an account.</p>
+        <h2 id="cta-title">{t("homeGotAFewOptionsFindTheFavourite")}</h2>
+        <p>{t("homeItSFreeAndYourVotersDon")}</p>
       </div>
-      <a class="btn btn--primary btn--lg" href="/app/new">Create a poll</a>
+      <a class="btn btn--primary btn--lg" href="/app/new">{t("homeCreateAPoll")}</a>
     </section>
   </div>
 </Marketing>

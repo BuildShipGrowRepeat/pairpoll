@@ -1,8 +1,14 @@
 ---
+import { messagesFor } from "../i18n";
+import { alternates } from "../i18n/public";
+import { ogLocales } from "../i18n/language";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/components.css";
 import { PUBLIC_CF_BEACON_TOKEN } from "astro:env/client";
+
+const language = Astro.locals.language ?? "en";
+const t = messagesFor(language);
 
 // Document shell with technical SEO. Every public page passes its own title and description.
 // Pages that must stay out of search (polls, the creator app, errors) set noindex.
@@ -18,23 +24,24 @@ interface Props {
 
 const {
   title,
-  description = "A free poll for images and videos, ranked head to head.",
+  description = t("baseAFreePollForImagesAndVideos"),
   noindex = false,
   ogType = "website",
   ogImage = "/og.png",
-  ogImageAlt = "The Pairpoll logo: two cards, the front one marked with a yellow dot.",
+  ogImageAlt = t("baseThePairpollLogoTwoCardsTheFront"),
   jsonLd,
 } = Astro.props;
 
 const site = Astro.site ?? new URL("https://pairpoll.com");
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/(.)\/$/, "$1");
 const canonical = new URL(path, site).href;
+const alternatePaths = noindex ? [] : await alternates(path);
 const image = new URL(ogImage, site).href;
 // Escape "<" so content can never close the script tag.
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,15 +57,19 @@ const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    {alternatePaths.map(({ language, path }) => <link rel="alternate" hreflang={language} href={new URL(path, site).href} />)}
+    {alternatePaths.length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths[0].path, site).href} />}
     <meta name="theme-color" content="#f5f6fc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0f20" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/fonts/gabarito-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    {language !== "ru" && language !== "uk" && <link rel="preload" href="/fonts/gabarito-latin-wght.woff2" as="font" type="font/woff2" crossorigin />}
 
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocales[language]} />
+    {alternatePaths.filter((alternate) => alternate.language !== language).map((alternate) => <meta property="og:locale:alternate" content={ogLocales[alternate.language]} />)}
     <meta property="og:site_name" content="Pairpoll" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -75,7 +86,7 @@ const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t("baseSkipToContent")}</a>
     <slot />
     {
       PUBLIC_CF_BEACON_TOKEN && (

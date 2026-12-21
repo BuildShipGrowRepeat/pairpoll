@@ -1,9 +1,12 @@
 ---
+import { messagesFor } from "../i18n";
 import Base from "./Base.astro";
 import Logo from "../components/Logo.astro";
 import Consent from "../components/Consent.astro";
 import Footer from "../components/Footer.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+
+const t = messagesFor(Astro.locals.language);
 
 // Creator app shell: always noindex. Pages put their title row and content in the slot.
 interface Props {
@@ -11,9 +14,9 @@ interface Props {
 }
 const { title } = Astro.props;
 const links = [
-  { href: "/app", label: "Polls" },
-  { href: "/app/keys", label: "API keys" },
-  { href: "/app/account", label: "Account" },
+  { href: "/app", label: t("appPolls") },
+  { href: "/app/keys", label: t("appAPIKeys") },
+  { href: "/app/account", label: t("appAccount") },
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (href === "/app" ? path === "/app" || path.startsWith("/app/polls") : path.startsWith(href));
@@ -22,7 +25,7 @@ const current = (href: string) => (href === "/app" ? path === "/app" || path.sta
   <header class="app-header">
     <div class="wrap app-header-row">
       <Logo />
-      <nav aria-label="App">
+      <nav aria-label={t("appApp")}>
         <ul>
           {
             links.map((link) => (
@@ -33,7 +36,7 @@ const current = (href: string) => (href === "/app" ? path === "/app" || path.sta
               </li>
             ))
           }
-          <li class="app-nav-docs"><a href="/docs">Docs</a></li>
+          <li class="app-nav-docs"><a href="/docs">{t("appDocs")}</a></li>
         </ul>
       </nav>
       <ThemeToggle />

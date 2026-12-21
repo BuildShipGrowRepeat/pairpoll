@@ -1,14 +1,18 @@
 ---
+import RichMessage from "../components/RichMessage.astro";
+import { messagesFor } from "../i18n";
 import Marketing from "../layouts/Marketing.astro";
 import PageIntro from "../components/PageIntro.astro";
 import CtaBand from "../components/CtaBand.astro";
 import PagePicture from "../components/art/PagePicture.astro";
 
+const t = messagesFor(Astro.locals.language);
+
 // Descriptions of the other projects come from each site's own title or meta description (checked 19 Nov 2026).
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  name: "About Pairpoll",
+  name: t("aboutAboutPairpoll"),
   mainEntity: {
     "@type": "Person",
     name: "Vladimir Terekhov",
@@ -17,38 +21,34 @@ const jsonLd = {
 };
 ---
 <Marketing
-  title="About | Pairpoll"
-  description="Pairpoll is a free, open-source poll for images and videos, ranked head to head. A personal project by Vladimir Terekhov, built at Attract Group."
+  title={t("aboutAboutPairpoll2")}
+  description={t("aboutPairpollIsAFreeOpenSourcePoll")}
   jsonLd={jsonLd}
 >
   <div class="wrap reading-page">
-    <PageIntro title="About Pairpoll" />
+    <PageIntro title={t("aboutAboutPairpoll")} />
     <div class="about-picture wide-reading"><PagePicture kind="about" /></div>
     <div class="prose about">
       <p>
-        Pairpoll is a free, open-source poll for images and videos, ranked head to head. You upload a few options, send one
-        link, and each person picks the better of two until their top list is settled.
+        {t("aboutPairpollIsAFreeOpenSourcePoll2")}
       </p>
       <p>
-        It's a personal project by Vladimir Terekhov, built at <a href="https://attractgroup.com">Attract Group</a>. It
-        grew out of a small tool he made so a few people could choose the best of nine ad videos.
+        <RichMessage message={t("aboutOrigin")}><a slot="company" href="https://attractgroup.com">Attract Group</a></RichMessage>
       </p>
 
-      <h2>Free and open source</h2>
+      <h2>{t("aboutFreeAndOpenSource")}</h2>
       <p>
-        Pairpoll is free to use and its <a href="https://github.com/BuildShipGrowRepeat/pairpoll">code is on GitHub</a>. Polls, files and votes are deleted 30 days after a poll is created.
-        Read what is stored in the <a href="/privacy">privacy notice</a>.
+        <RichMessage message={t("aboutFreeAndPrivacy")}><a slot="github" href="https://github.com/BuildShipGrowRepeat/pairpoll">{t("aboutGithubLink")}</a><a slot="privacy" href="/privacy">{t("aboutPrivacyLink")}</a></RichMessage>
       </p>
 
-      <h2>Other projects</h2>
+      <h2>{t("aboutOtherProjects")}</h2>
       <p>
-        Vladimir also makes <a href="https://getkira.com">Kira-AI</a> (AI voice interviews for high-volume hiring), <a href="https://viralix.video">Viralix</a> (a marketplace for AI video ads) and <a href="https://milltrue.com">MillTrue</a> (order-to-production software for make-to-order manufacturers).
+        <RichMessage message={t("aboutOtherProjectDescriptions")}><a slot="kira" href="https://getkira.com">Kira-AI</a><a slot="viralix" href="https://viralix.video">Viralix</a><a slot="milltrue" href="https://milltrue.com">MillTrue</a></RichMessage>
       </p>
 
-      <h2>Contact</h2>
+      <h2>{t("aboutContact")}</h2>
       <p>
-        Questions, or a poll that breaks the rules: <a href="mailto:hello@pairpoll.com">hello@pairpoll.com</a>. Every poll
-        also has a "Report this poll" link.
+        <RichMessage message={t("aboutContactDetails")}><a slot="email" href="mailto:hello@pairpoll.com">hello@pairpoll.com</a></RichMessage>
       </p>
     </div>
   </div>

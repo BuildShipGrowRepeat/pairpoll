@@ -1,0 +1,9 @@
+---
+// A complete translated sentence can move links or other inline elements using named slots.
+interface Props {
+  message: string;
+}
+const { message } = Astro.props;
+const parts = message.split(/(\{\w+\})/g);
+---
+{parts.map(async (part) => /^\{\w+\}$/.test(part) && Astro.slots.has(part.slice(1, -1)) ? <Fragment set:html={await Astro.slots.render(part.slice(1, -1))} /> : part)}

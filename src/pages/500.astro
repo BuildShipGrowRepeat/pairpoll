@@ -1,17 +1,20 @@
 ---
+import { messagesFor } from "../i18n";
 import Marketing from "../layouts/Marketing.astro";
+
+const t = messagesFor(Astro.locals.language);
 ---
-<Marketing title="Something went wrong | Pairpoll" description="Pairpoll couldn't finish this request." noindex>
+<Marketing title={t("error500SomethingWentWrongPairpoll")} description={t("error500PairpollCouldnTFinishThisRequest")} noindex>
   <div class="wrap server-error">
     <div class="empty">
       <svg class="empty-art" viewBox="0 0 88 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" aria-hidden="true">
         <rect x="1" y="5" width="38" height="30" rx="4"></rect>
         <rect x="49" y="5" width="38" height="30" rx="4"></rect>
       </svg>
-      <h1>Something went wrong</h1>
-      <p>Pairpoll couldn't finish this request. It's a problem on our side. Wait a moment and reload the page.</p>
+      <h1>{t("error500SomethingWentWrong")}</h1>
+      <p>{t("error500PairpollCouldnTFinishThisRequestIt")}</p>
       <div class="actions">
-        <a class="btn btn--primary" href="/">Go to the home page</a>
+        <a class="btn btn--primary" href="/">{t("error500GoToTheHomePage")}</a>
       </div>
     </div>
   </div>
