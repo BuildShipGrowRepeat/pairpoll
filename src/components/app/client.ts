@@ -72,6 +72,15 @@ export function upload<T>(path: string, file: Blob, name: string | null, onProgr
   return { done, abort: () => xhr.abort() };
 }
 
+/** The language link a plain click is about to open in this tab, if any. */
+export function languageLink(event: MouseEvent): HTMLAnchorElement | null {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
+  return (event.target as Element).closest<HTMLAnchorElement>("a[data-language]");
+}
+
+/** The new-poll form while its page reloads in another language (sessionStorage). */
+export const NEW_POLL_FORM = "pairpoll-new-poll";
+
 export const mediaUrl = (id: string) => `/api/v1/media/${encodeURIComponent(id)}`;
 
 /** Small contact-sheet strip of the first four items, as on the polls list. */

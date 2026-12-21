@@ -4,7 +4,7 @@ export function headerMenu(name: string) {
   const root = document.documentElement;
   const menu = document.querySelector<HTMLElement>(`#${name}-menu`);
   const toggle = document.querySelector<HTMLButtonElement>(`[popovertarget="${name}-menu"]`);
-  if (!menu || !toggle) return null;
+  if (!menu || !toggle || !("popover" in menu)) return null;
 
   menu.addEventListener("beforetoggle", (event) => {
     if ((event as ToggleEvent).newState !== "open") return;

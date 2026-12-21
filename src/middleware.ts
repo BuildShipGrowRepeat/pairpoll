@@ -6,8 +6,8 @@ import { defineMiddleware } from "astro:middleware";
 // browser caches, and let no other site frame them (the CLI approval page above all).
 export const onRequest = defineMiddleware(async (context, next) => {
   const negotiated = !context.isPrerendered && negotiatesLanguage(context.url.pathname);
-  // `?lang=` on a private page: save it and go to the plain address, so a shared link never carries a language.
-  const chosen = negotiated ? context.url.searchParams.get("lang") : null;
+  // Opening a private page with `?lang=`: save it and go to the plain address, so a shared link never carries a language.
+  const chosen = negotiated && context.request.method === "GET" ? context.url.searchParams.get("lang") : null;
   if (chosen && isLanguage(chosen)) {
     const url = new URL(context.url);
     url.searchParams.delete("lang");

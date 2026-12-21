@@ -10,8 +10,9 @@ const t = messagesFor(Astro.locals.language);
 
 export const prerender = false;
 
-if (!(await authenticateSession(env.DB, Astro.request))) return Astro.redirect("/signin?next=/app/new");
+const auth = await authenticateSession(env.DB, Astro.request);
+if (!auth) return Astro.redirect("/signin?next=/app/new");
 ---
 <App title={t("newNewPoll")}>
-  <Editor />
+  <Editor account={auth.accountId} />
 </App>

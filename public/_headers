@@ -2,6 +2,15 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# The address holds a sign-in token: send no Referer at all. "!" drops the general value first.
+/signin/confirm
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
+/:language/signin/confirm
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 

@@ -105,6 +105,7 @@ export const browserMessageKeys = {
     "editorUntitled",
     "editorSaving",
     "editorSaved",
+    "editorNotSavedYet",
     "editorNotSavedError",
     "editorEnterAQuestionVotersSeeItAbove",
     "editorEnterAWholeNumberFrom1To",

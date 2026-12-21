@@ -26,8 +26,10 @@ const { links } = Astro.props;
   import { isLanguage, languageCookie } from "../i18n/language";
 
   // Any choice of language, here or in the suggestion line, is remembered for a year.
+  // On private pages (`?lang=`) the middleware does it, once the page is really left.
   document.addEventListener("click", (event) => {
-    const language = (event.target as Element).closest<HTMLElement>("a[data-language]")?.dataset.language;
+    const link = (event.target as Element).closest<HTMLElement>("a[data-language]:not([href^='?'])");
+    const language = link?.dataset.language;
     if (language && isLanguage(language)) document.cookie = languageCookie(language);
   });
 </script>

@@ -4,6 +4,7 @@ import { messagesFor } from "../i18n";
 import Base from "./Base.astro";
 import { languageLinks } from "../i18n/public";
 import LanguageMenu from "../components/LanguageMenu.astro";
+import LanguageLinks from "../components/LanguageLinks.astro";
 import Logo from "../components/Logo.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 
@@ -29,6 +30,7 @@ const languages = await languageLinks(Astro.url);
   <footer class="voter-footer">
     <span><RichMessage message={t("voterMadeWith")}><Logo slot="brand" /></RichMessage></span>
     <slot name="report" />
+    <nav class="voter-languages" aria-label={t("languageMenuLabel")}><LanguageLinks links={languages} /></nav>
   </footer>
 </Base>
 
@@ -67,6 +69,24 @@ const languages = await languageLinks(Astro.url);
     border-top: 2px solid var(--well);
     color: var(--ink-soft);
     font-size: var(--text-sm);
+  }
+
+  /* Only where the header menu cannot work: browsers without popovers. */
+  .voter-languages {
+    display: none;
+    width: 100%;
+  }
+
+  @supports not selector(:popover-open) {
+    .voter-languages {
+      display: block;
+    }
+  }
+
+  .voter-languages :global(ul) {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline: calc(-1 * var(--s-3));
   }
 
   .voter-footer > span {

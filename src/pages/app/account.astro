@@ -80,7 +80,7 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
 
 <script>
   import { browserMessages } from "../../i18n/browser";
-  import { api, confirmDialog } from "../../components/app/client";
+  import { api, confirmDialog, NEW_POLL_FORM } from "../../components/app/client";
 
   const t = browserMessages("account");
 
@@ -90,6 +90,11 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
     button.disabled = true;
     try {
       await api(path, method);
+      try {
+        sessionStorage.removeItem(NEW_POLL_FORM);
+      } catch {
+        // No storage, so nothing was kept.
+      }
       location.replace(`/signin?reason=${reason}`);
     } catch (problem) {
       error.textContent = (problem as Error).message;

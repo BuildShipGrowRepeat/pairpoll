@@ -2,7 +2,7 @@ import { browserMessages } from "../../i18n/browser";
 // Draft editor: settings with autosave, uploads one file per request with progress and retry,
 // poster frames for videos, reorder and remove, preview, and opening the poll.
 import {
-  announce, api, ApiError, confirmDialog, copyField, fileSize, h, sheetStrip, sticker, thumb, upload, type Item, type Poll,
+  announce, api, ApiError, confirmDialog, copyField, fileSize, h, languageLink, NEW_POLL_FORM, sheetStrip, sticker, thumb, upload, type Item, type Poll,
 } from "./client";
 
 const t = browserMessages("editor");
@@ -14,8 +14,6 @@ const KINDS = {
   video: { mimes: ["video/mp4", "video/webm"], max: 30_000_000 },
 } as const;
 const MAX_ITEMS = 16;
-/** The form while the page reloads in another language (sessionStorage). */
-const KEPT = "pairpoll-editor";
 
 interface Row {
   key: string;
@@ -142,14 +140,18 @@ export function mountEditor(root: HTMLElement) {
   }
 
   let saving: Promise<unknown> = Promise.resolve();
+  // Settings whose last autosave failed.
+  const unsaved = new Set<string>();
   function save(changes: Record<string, unknown>) {
     if (!poll) return;
     setSave(t("editorSaving"));
     saving = saving.then(async () => {
       try {
         poll = await api<Poll>(`/polls/${poll!.id}`, "PATCH", changes);
+        Object.keys(changes).forEach((key) => unsaved.delete(key));
         setSave(t("editorSaved"));
       } catch (problem) {
+        Object.keys(changes).forEach((key) => unsaved.add(key));
         setSave(t("editorNotSavedError", { error: (problem as Error).message }), true);
       }
     });
@@ -158,6 +160,7 @@ export function mountEditor(root: HTMLElement) {
   let questionTimer = 0;
   function saveQuestion() {
     window.clearTimeout(questionTimer);
+    questionTimer = 0;
     const value = questionValue();
     if (!value) {
       fieldError(question, questionError, t("editorEnterAQuestionVotersSeeItAbove"));
@@ -374,8 +377,10 @@ export function mountEditor(root: HTMLElement) {
     render();
     announce(t("editorNameMovedToPositionPosition", { name: row.name, position: to + 1 }));
     setSave(t("editorSaving"));
+    const reordering = api(`/polls/${poll.id}/items/reorder`, "POST", { ids: ready().map((r) => r.item!.id) });
+    saving = Promise.allSettled([saving, reordering]);
     try {
-      await api(`/polls/${poll.id}/items/reorder`, "POST", { ids: ready().map((r) => r.item!.id) });
+      await reordering;
       setSave(t("editorSaved"));
     } catch (problem) {
       [rows[a], rows[b]] = [rows[b], rows[a]];
@@ -542,6 +547,7 @@ export function mountEditor(root: HTMLElement) {
         poll = await api<Poll>(`/polls/${target.id}`, "PATCH", shown);
         setSave(t("editorSaved"));
       }
+      unsaved.clear();
       await api(`/polls/${target.id}/items/reorder`, "POST", { ids: ready().map((row) => row.item!.id) });
       showOpened(await api<Poll>(`/polls/${target.id}/open`, "POST"));
     } catch (problem) {
@@ -621,35 +627,64 @@ export function mountEditor(root: HTMLElement) {
     panel.querySelector("h1")!.focus();
   }
 
-  // Changing the language reloads the page: take along everything in the form, saved or not.
-  document.addEventListener("click", (event) => {
-    if (!(event.target as Element).closest("a[data-language]")) return;
-    if (pending()) {
+  // Changing the language reloads the page. A draft is saved first; if that fails, the page stays.
+  // Before there is a draft, the form is kept in this tab, once, for the same creator.
+  document.addEventListener("click", async (event) => {
+    const link = languageLink(event);
+    if (!link) return;
+    if (pending() || creating) {
       event.preventDefault();
       showError(t("editorWaitForTheUploadsToFinish"));
       editorError.scrollIntoView({ block: "center" });
       return;
     }
-    sessionStorage.setItem(KEPT, JSON.stringify({
-      path: location.pathname, kind, question: question.value, top: topValue(), playsOnce: playsOnce.checked, cap: cap.value,
-    }));
+    if (!poll) {
+      try {
+        sessionStorage.setItem(NEW_POLL_FORM, JSON.stringify({
+          account: root.dataset.account, kind, question: question.value, top: topValue(), playsOnce: playsOnce.checked, cap: cap.value,
+        }));
+      } catch {
+        event.preventDefault();
+        setSave(t("editorNotSavedYet"), true);
+        saveState.scrollIntoView({ block: "center" });
+      }
+      return;
+    }
+    event.preventDefault();
+    if (!questionValue()) {
+      saveQuestion();
+      return question.focus();
+    }
+    if (capValue() === null) {
+      fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
+      return cap.focus();
+    }
+    // Only a save that fails from here on keeps the page.
+    saveState.dataset.tone = "";
+    if (questionTimer) saveQuestion();
+    await saving;
+    if (unsaved.size) {
+      const form = { question: questionValue(), topSize: topValue(), playsOnce: playsOnce.checked, voterCap: capValue() };
+      save(Object.fromEntries(Object.entries(form).filter(([key]) => unsaved.has(key))));
+      await saving;
+    }
+    if (saveState.dataset.tone) saveState.scrollIntoView({ block: "center" });
+    else location.href = link.href;
   });
 
-  const kept = JSON.parse(sessionStorage.getItem(KEPT) ?? "null");
-  sessionStorage.removeItem(KEPT);
-  if (kept?.path === location.pathname) {
-    if (!poll) kind = kept.kind;
-    question.value = kept.question;
-    topInputs.forEach((input) => (input.checked = input.value === String(kept.top)));
-    playsOnce.checked = kept.playsOnce;
-    cap.value = kept.cap;
-    // Save what an autosave had not reached yet.
-    if (poll) {
-      saveQuestion();
-      if (kept.top !== poll.topSize) save({ topSize: kept.top });
-      if (kind === "video" && kept.playsOnce !== poll.playsOnce) save({ playsOnce: kept.playsOnce });
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(NEW_POLL_FORM) ?? "null");
+    sessionStorage.removeItem(NEW_POLL_FORM);
+    if (!poll && kept?.account === root.dataset.account) {
+      kind = kept.kind;
+      question.value = kept.question;
+      topInputs.forEach((input) => (input.checked = input.value === String(kept.top)));
+      playsOnce.checked = kept.playsOnce;
+      cap.value = kept.cap;
+      cap.dispatchEvent(new Event("change"));
     }
-    cap.dispatchEvent(new Event("change"));
+  } catch {
+    // No storage or unreadable: start with an empty form.
   }
 
   setKind(kind);

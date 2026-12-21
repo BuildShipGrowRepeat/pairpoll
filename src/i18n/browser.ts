@@ -39,7 +39,7 @@ export function apiErrorMessage(code: string, message: string, details?: unknown
   if (!errors) throw new Error("Missing browser API error messages");
   const variant = Object.hasOwn(errors, code) ? errors[code] : undefined;
   if (code === "method_not_allowed" && typeof variant === "string" && details && typeof details === "object" && "allowed" in details && Array.isArray(details.allowed)) {
-    return messageFormatter(language)(variant, { methods: details.allowed.join(" or ") });
+    return messageFormatter(language)(variant, { methods: new Intl.ListFormat(language, { type: "disjunction" }).format(details.allowed) });
   }
   return typeof variant === "string" ? variant
     : variant && Object.hasOwn(variant, message) ? variant[message] : errors.internal_error as string;

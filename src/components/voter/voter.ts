@@ -1,7 +1,7 @@
 import { browserMessages } from "../../i18n/browser";
 // The voter's flow: intro with the rules, name and start; the pairs; the voter's own top list;
 // and every state a poll link can be in. Used by /p/<code> and by the creator's preview.
-import { ApiError, announce, h, mediaUrl, sticker, type PublicPoll, type VoterState } from "../app/client";
+import { ApiError, announce, h, languageLink, mediaUrl, sticker, type PublicPoll, type VoterState } from "../app/client";
 import { createCheck } from "../app/turnstile";
 import { pairCount, type Driver } from "./driver";
 
@@ -87,11 +87,29 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       const side = ({ ArrowLeft: 0, ArrowRight: 1, "1": 0, "2": 1 } as Record<string, number>)[event.key];
       // A held key would otherwise pick on every new pair.
       if (side === undefined || !onKey || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || document.querySelector("dialog[open]")) return;
+      // Nor while a dialog or a header menu is open (`:is()` skips a selector the browser doesn't know).
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || document.querySelector("dialog[open], :is(:popover-open)")) return;
       event.preventDefault();
       onKey(side);
     });
   }
+
+  // A language link waits for a pick or a finished video on its way to the server. If that fails, the page stays.
+  let sending: Promise<VoterState> | null = null;
+  async function send(request: Promise<VoterState>) {
+    sending = request;
+    try {
+      return await request;
+    } finally {
+      sending = null;
+    }
+  }
+  document.addEventListener("click", async (event) => {
+    const link = languageLink(event);
+    if (!link || !sending) return;
+    event.preventDefault();
+    if (await sending.then(() => true, () => false)) location.href = link.href;
+  });
 
   const show = (...nodes: Node[]) => {
     onKey = null;
@@ -293,7 +311,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
       // Long enough to see the sticker land; the next pair is usable about 260 ms after the pick.
       const pause = wait(reduce.matches ? 120 : 260);
       try {
-        const next = await driver.vote(current, winner);
+        const next = await send(driver.vote(current, winner));
         await pause;
         render(next, true);
       } catch (error) {
@@ -459,7 +477,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
 
       async function record() {
         try {
-          const next = await driver.played(current, item.id);
+          const next = await send(driver.played(current, item.id));
           playing = null;
           if (next.index !== current.index || next.ranking) return render(next, true);
           current = next;

@@ -74,7 +74,7 @@ describe("messages embedded for browser scripts", () => {
       expect(browserMessages("results")("countDeletedInDays", { count: 21 })).toBe("Будет удалён через 21 день");
       expect(apiErrorMessage("invalid_kind", "Choose images or videos.")).toBe("Выберите изображения или видео.");
       expect(apiErrorMessage("invalid_kind", "The item type is set when the poll is created.")).toBe("Тип вариантов выбирается при создании опроса.");
-      expect(apiErrorMessage("method_not_allowed", "Use GET or POST.", { allowed: ["GET", "POST"] })).toMatch(/^Используйте GET.+POST\.$/);
+      expect(apiErrorMessage("method_not_allowed", "Use GET or POST.", { allowed: ["GET", "POST"] })).toBe("Используйте GET или POST.");
       expect(() => browserMessages("pairDemo")("pairDemoDone")).toThrow("Missing browser message");
       expect(browserPayload("en", ["client"]).apiErrors).toBeUndefined();
     } finally {

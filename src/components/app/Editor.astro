@@ -10,12 +10,14 @@ const t = messagesFor(Astro.locals.language);
 // The client script (editor.ts) owns all behaviour; this renders the shell with the saved values.
 interface Props {
   poll?: Poll;
+  /** The signed-in creator, on the new-poll page. */
+  account?: string;
 }
-const { poll } = Astro.props;
+const { poll, account } = Astro.props;
 const kind = poll?.kind ?? "image";
 const json = JSON.stringify(poll ?? null).replace(/</g, "\\u003c");
 ---
-<div data-editor>
+<div data-editor data-account={account}>
   <script type="application/json" data-initial set:html={json} />
   <a class="back-link" href="/app">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 15-5-5 5-5"></path></svg>
