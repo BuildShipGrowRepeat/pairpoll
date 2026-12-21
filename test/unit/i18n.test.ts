@@ -1,4 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
+import { en } from "../../src/i18n/en";
+import { es } from "../../src/i18n/es";
+import { de } from "../../src/i18n/de";
+import { ru } from "../../src/i18n/ru";
+import { pl } from "../../src/i18n/pl";
+import { uk } from "../../src/i18n/uk";
 import { messagesFor, pluralMessage, signInConfirmationPath } from "../../src/i18n";
 import { browserPayload } from "../../src/i18n/browser-data";
 import { apiErrorMessage, browserMessages } from "../../src/i18n/browser";
@@ -41,8 +47,8 @@ describe("plural messages", () => {
     expect(pluralMessage(forms, new Intl.PluralRules(language), count)).toBe(forms[form]);
   });
 
-  it("formats an untranslated English plural with English grammar and named values", () => {
-    expect(messagesFor("ru")("countDeletedInDays", { count: 21 })).toBe("Deleted in 21 days");
+  it("formats a translated plural with the page language's grammar and named values", () => {
+    expect(messagesFor("ru")("countDeletedInDays", { count: 21 })).toBe("Будет удалён через 21 день");
     expect(messagesFor("en")("editorNameMovedToPositionPosition", { name: "{position}.jpg", position: 2 })).toBe("{position}.jpg moved to position 2.");
   });
 });
@@ -57,7 +63,7 @@ describe("messages embedded for browser scripts", () => {
     } } });
   });
 
-  it("preserves English plural fallback and specific variants of one API error code", () => {
+  it("translates plurals and specific variants of one API error code", () => {
     const data = browserPayload("ru", ["client", "results"]);
     // The real browser reader consumes the same JSON that BrowserMessages places in the page.
     vi.stubGlobal("document", {
@@ -65,10 +71,10 @@ describe("messages embedded for browser scripts", () => {
       querySelectorAll: () => [{ textContent: JSON.stringify(data) }],
     });
     try {
-      expect(browserMessages("results")("countDeletedInDays", { count: 21 })).toBe("Deleted in 21 days");
-      expect(apiErrorMessage("invalid_kind", "Choose images or videos.")).toBe("Choose images or videos.");
-      expect(apiErrorMessage("invalid_kind", "The item type is set when the poll is created.")).toBe("The item type is set when the poll is created.");
-      expect(apiErrorMessage("method_not_allowed", "Use GET or POST.", { allowed: ["GET", "POST"] })).toBe("Use GET or POST.");
+      expect(browserMessages("results")("countDeletedInDays", { count: 21 })).toBe("Будет удалён через 21 день");
+      expect(apiErrorMessage("invalid_kind", "Choose images or videos.")).toBe("Выберите изображения или видео.");
+      expect(apiErrorMessage("invalid_kind", "The item type is set when the poll is created.")).toBe("Тип вариантов выбирается при создании опроса.");
+      expect(apiErrorMessage("method_not_allowed", "Use GET or POST.", { allowed: ["GET", "POST"] })).toMatch(/^Используйте GET.+POST\.$/);
       expect(() => browserMessages("pairDemo")("pairDemoDone")).toThrow("Missing browser message");
       expect(browserPayload("en", ["client"]).apiErrors).toBeUndefined();
     } finally {
@@ -77,7 +83,27 @@ describe("messages embedded for browser scripts", () => {
   });
 });
 
-it("uses the English confirmation address when the locale has no confirmation translation", () => {
+it("confirmation has an address in every language, unprefixed for English", () => {
   expect(signInConfirmationPath("en")).toBe("/signin/confirm");
-  expect(signInConfirmationPath("es")).toBe("/signin/confirm");
+  expect(signInConfirmationPath("es")).toBe("/es/signin/confirm");
+});
+
+describe("catalogs", () => {
+  const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort().join(",");
+  const forms = ["one", "few", "many", "other"] as const;
+  it.each(Object.entries({ es, de, ru, pl, uk }))("%s keeps the English placeholders and every plural form", (_language, catalog) => {
+    const problems: string[] = [];
+    for (const [key, source] of Object.entries(en)) {
+      const translated = (catalog as Record<string, string | Record<string, string>>)[key];
+      if (typeof source === "string") {
+        if (typeof translated !== "string" || placeholders(translated) !== placeholders(source)) problems.push(key);
+        continue;
+      }
+      for (const form of forms) {
+        const text = typeof translated === "object" ? translated[form] : undefined;
+        if (typeof text !== "string" || (source[form].includes("{count}") && !placeholders(text).includes("count"))) problems.push(`${key}.${form}`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
 });

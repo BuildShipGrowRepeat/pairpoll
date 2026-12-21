@@ -1,24 +1,45 @@
 import { expect, test } from "@playwright/test";
 import { createAndOpen, signIn } from "./helpers";
 
-test("untranslated content has no localized address or search entry", async ({ request }) => {
-  const path = "/es/for/thumbnails";
-  expect((await request.get(path)).status()).toBe(404);
+test("translated pages have an address, a sitemap entry and hreflang in both directions", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain(path);
+  for (const path of ["/es/for/thumbnails", "/de/guides/how-many-voters-do-you-need", "/uk/alternatives/pickfu", "/pl/about", "/ru"]) {
+    expect((await request.get(path)).status()).toBe(200);
+    expect(sitemap).toContain(`https://pairpoll.com${path}<`);
+  }
+  const spanish = await (await request.get("/es/for/thumbnails")).text();
+  expect(spanish).toContain('<html lang="es"');
+  expect(spanish).toContain('hreflang="en" href="https://pairpoll.com/for/thumbnails"');
+  expect(spanish).toContain('hreflang="x-default" href="https://pairpoll.com/for/thumbnails"');
   const english = await (await request.get("/for/thumbnails", { headers: { "Accept-Language": "es" } })).text();
   expect(english).toContain('<html lang="en"');
-  expect(english).not.toContain('hreflang="es"');
+  for (const language of ["es", "de", "ru", "pl", "uk"]) {
+    expect(english).toContain(`hreflang="${language}" href="https://pairpoll.com/${language}/for/thumbnails"`);
+  }
 });
 
-test("confirmation keeps its static English address when no localized page exists", async ({ request }) => {
-  const response = await request.get("/signin/confirm", { headers: { "Accept-Language": "es" } });
-  expect(response.status()).toBe(200);
-  const html = await response.text();
+test("English-only pages have no translated address or hreflang", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const path of ["/terms", "/privacy", "/docs/api"]) {
+    expect((await request.get(`/es${path}`)).status()).toBe(404);
+    expect(sitemap).not.toContain(`/es${path}`);
+  }
+  const html = await (await request.get("/privacy", { headers: { "Accept-Language": "es" } })).text();
   expect(html).toContain('<html lang="en"');
-  expect(html).toContain('name="robots" content="noindex, nofollow"');
-  expect(html).not.toContain('hreflang=');
-  expect((await request.get("/es/signin/confirm")).status()).toBe(404);
+  expect(html).not.toContain('rel="alternate"');
+});
+
+test("the confirmation page exists in every language and stays out of search", async ({ request }) => {
+  for (const language of ["es", "de", "ru", "pl", "uk"]) {
+    const response = await request.get(`/${language}/signin/confirm`);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`<html lang="${language}"`);
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).not.toContain('rel="alternate"');
+  }
+  const negotiated = await request.get("/signin/confirm", { headers: { "Accept-Language": "es" } });
+  expect(await negotiated.text()).toContain('<html lang="en"');
 });
 
 test("the same voting URL picks each visitor's language and preserves the creator's question", async ({ page, browser }) => {
@@ -33,13 +54,14 @@ test("the same voting URL picks each visitor's language and preserves the creato
     expect(response?.headers()["cache-control"]).toBe("no-store");
     await expect(voter.locator("html")).toHaveAttribute("lang", "es");
     await expect(voter.getByRole("heading", { level: 1 })).toHaveText(question);
-    await voter.getByLabel("Your name").fill("Ana");
-    await voter.getByRole("button", { name: "All clear, start" }).click();
+    await voter.getByLabel("Tu nombre").fill("Ana");
+    await voter.getByRole("button", { name: "Entendido, empezar" }).click();
     await expect(voter.locator(".vote-count")).toBeVisible({ timeout: 30_000 });
     const second = await english.newPage();
     await second.goto(link);
     await expect(second.locator("html")).toHaveAttribute("lang", "en");
     await expect(second.getByRole("heading", { level: 1 })).toHaveText(question);
+    await expect(second.getByLabel("Your name")).toBeVisible();
   } finally {
     await spanish.close();
     await english.close();

@@ -1,5 +1,5 @@
 import { isLanguage, LANGUAGE_COOKIE, languageCookie, languagePath, negotiatesLanguage, pageLanguage } from "./i18n/language";
-import { translatedCatalogPaths, translatedPages } from "./i18n/public";
+import { catalogPages, translatedPages } from "./i18n/public";
 import { defineMiddleware } from "astro:middleware";
 
 // Pages rendered on request carry account, results or voter state: keep them out of
@@ -31,7 +31,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (language !== "en" && response.headers.get("Content-Type")?.startsWith("text/html")) {
     const paths = new Set(context.isPrerendered
       ? (await translatedPages()).filter((page) => page.language === language).map((page) => page.path)
-      : translatedCatalogPaths(language));
+      : catalogPages);
     return new HTMLRewriter().on("a[href]", {
       element(element) {
         const href = element.getAttribute("href")!;

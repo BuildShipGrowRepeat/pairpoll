@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { hasPageTranslation } from "../src/i18n";
 import { fixture, signIn } from "./helpers";
 
 const choose = async (page: import("@playwright/test").Page, name: string) => {
@@ -61,8 +60,6 @@ test("changing the language in the editor keeps typed work and uploads", async (
 });
 
 test.describe("public pages", () => {
-  test.skip(!hasPageTranslation("es", "home") || !hasPageTranslation("es", "about"), "needs the Spanish messages");
-
   test("the menu opens the same page, or the home page when there is no translation", async ({ page }) => {
     await page.goto("/about");
     await choose(page, "Español");

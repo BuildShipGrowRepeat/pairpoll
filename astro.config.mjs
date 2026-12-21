@@ -2,7 +2,6 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
-import { hasPageTranslation } from "./src/i18n/index.ts";
 import { languages } from "./src/i18n/language.ts";
 
 export default defineConfig({
@@ -36,9 +35,7 @@ export default defineConfig({
         "astro:config:setup": ({ injectRoute }) => {
           for (const language of languages.slice(1)) {
             for (const status of [404, 500]) {
-              if (hasPageTranslation(language, `error${status}`)) {
-                injectRoute({ pattern: `/${language}/${status}`, entrypoint: `./src/pages/${status}.astro`, prerender: true });
-              }
+              injectRoute({ pattern: `/${language}/${status}`, entrypoint: `./src/pages/${status}.astro`, prerender: true });
             }
           }
         },
