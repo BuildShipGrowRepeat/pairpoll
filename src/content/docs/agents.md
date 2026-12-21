@@ -203,6 +203,7 @@ REST errors are JSON: `{"error":{"code":"…","message":"…"}}`. MCP tools retu
 | `poll_closed` (409) | Closing is final. Create a new poll. |
 | `poll_limit` (429) | The account made 10 polls today or has 20 unexpired polls. Wait for the next UTC day, or delete polls the person no longer needs. |
 | `upload_limit` (429) | The account uploaded 1 GB today. Wait for the next UTC day. |
+| `storage_full` (503) | Pairpoll's shared file storage is full. Try again in a day or two. |
 | `invalid_text`, `invalid_top_size`, `invalid_voter_cap`, `invalid_plays_once` (400) | Fix the setting named in the message. |
 
 ## More

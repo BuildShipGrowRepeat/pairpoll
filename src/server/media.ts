@@ -1,15 +1,15 @@
 import { ServerError } from "./errors.js";
 import {
-  chargeNewPoll, checkPollBudget, createPoll, DAILY_UPLOAD_LIMIT, draftPollRow, getPoll, insertPoll, itemView,
-  LIVE_POLL, MAX_ITEMS, ownedPollRow, pollLimitError, pollView, readItems, utcDay, type ItemRow,
+  chargeNewPoll, checkPollBudget, createPoll, draftPollRow, getPoll, insertPoll, itemView,
+  LIVE_POLL, MAX_ITEMS, ownedPollRow, pollLimitError, pollView, readItems, type ItemRow,
 } from "./polls.js";
 import {
-  chargeUpload, discardFailedUploads, HAS_UPLOAD_BUDGET,
+  chargeUpload, discardFailedUploads, HAS_UPLOAD_BUDGET, uploadBudgetError, uploadBudgetParameters,
 } from "./upload-reservations.js";
 import { fileLabel, putStream, readUpload, STREAM_TIMEOUT } from "./upload-stream.js";
 
-function uploadLimit() {
-  return new ServerError(429, "upload_limit", "You have reached today's upload limit.");
+function pollChanged() {
+  return new ServerError(409, "poll_changed", "The poll changed. Reload it and try again.");
 }
 
 function itemNotFound() {
@@ -34,7 +34,7 @@ export async function uploadItem(
           AND (SELECT COUNT(*) FROM items WHERE poll_id = p.id AND status <> 'deleting') < ?
           AND ${HAS_UPLOAD_BUDGET}
       `).bind(id, fileLabel(request), key, file.size, file.mime, now, pollId, ownerId, now, MAX_ITEMS,
-        utcDay(now), file.size, DAILY_UPLOAD_LIMIT),
+        ...uploadBudgetParameters(now, file.size)),
       db.prepare(`
         INSERT INTO uploads (object_key, poll_id, item_id, created_at)
         SELECT ?, poll_id, id, ? FROM items WHERE id = ?
@@ -47,7 +47,7 @@ export async function uploadItem(
         SELECT COUNT(*) AS count FROM items WHERE poll_id = ? AND status <> 'deleting'
       `).bind(pollId).first<number>("count");
       if ((count ?? 0) >= MAX_ITEMS) throw new ServerError(409, "item_limit", "A poll holds up to 16 items.");
-      throw uploadLimit();
+      throw await uploadBudgetError(db, ownerId, file.size, now) ?? pollChanged();
     }
 
     await putStream(bucket, key, file.stream, file.size, file.mime);
@@ -93,7 +93,7 @@ export async function uploadPoster(
           AND i.status = 'ready' AND i.poster_key IS NULL
           AND NOT EXISTS (SELECT 1 FROM uploads WHERE item_id = i.id AND deleting_at IS NULL)
           AND ${HAS_UPLOAD_BUDGET}
-      `).bind(key, now, itemId, pollId, ownerId, now, utcDay(now), file.size, DAILY_UPLOAD_LIMIT),
+      `).bind(key, now, itemId, pollId, ownerId, now, ...uploadBudgetParameters(now, file.size)),
       chargeUpload(db, ownerId, key, file.size, now),
     ]);
     if (!reserved.meta.changes) {
@@ -105,7 +105,7 @@ export async function uploadPoster(
       `).bind(itemId).first()) {
         throw new ServerError(409, "poster_exists", "This item already has a poster upload.");
       }
-      throw uploadLimit();
+      throw await uploadBudgetError(db, ownerId, file.size, now) ?? pollChanged();
     }
     await putStream(bucket, key, file.stream, file.size, file.mime);
     const publishNow = Date.now();
@@ -181,15 +181,12 @@ export async function duplicatePoll(db: D1Database, bucket: R2Bucket, ownerId: s
                 AND i.status = 'ready' AND (copy.value ->> '$.sourceKey') IN (i.object_key, i.poster_key)
             )
           )
-      `).bind(now, objectsJson, pollId, ownerId, now, utcDay(now), bytes, DAILY_UPLOAD_LIMIT, objectsJson),
+      `).bind(now, objectsJson, pollId, ownerId, now, ...uploadBudgetParameters(now, bytes), objectsJson),
       chargeUpload(db, ownerId, keys[0], bytes, now),
     ]);
     if (reserved.meta.changes !== keys.length) {
       await ownedPollRow(db, ownerId, pollId, now);
-      const used = await db.prepare("SELECT uploaded_bytes FROM usage WHERE account_id = ? AND day = ?")
-        .bind(ownerId, utcDay(now)).first<number>("uploaded_bytes");
-      if ((used ?? 0) + bytes > DAILY_UPLOAD_LIMIT) throw uploadLimit();
-      throw new ServerError(409, "poll_changed", "The source poll changed. Reload it and try again.");
+      throw await uploadBudgetError(db, ownerId, bytes, now) ?? new ServerError(409, "poll_changed", "The source poll changed. Reload it and try again.");
     }
 
     const deadline = Date.now() + STREAM_TIMEOUT;

@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 import { beforeEach, expect, test } from "vitest";
 import { runCleanup } from "../../src/server/cleanup";
 import { duplicatePoll, removeItem, uploadItem, uploadPoster } from "../../src/server/media";
-import { DAILY_UPLOAD_LIMIT, utcDay } from "../../src/server/polls";
+import { DAILY_UPLOAD_LIMIT, TOTAL_STORAGE_LIMIT, utcDay } from "../../src/server/polls";
 import { NOW, PNG, account, clearData, expectCode, poll, readyItem } from "./support";
 
 beforeEach(clearData);
@@ -75,6 +75,26 @@ test("concurrent daily-cap reservations allow only the upload that fits", async 
   expect(await env.DB.prepare("SELECT COUNT(*) AS count FROM items WHERE status = 'ready'")
     .first<number>("count")).toBe(1);
   expect((await env.MEDIA.list()).objects).toHaveLength(1);
+});
+
+test("the shared storage cap refuses uploads, posters and copies from every account, and frees up when files go", async () => {
+  const heavy = await poll(await account("heavy@example.com"));
+  const big = await readyItem(heavy.id, 0);
+  const owner = await account("other@example.com");
+  const images = await poll(owner);
+  await readyItem(images.id, 0);
+  const videos = await poll(owner, { kind: "video" });
+  const video = await readyItem(videos.id, 0, { mime: "video/mp4" });
+  await env.DB.prepare("UPDATE items SET bytes = ? WHERE id = ?").bind(TOTAL_STORAGE_LIMIT, big.id).run();
+  const objects = (await env.MEDIA.list()).objects.length;
+
+  await expectCode(uploadItem(env.DB, env.MEDIA, owner, images.id, uploadRequest(PNG), NOW), "storage_full");
+  await expectCode(uploadPoster(env.DB, env.MEDIA, owner, videos.id, video.id, uploadRequest(PNG), NOW), "storage_full");
+  await expectCode(duplicatePoll(env.DB, env.MEDIA, owner, images.id, NOW), "storage_full");
+  expect((await env.MEDIA.list()).objects).toHaveLength(objects);
+
+  await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(big.id).run();
+  await uploadItem(env.DB, env.MEDIA, owner, images.id, uploadRequest(PNG), NOW);
 });
 
 test("a failed poster write removes its reservation and keeps the item unchanged", async () => {

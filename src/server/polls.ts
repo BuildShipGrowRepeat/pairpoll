@@ -5,6 +5,8 @@ export const POLL_LIFETIME = 30 * 24 * 60 * 60 * 1000;
 export const DAILY_POLL_LIMIT = 10;
 export const LIVE_POLL_LIMIT = 20;
 export const DAILY_UPLOAD_LIMIT = 1_000_000_000;
+// All accounts together: keeps the service inside R2's free 10 GB, which other buckets may share.
+export const TOTAL_STORAGE_LIMIT = 5_000_000_000;
 
 export type PollKind = "image" | "video";
 export type PollStatus = "draft" | "open" | "closed";

@@ -1,10 +1,31 @@
-import { utcDay } from "./polls.js";
+import { ServerError } from "./errors.js";
+import { DAILY_UPLOAD_LIMIT, TOTAL_STORAGE_LIMIT, utcDay } from "./polls.js";
 
 export const ABANDONED_UPLOAD_AGE = 60 * 60 * 1000;
 
 export const HAS_UPLOAD_BUDGET = `COALESCE(
   (SELECT uploaded_bytes FROM usage WHERE account_id = p.owner_id AND day = ?), 0
-) + ? <= ?`;
+) + ? <= ?
+  AND (SELECT COALESCE(SUM(bytes + poster_bytes), 0) FROM items) + ? <= ?`;
+
+export function uploadBudgetParameters(now: number, size: number): [string, number, number, number, number] {
+  return [utcDay(now), size, DAILY_UPLOAD_LIMIT, size, TOTAL_STORAGE_LIMIT];
+}
+
+// Which budget refused a reservation of this size, if either did.
+export async function uploadBudgetError(db: D1Database, ownerId: string, size: number, now: number) {
+  const row = await db.prepare(`
+    SELECT COALESCE((SELECT uploaded_bytes FROM usage WHERE account_id = ? AND day = ?), 0) AS today,
+      (SELECT COALESCE(SUM(bytes + poster_bytes), 0) FROM items) AS stored
+  `).bind(ownerId, utcDay(now)).first<{ today: number; stored: number }>();
+  if ((row?.today ?? 0) + size > DAILY_UPLOAD_LIMIT) {
+    return new ServerError(429, "upload_limit", "You have reached today's upload limit.");
+  }
+  if ((row?.stored ?? 0) + size > TOTAL_STORAGE_LIMIT) {
+    return new ServerError(503, "storage_full", "Pairpoll's file storage is full right now. Try again in a day or two.");
+  }
+  return null;
+}
 
 export function chargeUpload(db: D1Database, ownerId: string, marker: string, size: number, now: number) {
   return db.prepare(`
