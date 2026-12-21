@@ -2,10 +2,13 @@
 import RichMessage from "./RichMessage.astro";
 import { messagesFor } from "../i18n";
 import { PUBLIC_GA_ID } from "astro:env/client";
+import { languageLinks } from "../i18n/public";
+import LanguageLinks from "./LanguageLinks.astro";
 import Logo from "./Logo.astro";
 
 const t = messagesFor(Astro.locals.language);
 
+const languages = await languageLinks(Astro.url);
 const groups = [
   {
     title: t("footerProduct"),
@@ -66,6 +69,13 @@ const groups = [
     <p>
       <RichMessage message={t("footerAttribution")}><a slot="company" href="https://attractgroup.com">Attract Group</a></RichMessage>
     </p>
+    {
+      languages.length > 1 && (
+        <nav class="site-footer-languages" aria-label={t("languageMenuLabel")}>
+          <LanguageLinks links={languages} />
+        </nav>
+      )
+    }
   </div>
 </footer>
 
@@ -116,6 +126,7 @@ const groups = [
     border: 0;
     background: none;
     font: inherit;
+    text-align: left;
     cursor: pointer;
   }
 
@@ -126,9 +137,43 @@ const groups = [
   }
 
   .site-footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
     margin-top: var(--s-6);
     padding-top: var(--s-4);
     border-top: 2px solid var(--well);
+  }
+
+  .site-footer-languages :global(ul) {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s-5);
+    margin: 0;
+  }
+
+  .site-footer-languages :global(a) {
+    min-height: 40px;
+    padding: 0;
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  .site-footer-languages :global(a:hover) {
+    background: none;
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .site-footer-languages :global(a[aria-current]) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .site-footer-languages :global(svg) {
+    display: none;
   }
 
   @media (max-width: 47.99rem) {
@@ -138,6 +183,18 @@ const groups = [
 
     .site-footer-brand {
       grid-column: 1 / -1;
+    }
+
+    .site-footer-languages :global(ul) {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+    }
+  }
+
+  /* Long words need the room on the narrowest phones. */
+  @media (max-width: 22.49rem) {
+    .site-footer-grid {
+      column-gap: var(--s-4);
     }
   }
 </style>

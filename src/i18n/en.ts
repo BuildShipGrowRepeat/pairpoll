@@ -861,4 +861,13 @@ export const en = {
   demoQuestionWhichFirstScreenshotMakesYouWantTheApp: "Which first screenshot makes you want the app?",
   clientKilobytes: "{size} KB",
   clientMegabytes: "{size} MB",
+
+  // Language choice. In each file these name that file's own language.
+  languageSuggestion: "Pairpoll is available in English.",
+  // Button.
+  languageSuggestionAction: "View in English",
+  // Screen reader label of the button that closes the suggestion.
+  languageSuggestionDismiss: "Close",
+  // Screen reader label and small heading of the language menu.
+  languageMenuLabel: "Language",
 };

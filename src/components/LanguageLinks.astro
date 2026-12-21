@@ -1,0 +1,33 @@
+---
+import { languageNames, type Language } from "../i18n/language";
+
+// The list of languages, each in its own name: in the header menu, the phone menu and the footer.
+interface Props {
+  links: { language: Language; href: string }[];
+}
+const { links } = Astro.props;
+---
+<ul class="language-links">
+  {
+    links.map(({ language, href }) => (
+      <li>
+        <a href={href} lang={language} hreflang={language} data-language={language} aria-current={language === Astro.locals.language ? "true" : undefined}>
+          {languageNames[language]}
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import { isLanguage, languageCookie } from "../i18n/language";
+
+  // Any choice of language, here or in the suggestion line, is remembered for a year.
+  document.addEventListener("click", (event) => {
+    const language = (event.target as Element).closest<HTMLElement>("a[data-language]")?.dataset.language;
+    if (language && isLanguage(language)) document.cookie = languageCookie(language);
+  });
+</script>

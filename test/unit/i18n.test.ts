@@ -23,6 +23,12 @@ describe("browser language preferences", () => {
     expect(pageLanguage("/ru/signin/confirm", "en")).toBe("ru");
     expect(pageLanguage("/p/example", "ru")).toBe("ru");
   });
+
+  it("puts a saved choice before the browser on private pages only, and ignores an invalid one", () => {
+    expect(pageLanguage("/p/example", "ru", "de")).toBe("de");
+    expect(pageLanguage("/p/example", "ru", "xx")).toBe("ru");
+    expect(pageLanguage("/about", "ru", "de")).toBe("en");
+  });
 });
 
 describe("plural messages", () => {

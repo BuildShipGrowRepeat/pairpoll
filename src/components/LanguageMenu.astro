@@ -1,0 +1,34 @@
+---
+import type { ComponentProps } from "astro/types";
+import { messagesFor } from "../i18n";
+import { languageNames } from "../i18n/language";
+import LanguageLinks from "./LanguageLinks.astro";
+
+// Globe and language code beside the theme switch. One per page.
+type Props = ComponentProps<typeof LanguageLinks>;
+const { links } = Astro.props;
+const { language } = Astro.locals;
+const label = messagesFor(language)("languageMenuLabel");
+// "UK" next to a globe reads as the United Kingdom.
+const code = language === "uk" ? "UA" : language.toUpperCase();
+---
+<button type="button" class="language-toggle" popovertarget="language-menu" aria-label={`${label}: ${languageNames[language]}`} title={label}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+    <path d="M3 12h18"></path>
+  </svg>
+  {code}
+</button>
+<div id="language-menu" class="language-menu" popover aria-label={label}>
+  <LanguageLinks links={links} />
+</div>
+
+<script>
+  import { headerMenu } from "./header-menu";
+
+  const menu = headerMenu("language");
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) menu.hidePopover();
+  });
+</script>

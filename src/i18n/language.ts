@@ -1,11 +1,20 @@
-export const languages = ["en", "es", "de", "ru", "pl", "uk"] as const;
+export const languages = ["en", "es", "de", "pl", "ru", "uk"] as const;
 export type Language = (typeof languages)[number];
+
+export const languageNames: Record<Language, string> = {
+  en: "English", es: "Español", de: "Deutsch", pl: "Polski", ru: "Русский", uk: "Українська",
+};
+
+// The chosen language: a plain cookie, so both the pages' scripts and the Worker can read and set it.
+export const LANGUAGE_COOKIE = "pairpoll-language";
+export function languageCookie(language: Language): string {
+  return `${LANGUAGE_COOKIE}=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
 
 export function isLanguage(value: string): value is Language {
   return (languages as readonly string[]).includes(value);
 }
 
-// Part B can consult a saved choice here before the browser preferences.
 export function preferredLanguage(header: string | null): Language {
   const preferences = (header ?? "").split(",").map((part) => {
     const [tag, ...parameters] = part.trim().toLowerCase().split(";");
@@ -39,9 +48,10 @@ export function negotiatesLanguage(path: string): boolean {
   return normalized !== "/app/owner" && normalized !== "/signin/confirm" && /^\/(?:app|p|results|signin)(?:\/|$)/.test(normalized);
 }
 
-export function pageLanguage(path: string, header: string | null): Language {
-  if (negotiatesLanguage(path)) return preferredLanguage(header);
-  return pathLanguage(path);
+// Private pages have one address: the saved choice decides, then the browser.
+export function pageLanguage(path: string, header: string | null, saved?: string): Language {
+  if (!negotiatesLanguage(path)) return pathLanguage(path);
+  return saved && isLanguage(saved) ? saved : preferredLanguage(header);
 }
 
 export const ogLocales: Record<Language, string> = {

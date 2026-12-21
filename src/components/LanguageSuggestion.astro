@@ -1,0 +1,65 @@
+---
+import { messagesFor } from "../i18n";
+import { alternates } from "../i18n/public";
+import { LANGUAGE_COOKIE, languages } from "../i18n/language";
+
+// One line above the header, in the visitor's own language, when this page exists in it.
+// The inline script decides before first paint, so the page never jumps. It never redirects.
+const current = Astro.locals.language;
+const suggestions = Object.fromEntries((await alternates(Astro.url.pathname)).filter(({ language }) => language !== current).map(({ language, path }) => {
+  const t = messagesFor(language);
+  return [language, { href: path, text: t("languageSuggestion"), action: t("languageSuggestionAction"), dismiss: t("languageSuggestionDismiss") }];
+}));
+---
+{
+  Object.keys(suggestions).length > 0 && (
+    <aside class="suggestion" data-suggestion={JSON.stringify({ suggestions, current, languages, cookie: LANGUAGE_COOKIE })} hidden>
+      <div class="wrap suggestion-row">
+        <p>
+          <span></span> <a></a>
+        </p>
+        <button type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M5.5 5.5l9 9m0-9-9 9" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+    <script is:inline>
+      {
+        const bar = document.querySelector("[data-suggestion]");
+        const { suggestions, current, languages, cookie } = JSON.parse(bar.dataset.suggestion);
+        const DISMISSED = "pairpoll-language-suggestion";
+        const wanted = navigator.languages.map((tag) => tag.toLowerCase().split("-")[0]).find((language) => languages.includes(language));
+        const suggestion = wanted !== current && suggestions[wanted];
+        let settled = document.cookie.includes(`${cookie}=`);
+        try {
+          settled ||= localStorage.getItem(DISMISSED) !== null;
+        } catch {
+          // No storage (private window): the line can come back on the next page.
+        }
+        if (suggestion && !settled) {
+          const link = bar.querySelector("a");
+          const close = bar.querySelector("button");
+          bar.lang = wanted;
+          bar.querySelector("span").textContent = suggestion.text;
+          link.textContent = suggestion.action;
+          link.href = suggestion.href;
+          link.dataset.language = wanted;
+          close.setAttribute("aria-label", suggestion.dismiss);
+          bar.hidden = false;
+          close.onclick = () => {
+            bar.hidden = true;
+            try {
+              localStorage.setItem(DISMISSED, "1");
+            } catch {
+              // As above.
+            }
+          };
+          // Coming Back restores this page as it was left.
+          link.onclick = () => addEventListener("pagehide", () => (bar.hidden = true));
+        }
+      }
+    </script>
+  )
+}

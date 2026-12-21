@@ -1,6 +1,8 @@
 ---
 import { messagesFor } from "../i18n";
 import Base from "./Base.astro";
+import { languageLinks } from "../i18n/public";
+import LanguageMenu from "../components/LanguageMenu.astro";
 import Logo from "../components/Logo.astro";
 import Consent from "../components/Consent.astro";
 import Footer from "../components/Footer.astro";
@@ -18,11 +20,12 @@ const links = [
   { href: "/app/keys", label: t("appAPIKeys") },
   { href: "/app/account", label: t("appAccount") },
 ];
+const languages = await languageLinks(Astro.url);
 const path = Astro.url.pathname;
 const current = (href: string) => (href === "/app" ? path === "/app" || path.startsWith("/app/polls") : path.startsWith(href));
 ---
 <Base title={`${title} | Pairpoll`} noindex>
-  <header class="app-header">
+  <header class:list={["app-header", Astro.locals.language !== "en" && "is-translated"]}>
     <div class="wrap app-header-row">
       <Logo />
       <nav aria-label={t("appApp")}>
@@ -39,6 +42,7 @@ const current = (href: string) => (href === "/app" ? path === "/app" || path.sta
           <li class="app-nav-docs"><a href="/docs">{t("appDocs")}</a></li>
         </ul>
       </nav>
+      {languages.length > 1 && <LanguageMenu links={languages} />}
       <ThemeToggle />
     </div>
   </header>
@@ -103,6 +107,20 @@ const current = (href: string) => (href === "/app" ? path === "/app" || path.sta
       order: 3;
       width: 100%;
       margin-left: calc(-1 * var(--s-3));
+    }
+  }
+
+  /* Labels are longer in the other languages: the same second row on wider screens too, wrapping on phones. */
+  @media (max-width: 55.99rem) {
+    .is-translated nav {
+      order: 3;
+      width: 100%;
+      margin-left: calc(-1 * var(--s-3));
+    }
+
+    .is-translated ul {
+      flex-wrap: wrap;
+      white-space: nowrap;
     }
   }
 

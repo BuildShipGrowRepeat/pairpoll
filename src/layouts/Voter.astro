@@ -2,6 +2,8 @@
 import RichMessage from "../components/RichMessage.astro";
 import { messagesFor } from "../i18n";
 import Base from "./Base.astro";
+import { languageLinks } from "../i18n/public";
+import LanguageMenu from "../components/LanguageMenu.astro";
 import Logo from "../components/Logo.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 
@@ -13,10 +15,12 @@ interface Props {
   title: string;
 }
 const { title } = Astro.props;
+const languages = await languageLinks(Astro.url);
 ---
 <Base title={title} noindex description={t("voterPickTheBetterOfTwoUntilYour")}>
   <header class="voter-header">
     <Logo />
+    <LanguageMenu links={languages} />
     <ThemeToggle />
   </header>
   <main id="main" class="voter-main">
@@ -41,9 +45,12 @@ const { title } = Astro.props;
   .voter-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--s-3);
+    gap: var(--s-2);
     padding-block: var(--s-4);
+  }
+
+  .voter-header > :global(.logo) {
+    margin-right: auto;
   }
 
   .voter-main {

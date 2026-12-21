@@ -14,6 +14,8 @@ const KINDS = {
   video: { mimes: ["video/mp4", "video/webm"], max: 30_000_000 },
 } as const;
 const MAX_ITEMS = 16;
+/** The form while the page reloads in another language (sessionStorage). */
+const KEPT = "pairpoll-editor";
 
 interface Row {
   key: string;
@@ -282,6 +284,7 @@ export function mountEditor(root: HTMLElement) {
       }
     } finally {
       pumping = false;
+      if (editorError.textContent === t("editorWaitForTheUploadsToFinish")) showError(null);
       update();
     }
   }
@@ -616,6 +619,37 @@ export function mountEditor(root: HTMLElement) {
     panel.hidden = false;
     document.title = t("editorPollOpenPairpoll");
     panel.querySelector("h1")!.focus();
+  }
+
+  // Changing the language reloads the page: take along everything in the form, saved or not.
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("a[data-language]")) return;
+    if (pending()) {
+      event.preventDefault();
+      showError(t("editorWaitForTheUploadsToFinish"));
+      editorError.scrollIntoView({ block: "center" });
+      return;
+    }
+    sessionStorage.setItem(KEPT, JSON.stringify({
+      path: location.pathname, kind, question: question.value, top: topValue(), playsOnce: playsOnce.checked, cap: cap.value,
+    }));
+  });
+
+  const kept = JSON.parse(sessionStorage.getItem(KEPT) ?? "null");
+  sessionStorage.removeItem(KEPT);
+  if (kept?.path === location.pathname) {
+    if (!poll) kind = kept.kind;
+    question.value = kept.question;
+    topInputs.forEach((input) => (input.checked = input.value === String(kept.top)));
+    playsOnce.checked = kept.playsOnce;
+    cap.value = kept.cap;
+    // Save what an autosave had not reached yet.
+    if (poll) {
+      saveQuestion();
+      if (kept.top !== poll.topSize) save({ topSize: kept.top });
+      if (kind === "video" && kept.playsOnce !== poll.playsOnce) save({ playsOnce: kept.playsOnce });
+    }
+    cap.dispatchEvent(new Event("change"));
   }
 
   setKind(kind);

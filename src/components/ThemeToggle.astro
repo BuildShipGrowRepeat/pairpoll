@@ -4,7 +4,7 @@ import { messagesFor } from "../i18n";
 const t = messagesFor(Astro.locals.language);
 // Light, dark or system. System follows the device and is the default; light or dark is kept in
 // localStorage and applied before first paint by the inline script in Base.astro.
-// One per page (in the header). The menu is a popover: the browser closes it on Escape and on a click outside.
+// One per page (in the header).
 const choices = [
   { value: "light", label: t("themeToggleLight") },
   { value: "dark", label: t("themeToggleDark") },
@@ -31,29 +31,17 @@ const choices = [
 </div>
 
 <script>
-  const root = document.documentElement;
-  const menu = document.querySelector<HTMLElement>("#theme-menu");
-  const toggle = document.querySelector<HTMLButtonElement>('[popovertarget="theme-menu"]');
+  import { headerMenu } from "./header-menu";
 
-  if (menu && toggle) {
+  const root = document.documentElement;
+  const menu = headerMenu("theme");
+
+  if (menu) {
     const choices = menu.querySelectorAll<HTMLButtonElement>("[data-theme-choice]");
     const mark = () => {
       const current = root.dataset.theme ?? "system";
       for (const choice of choices) choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === current));
     };
-
-    // The open menu sits in the top layer; place it under the button, right edges aligned.
-    menu.addEventListener("beforetoggle", (event) => {
-      if ((event as ToggleEvent).newState !== "open") return;
-      const box = toggle.getBoundingClientRect();
-      menu.style.top = `${box.bottom + window.scrollY + 8}px`;
-      menu.style.right = `${root.clientWidth - box.right}px`;
-    });
-
-    // Its place is stale after a resize or rotation, so close it.
-    window.addEventListener("resize", () => {
-      if (menu.matches(":popover-open")) menu.hidePopover();
-    });
 
     for (const choice of choices) {
       choice.addEventListener("click", () => {
