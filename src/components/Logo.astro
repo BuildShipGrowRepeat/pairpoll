@@ -35,6 +35,11 @@ const { href = "/" } = Astro.props;
     line-height: 1;
   }
 
+  :global(:root:lang(ru)) .logo-word,
+  :global(:root:lang(uk)) .logo-word {
+    font-family: "Gabarito", var(--font);
+  }
+
   @media (max-width: 39.99rem) {
     .logo-word {
       font-size: 1.375rem;

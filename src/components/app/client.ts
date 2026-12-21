@@ -1,12 +1,11 @@
-import { apiErrorMessage } from "../../i18n/api-errors";
-import { browserLanguage, browserMessages } from "../../i18n/browser";
+import { apiErrorMessage, browserLanguage, browserMessages } from "../../i18n/browser";
 // Browser helpers shared by the creator app and the voter page: API calls, safe DOM building,
 // formatting, copying, confirmation dialogs and screen-reader announcements.
 import type { getPoll } from "../../server/polls";
 import type { getResults } from "../../server/results";
 import type { getPublicPoll, VoterState } from "../../server/runs";
 
-const t = browserMessages();
+const t = browserMessages("client");
 
 export type Poll = Awaited<ReturnType<typeof getPoll>>;
 export type Item = Poll["items"][number];
@@ -31,7 +30,7 @@ function toError(status: number, data: unknown): ApiError {
   const error = (data as { error?: { code?: string; message?: string; details?: unknown } } | null)?.error;
   const code = error?.code ?? "internal_error";
   const message = error?.message ?? t("clientSomethingWentWrongTryAgain");
-  return new ApiError(status, code, apiErrorMessage(browserLanguage(), code, message, error?.details), error?.details);
+  return new ApiError(status, code, apiErrorMessage(code, message, error?.details), error?.details);
 }
 
 /** JSON request to /api/v1. Throws ApiError with the server's code and message. */

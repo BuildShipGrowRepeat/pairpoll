@@ -1,8 +1,10 @@
 import { en } from "./en";
 import { messagesFor, type MessageKey } from "./index";
 import type { Language } from "./language";
+import type { ApiErrorMessages } from "./browser-keys";
 
-const errors: Record<string, MessageKey[]> = {
+type ApiErrorKey = Extract<MessageKey, `apiError${string}`>;
+const errors: Record<string, ApiErrorKey[]> = {
   account_not_found: ["apiErrorAccountNotFound"],
   authentication_required: ["apiErrorAuthenticationRequired"],
   device_limit: ["apiErrorDeviceLimit"],
@@ -62,14 +64,12 @@ const errors: Record<string, MessageKey[]> = {
   voter_state_conflict: ["apiErrorVoterStateConflict1", "apiErrorVoterStateConflict2", "apiErrorVoterStateConflict3", "apiErrorVoterStateConflict4"],
 };
 
-// Codes with several existing English messages keep their specific wording.
-export function apiErrorMessage(language: Language, code: string, message: string, details?: unknown): string {
-  if (language === "en") return message;
+// English pages display the original API message. Other pages need one translated message per
+// code, or a lookup by English text if the code has more than one meaning.
+export function apiErrorMessages(language: Language): ApiErrorMessages {
   const t = messagesFor(language);
-  if (code === "method_not_allowed" && details && typeof details === "object" && "allowed" in details && Array.isArray(details.allowed)) {
-    return t("apiErrorMethodNotAllowed", { methods: details.allowed.join(" or ") });
-  }
-  const keys = errors[code];
-  const key = keys?.find((key) => en[key] === message) ?? (keys?.length === 1 ? keys[0] : undefined);
-  return key ? t(key) : t("apiErrorInternalError");
+  return Object.fromEntries(Object.entries(errors).map(([code, keys]) => [
+    code,
+    keys.length === 1 ? t(keys[0]) : Object.fromEntries(keys.map((key) => [en[key], t(key)])),
+  ]));
 }

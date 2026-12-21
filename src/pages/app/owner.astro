@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
 import { authenticateSession } from "../../server/auth";
@@ -123,6 +124,7 @@ const date = (ms: number) => new Date(ms).toISOString().slice(0, 16).replace("T"
       </div>
     </section>
   </div>
+  <BrowserMessages groups={["client"]} />
 </App>
 
 <style>

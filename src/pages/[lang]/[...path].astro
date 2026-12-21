@@ -1,5 +1,8 @@
 ---
 import { getEntry } from "astro:content";
+import { signInConfirmationPath } from "../../i18n";
+import { languages } from "../../i18n/language";
+import Confirm from "../signin/confirm.astro";
 import { translatedPages } from "../../i18n/public";
 import Home from "../index.astro";
 import About from "../about.astro";
@@ -12,7 +15,9 @@ import Guide from "../guides/[slug].astro";
 import Alternative from "../alternatives/[slug].astro";
 
 export async function getStaticPaths() {
-  return (await translatedPages()).map(({ language, path }) => ({
+  const confirmations = languages.slice(1).filter((language) => signInConfirmationPath(language) !== "/signin/confirm")
+    .map((language) => ({ language, path: "/signin/confirm" }));
+  return [...await translatedPages(), ...confirmations].map(({ language, path }) => ({
     params: { lang: language, path: path.slice(1) || undefined },
     props: { language, path },
   }));
@@ -26,6 +31,7 @@ const alt = section === "alternatives" && slug ? await getEntry("alternatives", 
 {path === "/" && <Home />}
 {path === "/about" && <About />}
 {path === "/feedback" && <Feedback />}
+{path === "/signin/confirm" && <Confirm />}
 {path === "/for" && <Uses />}
 {path === "/guides" && <Guides />}
 {path === "/alternatives" && <Alternatives />}

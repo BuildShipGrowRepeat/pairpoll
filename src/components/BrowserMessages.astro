@@ -1,0 +1,10 @@
+---
+import { browserPayload } from "../i18n/browser-data";
+import type { BrowserGroup } from "../i18n/browser-keys";
+
+interface Props {
+  groups: readonly BrowserGroup[];
+}
+const json = JSON.stringify(browserPayload(Astro.locals.language, Astro.props.groups)).replace(/</g, "\\u003c");
+---
+<script type="application/json" data-browser-messages set:html={json} />

@@ -5,7 +5,7 @@ import { ApiError, announce, h, mediaUrl, sticker, type PublicPoll, type VoterSt
 import { createCheck } from "../app/turnstile";
 import { pairCount, type Driver } from "./driver";
 
-const t = browserMessages();
+const t = browserMessages("voter");
 
 type Item = PublicPoll["items"][number];
 interface Tile {

@@ -11,6 +11,16 @@ test("untranslated content has no localized address or search entry", async ({ r
   expect(english).not.toContain('hreflang="es"');
 });
 
+test("confirmation keeps its static English address when no localized page exists", async ({ request }) => {
+  const response = await request.get("/signin/confirm", { headers: { "Accept-Language": "es" } });
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('<html lang="en"');
+  expect(html).toContain('name="robots" content="noindex, nofollow"');
+  expect(html).not.toContain('hreflang=');
+  expect((await request.get("/es/signin/confirm")).status()).toBe(404);
+});
+
 test("the same voting URL picks each visitor's language and preserves the creator's question", async ({ page, browser }) => {
   await signIn(page);
   const question = "Which design?";

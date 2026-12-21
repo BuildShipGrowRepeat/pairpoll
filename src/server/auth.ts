@@ -1,3 +1,5 @@
+import { signInConfirmationPath } from "../i18n";
+import { isLanguage } from "../i18n/language";
 import { sendSignInEmail } from "./email";
 import {
   consumeRateLimit,
@@ -105,9 +107,11 @@ export async function requestSignInLink(
   ]);
   if (issued.meta.changes !== 1) return;
 
-  const link = new URL("/signin/confirm", request.url);
+  const requested = request.headers.get("X-Pairpoll-Language") ?? "en";
+  const language = isLanguage(requested) ? requested : "en";
+  const link = new URL(signInConfirmationPath(language), request.url);
   link.searchParams.set("token", token);
-  await sendSignInEmail(db, request, credentialId, email, link.href, input.dev);
+  await sendSignInEmail(db, request, credentialId, email, link.href, input.dev, language);
 }
 
 export async function consumeSignInLink(

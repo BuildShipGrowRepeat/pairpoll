@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
@@ -69,6 +70,7 @@ const count = (poll: (typeof polls)[number]) => {
       </ul>
     )
   }
+  <BrowserMessages groups={["client", "polls"]} />
 </App>
 
 <style>
@@ -86,7 +88,7 @@ const count = (poll: (typeof polls)[number]) => {
   import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog, type Poll } from "../../components/app/client";
 
-  const t = browserMessages();
+  const t = browserMessages("polls");
 
   const error = document.querySelector<HTMLElement>("[data-list-error]")!;
   const fail = (message: string) => {

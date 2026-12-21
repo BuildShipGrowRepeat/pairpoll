@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { messagesFor, pluralMessage } from "../../src/i18n";
+import { describe, expect, it, vi } from "vitest";
+import { messagesFor, pluralMessage, signInConfirmationPath } from "../../src/i18n";
+import { browserPayload } from "../../src/i18n/browser-data";
+import { apiErrorMessage, browserMessages } from "../../src/i18n/browser";
 import { pageLanguage, preferredLanguage } from "../../src/i18n/language";
 
 describe("browser language preferences", () => {
@@ -17,7 +19,8 @@ describe("browser language preferences", () => {
     expect(pageLanguage("/es.html", "ru")).toBe("es");
     expect(pageLanguage("/app/owner", "ru")).toBe("en");
     expect(pageLanguage("/docs/api", "ru")).toBe("en");
-    expect(pageLanguage("/signin/confirm", "ru")).toBe("ru");
+    expect(pageLanguage("/signin/confirm", "ru")).toBe("en");
+    expect(pageLanguage("/ru/signin/confirm", "en")).toBe("ru");
     expect(pageLanguage("/p/example", "ru")).toBe("ru");
   });
 });
@@ -36,4 +39,39 @@ describe("plural messages", () => {
     expect(messagesFor("ru")("countDeletedInDays", { count: 21 })).toBe("Deleted in 21 days");
     expect(messagesFor("en")("editorNameMovedToPositionPosition", { name: "{position}.jpg", position: 2 })).toBe("{position}.jpg moved to position 2.");
   });
+});
+
+
+describe("messages embedded for browser scripts", () => {
+  it("includes only the sample poll's three client messages", () => {
+    expect(browserPayload("en", ["pairDemo"])).toEqual({ messages: { pairDemo: {
+      pairDemoPickName: "Pick {name}",
+      pairDemoPickNumberOfTotal: "Pick {number} of {total}",
+      pairDemoDone: "Done",
+    } } });
+  });
+
+  it("preserves English plural fallback and specific variants of one API error code", () => {
+    const data = browserPayload("ru", ["client", "results"]);
+    // The real browser reader consumes the same JSON that BrowserMessages places in the page.
+    vi.stubGlobal("document", {
+      documentElement: { lang: "ru" },
+      querySelectorAll: () => [{ textContent: JSON.stringify(data) }],
+    });
+    try {
+      expect(browserMessages("results")("countDeletedInDays", { count: 21 })).toBe("Deleted in 21 days");
+      expect(apiErrorMessage("invalid_kind", "Choose images or videos.")).toBe("Choose images or videos.");
+      expect(apiErrorMessage("invalid_kind", "The item type is set when the poll is created.")).toBe("The item type is set when the poll is created.");
+      expect(apiErrorMessage("method_not_allowed", "Use GET or POST.", { allowed: ["GET", "POST"] })).toBe("Use GET or POST.");
+      expect(() => browserMessages("pairDemo")("pairDemoDone")).toThrow("Missing browser message");
+      expect(browserPayload("en", ["client"]).apiErrors).toBeUndefined();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+it("uses the English confirmation address when the locale has no confirmation translation", () => {
+  expect(signInConfirmationPath("en")).toBe("/signin/confirm");
+  expect(signInConfirmationPath("es")).toBe("/signin/confirm");
 });

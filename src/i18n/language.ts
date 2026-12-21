@@ -36,7 +36,7 @@ export function languagePath(path: string, language: Language): string {
 
 export function negotiatesLanguage(path: string): boolean {
   const normalized = path.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
-  return normalized !== "/app/owner" && /^\/(?:app|p|results|signin)(?:\/|$)/.test(normalized);
+  return normalized !== "/app/owner" && normalized !== "/signin/confirm" && /^\/(?:app|p|results|signin)(?:\/|$)/.test(normalized);
 }
 
 export function pageLanguage(path: string, header: string | null): Language {

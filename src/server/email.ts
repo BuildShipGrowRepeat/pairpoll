@@ -1,5 +1,5 @@
 import { messagesFor } from "../i18n";
-import { isLanguage } from "../i18n/language";
+import type { Language } from "../i18n/language";
 import { env } from "cloudflare:workers";
 import { isLocalDevelopment } from "./security";
 
@@ -10,9 +10,9 @@ export async function sendSignInEmail(
   to: string,
   link: string,
   dev: boolean,
+  language: Language,
 ): Promise<void> {
-  const language = request.headers.get("X-Pairpoll-Language") ?? "en";
-  const t = messagesFor(isLanguage(language) ? language : "en");
+  const t = messagesFor(language);
   if (!isLocalDevelopment(request, dev)) {
     // Resend HTTP API. A failed send is logged, never shown: the page must not reveal which emails exist.
     try {

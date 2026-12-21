@@ -5,7 +5,7 @@ import {
   announce, api, ApiError, confirmDialog, copyField, fileSize, h, sheetStrip, sticker, thumb, upload, type Item, type Poll,
 } from "./client";
 
-const t = browserMessages();
+const t = browserMessages("editor");
 
 type Kind = "image" | "video";
 

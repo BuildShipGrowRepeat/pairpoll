@@ -21,13 +21,15 @@ export async function localizedEntries<C extends Collection>(collection: C, lang
   return entries.filter((entry) => !entry.id.includes("/")).map((entry) => byId.get(`${language}/${entry.id}`) ?? entry);
 }
 
+export function translatedCatalogPaths(language: Language): string[] {
+  return Object.entries(catalogPages).filter(([, prefix]) => hasPageTranslation(language, prefix)).map(([path]) => path);
+}
+
 export async function translatedPages() {
   const pages: { language: Language; path: string }[] = [];
   const entries = await Promise.all(Object.entries(collections).map(async ([collection, path]) => ({ path, entries: await getCollection(collection as Collection) })));
   for (const language of languages.slice(1)) {
-    for (const [path, prefix] of Object.entries(catalogPages)) {
-      if (hasPageTranslation(language, prefix)) pages.push({ language, path });
-    }
+    pages.push(...translatedCatalogPaths(language).map((path) => ({ language, path })));
     for (const { path, entries: collectionEntries } of entries) {
       const english = new Set(collectionEntries.filter((entry) => !entry.id.includes("/")).map((entry) => entry.id));
       for (const entry of collectionEntries) {

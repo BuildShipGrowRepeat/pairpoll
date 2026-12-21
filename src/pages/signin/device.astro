@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import RichMessage from "../../components/RichMessage.astro";
 import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
@@ -52,6 +53,7 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
       </section>
     </div>
   </div>
+  <BrowserMessages groups={["client", "device"]} />
 </Marketing>
 
 <style>
@@ -67,7 +69,7 @@ if (!auth) return Astro.redirect(`/signin?next=${encodeURIComponent(`/signin/dev
   import { browserMessages } from "../../i18n/browser";
   import { api, ApiError } from "../../components/app/client";
 
-  const t = browserMessages();
+  const t = browserMessages("device");
 
   const root = document.querySelector<HTMLElement>("[data-device]")!;
   const form = root.querySelector("form")!;

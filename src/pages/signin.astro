@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../components/BrowserMessages.astro";
 import RichMessage from "../components/RichMessage.astro";
 import { messagesFor } from "../i18n";
 import { env } from "cloudflare:workers";
@@ -59,6 +60,7 @@ const notices: Record<string, string> = {
       </section>
     </div>
   </div>
+  <BrowserMessages groups={["client", "turnstile", "signin"]} />
 </Marketing>
 
 <script>
@@ -66,7 +68,7 @@ const notices: Record<string, string> = {
   import { api, h } from "../components/app/client";
   import { createCheck } from "../components/app/turnstile";
 
-  const t = browserMessages();
+  const t = browserMessages("signin");
 
   const root = document.querySelector<HTMLElement>("[data-signin]")!;
   const form = root.querySelector("form")!;

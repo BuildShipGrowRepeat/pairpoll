@@ -1,11 +1,12 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import { messagesFor } from "../../i18n";
 import Marketing from "../../layouts/Marketing.astro";
 import "../../styles/app.css";
 
 const t = messagesFor(Astro.locals.language);
 
-export const prerender = false;
+export const prerender = true;
 
 // The emailed link lands here. Signing in needs a click (a POST), so mail scanners
 // that open links cannot use them up.
@@ -31,6 +32,7 @@ export const prerender = false;
       </section>
     </div>
   </div>
+  <BrowserMessages groups={["client", "confirm"]} />
 </Marketing>
 
 <script>
@@ -38,7 +40,7 @@ export const prerender = false;
   import { api, ApiError } from "../../components/app/client";
   import { localPath } from "../../lib/local-path";
 
-  const t = browserMessages();
+  const t = browserMessages("confirm");
 
   const root = document.querySelector<HTMLElement>("[data-confirm]")!;
   const form = root.querySelector("form")!;

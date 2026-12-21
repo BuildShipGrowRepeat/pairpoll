@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
 import App from "../../layouts/App.astro";
@@ -61,6 +62,7 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
       <button class="btn btn--danger" type="button" data-delete>{t("accountDeleteAccount")}</button>
     </li>
   </ul>
+  <BrowserMessages groups={["client", "account"]} />
 </App>
 
 <style>
@@ -80,7 +82,7 @@ const owner = ownerAccess(auth, env.OWNER_EMAILS);
   import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog } from "../../components/app/client";
 
-  const t = browserMessages();
+  const t = browserMessages("account");
 
   const error = document.querySelector<HTMLElement>("[data-error]")!;
 

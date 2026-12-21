@@ -4,7 +4,7 @@ import {
   announce, api, confirmDialog, copyField, dateTime, fromNow, h, thumb, type Poll, type Results,
 } from "./client";
 
-const t = browserMessages();
+const t = browserMessages("results");
 
 const REFRESH = 5000;
 

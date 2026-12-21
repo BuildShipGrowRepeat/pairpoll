@@ -1,6 +1,6 @@
 import { browserLanguage, browserMessages } from "../../i18n/browser";
 
-const t = browserMessages();
+const t = browserMessages("turnstile");
 // Invisible Cloudflare Turnstile check. The widget is rendered once and run on submit,
 // so every submission gets a fresh single-use token.
 interface TurnstileApi {

@@ -1,4 +1,5 @@
 ---
+import BrowserMessages from "../../components/BrowserMessages.astro";
 import RichMessage from "../../components/RichMessage.astro";
 import { messagesFor } from "../../i18n";
 import { env } from "cloudflare:workers";
@@ -58,6 +59,7 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
       <p class="empty-line" data-app-empty hidden>{t("keysNoConnectedApps")}</p>
     </section>
   </div>
+  <BrowserMessages groups={["client", "keys"]} />
 </App>
 
 <style>
@@ -90,7 +92,7 @@ const appsJson = JSON.stringify(apps).replace(/</g, "\\u003c");
   import { browserMessages } from "../../i18n/browser";
   import { api, confirmDialog, copyField, announce, dateTime, h } from "../../components/app/client";
 
-  const t = browserMessages();
+  const t = browserMessages("keys");
 
   interface Key {
     id: string;
