@@ -139,34 +139,52 @@ export function mountEditor(root: HTMLElement) {
     else input.removeAttribute("aria-invalid");
   }
 
-  let saving: Promise<unknown> = Promise.resolve();
-  // Settings whose last autosave failed.
-  const unsaved = new Set<string>();
-  function save(changes: Record<string, unknown>) {
-    if (!poll) return;
-    setSave(t("editorSaving"));
-    saving = saving.then(async () => {
+  const settings = () => ({ question: questionValue(), topSize: topValue(), playsOnce: kind === "video" && playsOnce.checked, voterCap: capValue() });
+  // What this tab last loaded or saved itself. Only differences from it are this tab's edits:
+  // another tab's changes that arrive in a response are not.
+  let base = poll && { question: poll.question, topSize: poll.topSize, playsOnce: poll.playsOnce, voterCap: poll.voterCap } as ReturnType<typeof settings>;
+  let moved = false;
+  const edits = () => Object.entries(settings()).filter(([key, value]) =>
+    value !== "" && value !== null && value !== base?.[key as keyof typeof base]);
+
+  // One save at a time. Each looks at the form when its turn comes, so it sends the latest values,
+  // and again whatever an earlier one failed to save. Resolves false if it fails.
+  let saving: Promise<boolean> = Promise.resolve(true);
+  function save(): Promise<boolean> {
+    return (saving = saving.then(async () => {
+      if (!poll) return true;
       try {
-        poll = await api<Poll>(`/polls/${poll!.id}`, "PATCH", changes);
-        Object.keys(changes).forEach((key) => unsaved.delete(key));
+        const changes = Object.fromEntries(edits());
+        const changed = Object.keys(changes).length > 0;
+        if (changed || moved) setSave(t("editorSaving"));
+        if (changed) {
+          poll = await api<Poll>(`/polls/${poll.id}`, "PATCH", changes);
+          Object.assign(base!, changes);
+        }
+        if (moved) {
+          moved = false;
+          await api(`/polls/${poll.id}/items/reorder`, "POST", { ids: ready().map((row) => row.item!.id) }).catch((problem) => {
+            moved = true;
+            throw problem;
+          });
+        }
         setSave(t("editorSaved"));
+        return true;
       } catch (problem) {
-        Object.keys(changes).forEach((key) => unsaved.add(key));
         setSave(t("editorNotSavedError", { error: (problem as Error).message }), true);
+        return false;
       }
-    });
+    }));
   }
 
   let questionTimer = 0;
   function saveQuestion() {
     window.clearTimeout(questionTimer);
-    questionTimer = 0;
-    const value = questionValue();
-    if (!value) {
+    if (!questionValue()) {
       fieldError(question, questionError, t("editorEnterAQuestionVotersSeeItAbove"));
       return;
     }
-    if (poll && value !== poll.question) save({ question: value });
+    void save();
   }
   question.addEventListener("input", () => {
     fieldError(question, questionError, "");
@@ -176,13 +194,12 @@ export function mountEditor(root: HTMLElement) {
   });
   question.addEventListener("change", saveQuestion);
 
-  topInputs.forEach((input) => input.addEventListener("change", () => save({ topSize: topValue() })));
-  playsOnce.addEventListener("change", () => save({ playsOnce: playsOnce.checked }));
+  topInputs.forEach((input) => input.addEventListener("change", () => void save()));
+  playsOnce.addEventListener("change", () => void save());
   cap.addEventListener("input", () => fieldError(cap, capError, ""));
   cap.addEventListener("change", () => {
-    const value = capValue();
-    if (value === null) return fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
-    if (poll && value !== poll.voterCap) save({ voterCap: value });
+    if (capValue() === null) return fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
+    void save();
   });
 
   kindInputs.forEach((input) =>
@@ -205,22 +222,21 @@ export function mountEditor(root: HTMLElement) {
   let creating: Promise<Poll> | null = null;
   function ensurePoll(): Promise<Poll> {
     if (poll) return Promise.resolve(poll);
-    creating ??= api<Poll>("/polls", "POST", {
-      kind,
-      question: questionValue(),
-      topSize: topValue(),
-      playsOnce: kind === "video" && playsOnce.checked,
-      voterCap: capValue() ?? 50,
-    })
+    if (creating) return creating;
+    const submitted = { ...settings(), voterCap: capValue() ?? 50 };
+    const typedCap = cap.value;
+    creating = api<Poll>("/polls", "POST", { kind, ...submitted })
       .then((created) => {
         poll = created;
-        cap.value = String(created.voterCap);
+        base = submitted;
+        if (cap.value === typedCap) cap.value = String(created.voterCap);
         history.replaceState(null, "", `/app/polls/${created.id}`);
         document.title = t("editorEditDraftPairpoll");
         $("[data-title]").textContent = t("editorEditDraft");
         $("[data-kind-hint]").hidden = false;
         $("[data-delete]").hidden = false;
-        setSave(t("editorSaved"));
+        // Also saves what was edited while the draft was being created.
+        void save();
         return created;
       })
       .finally(() => (creating = null));
@@ -365,7 +381,7 @@ export function mountEditor(root: HTMLElement) {
     if (!next) pick.focus();
   }
 
-  async function move(row: Row, delta: -1 | 1) {
+  function move(row: Row, delta: -1 | 1) {
     const order = ready();
     const from = order.indexOf(row);
     const to = from + delta;
@@ -376,17 +392,8 @@ export function mountEditor(root: HTMLElement) {
     focusAfter = { key: row.key, action: delta < 0 ? "up" : "down" };
     render();
     announce(t("editorNameMovedToPositionPosition", { name: row.name, position: to + 1 }));
-    setSave(t("editorSaving"));
-    const reordering = api(`/polls/${poll.id}/items/reorder`, "POST", { ids: ready().map((r) => r.item!.id) });
-    saving = Promise.allSettled([saving, reordering]);
-    try {
-      await reordering;
-      setSave(t("editorSaved"));
-    } catch (problem) {
-      [rows[a], rows[b]] = [rows[b], rows[a]];
-      setSave(t("editorNotSavedError", { error: (problem as Error).message }), true);
-      render();
-    }
+    moved = true;
+    void save();
   }
 
   // Rendering -----------------------------------------------------------------
@@ -547,8 +554,9 @@ export function mountEditor(root: HTMLElement) {
         poll = await api<Poll>(`/polls/${target.id}`, "PATCH", shown);
         setSave(t("editorSaved"));
       }
-      unsaved.clear();
+      base = shown;
       await api(`/polls/${target.id}/items/reorder`, "POST", { ids: ready().map((row) => row.item!.id) });
+      moved = false;
       showOpened(await api<Poll>(`/polls/${target.id}/open`, "POST"));
     } catch (problem) {
       showError((problem as Error).message);
@@ -563,24 +571,9 @@ export function mountEditor(root: HTMLElement) {
     if (!poll || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const href = preview.href;
-    // Preview what the page shows: save a pending or failed setting first, in the autosave queue.
-    window.clearTimeout(questionTimer);
-    const shown = { question: questionValue(), topSize: topValue(), playsOnce: kind === "video" && playsOnce.checked, voterCap: capValue() };
-    const flush = saving.then(async () => {
-      const changes = Object.fromEntries(Object.entries(shown).filter(([key, value]) =>
-        value !== "" && value !== null && poll![key as keyof typeof shown] !== value));
-      if (!Object.keys(changes).length) return true;
-      try {
-        poll = await api<Poll>(`/polls/${poll!.id}`, "PATCH", changes);
-        setSave(t("editorSaved"));
-        return true;
-      } catch (problem) {
-        showError((problem as Error).message);
-        return false;
-      }
-    });
-    saving = flush;
-    if (await flush) location.href = href;
+    // Preview what the page shows: save it first.
+    if (await save()) location.href = href;
+    else showError(saveState.textContent);
   });
 
   $("[data-delete]").addEventListener("click", async () => {
@@ -629,6 +622,7 @@ export function mountEditor(root: HTMLElement) {
 
   // Changing the language reloads the page. A draft is saved first; if that fails, the page stays.
   // Before there is a draft, the form is kept in this tab, once, for the same creator.
+  let switching = false;
   document.addEventListener("click", async (event) => {
     const link = languageLink(event);
     if (!link) return;
@@ -659,17 +653,14 @@ export function mountEditor(root: HTMLElement) {
       fieldError(cap, capError, t("editorEnterAWholeNumberFrom1To"));
       return cap.focus();
     }
-    // Only a save that fails from here on keeps the page.
-    saveState.dataset.tone = "";
-    if (questionTimer) saveQuestion();
-    await saving;
-    if (unsaved.size) {
-      const form = { question: questionValue(), topSize: topValue(), playsOnce: playsOnce.checked, voterCap: capValue() };
-      save(Object.fromEntries(Object.entries(form).filter(([key]) => unsaved.has(key))));
-      await saving;
-    }
-    if (saveState.dataset.tone) saveState.scrollIntoView({ block: "center" });
-    else location.href = link.href;
+    if (switching) return;
+    switching = true;
+    let saved = await save();
+    // Edited meanwhile: save that too.
+    while (saved && (edits().length || moved)) saved = await save();
+    switching = false;
+    if (saved) location.href = link.href;
+    else saveState.scrollIntoView({ block: "center" });
   });
 
   try {

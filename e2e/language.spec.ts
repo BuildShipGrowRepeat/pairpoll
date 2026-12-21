@@ -97,6 +97,52 @@ test("changing the language saves only this tab's edits, and stays when they can
   expect(await saved()).toMatchObject({ question: "Newer question", topSize: 5, voterCap: 7 });
 });
 
+test("changing the language keeps edits made while the draft is created or a save is slow", async ({ page }) => {
+  test.setTimeout(90_000);
+  // Holds the next matching request until released, then lets it reach the server.
+  const hold = async (method: string, url: string) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route(url, async (route) => {
+      if (route.request().method() === method) await held;
+      await route.fallback();
+    });
+    return release;
+  };
+  await signIn(page);
+  await page.goto("/app/new");
+  await page.locator("#question").fill("Initial");
+  const create = await hold("POST", "**/api/v1/polls");
+  await page.locator("[data-file-input]").setInputFiles([fixture("image-a.png")]);
+  await page.locator("#question").fill("Changed");
+  await page.locator('label[for="top-5"]').click();
+  await page.locator("#voter-cap").fill("7");
+  create();
+  await expect(page.locator('[data-action="remove"][aria-label^="Remove"]')).toHaveCount(1);
+  const shows = async (language: string, question: string, cap: string) => {
+    await expect(lang(page)).toHaveAttribute("lang", language);
+    await expect(page.locator("#question")).toHaveValue(question);
+    await expect(page.locator("#top-5")).toBeChecked();
+    await expect(page.locator("#voter-cap")).toHaveValue(cap);
+  };
+  await choose(page, "Español");
+  await shows("es", "Changed", "7");
+
+  // Reverted while the save of the first change is on its way, then edited again after the click.
+  const patch = await hold("PATCH", "**/api/v1/polls/*");
+  const sent = page.waitForRequest((request) => request.method() === "PATCH");
+  await page.locator("#voter-cap").fill("9");
+  await page.locator("#question").fill("Changed twice");
+  await page.locator("#voter-cap").focus();
+  await sent;
+  await page.locator("#voter-cap").fill("7");
+  await page.locator("#question").fill("Changed");
+  await choose(page, "Deutsch");
+  await page.locator("#question").fill("After click");
+  patch();
+  await shows("de", "After click", "7");
+});
+
 test("an unsaved new poll is never shown to another creator or kept by a new-tab click", async ({ page }) => {
   test.setTimeout(60_000);
   await signIn(page);
