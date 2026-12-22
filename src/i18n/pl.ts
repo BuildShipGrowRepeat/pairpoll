@@ -621,6 +621,7 @@ export const pl = {
   voterThisWasAPreviewNothingWasSaved: "To był podgląd. Nic nie zostało zapisane.",
   voterYouAlreadyVotedInThisPollThis: "Twój głos w tej ankiecie jest już zapisany. Oto twoja lista najlepszych.",
   voterYourPicksAreSavedYouCanClose: "Twoje wybory są zapisane. Możesz zamknąć tę stronę.",
+  voterMakeYourOwnPoll: "Utwórz własną ankietę za darmo",
   voterStartAgain: "Zacznij od nowa",
   voterBackToTheDraft: "Wróć do szkicu",
   voterSendReport: "Wyślij zgłoszenie",

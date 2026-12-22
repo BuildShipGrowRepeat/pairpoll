@@ -621,6 +621,7 @@ export const uk = {
   voterThisWasAPreviewNothingWasSaved: "Це був попередній перегляд. Нічого не збережено.",
   voterYouAlreadyVotedInThisPollThis: "Ви вже голосували в цьому опитуванні. Ось ваш особистий топ.",
   voterYourPicksAreSavedYouCanClose: "Ваш вибір збережено. Цю сторінку можна закрити.",
+  voterMakeYourOwnPoll: "Створити своє опитування",
   voterStartAgain: "Почати знову",
   voterBackToTheDraft: "Назад до чернетки",
   voterSendReport: "Надіслати скаргу",

@@ -25,6 +25,7 @@ test("a creator runs an image poll and two voters rank it", async ({ page, brows
     // A reload shows the finished list again instead of a new run.
     await voter.reload();
     await expect(done).toBeVisible();
+    await expect(voter.getByRole("link", { name: "Make your own poll, free" })).toHaveAttribute("href", "/app/new");
     await voter.context().close();
   }
 

@@ -621,6 +621,7 @@ export const es = {
   voterThisWasAPreviewNothingWasSaved: "Era una vista previa. No se guardó nada.",
   voterYouAlreadyVotedInThisPollThis: "Ya votaste en esta encuesta. Este es tu top.",
   voterYourPicksAreSavedYouCanClose: "Tus elecciones se guardaron. Puedes cerrar esta página.",
+  voterMakeYourOwnPoll: "Crea tu propia encuesta gratis",
   voterStartAgain: "Empezar de nuevo",
   voterBackToTheDraft: "Volver al borrador",
   voterSendReport: "Enviar denuncia",

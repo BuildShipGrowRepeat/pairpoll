@@ -588,7 +588,7 @@ export function mountVoter(root: HTMLElement, options: VoterOptions) {
               h("button", { type: "button", class: "btn btn--primary", onclick: () => location.reload() }, t("voterStartAgain")),
               h("a", { class: "btn btn--secondary", href: options.previewBack }, t("voterBackToTheDraft")),
             )
-          : null,
+          : h("div", { class: "actions" }, h("a", { class: "btn btn--secondary", href: "/app/new" }, t("voterMakeYourOwnPoll"))),
       ),
     );
     heading.focus();

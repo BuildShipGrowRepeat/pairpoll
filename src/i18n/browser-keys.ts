@@ -88,6 +88,7 @@ export const browserMessageKeys = {
     "voterThisWasAPreviewNothingWasSaved",
     "voterYouAlreadyVotedInThisPollThis",
     "voterYourPicksAreSavedYouCanClose",
+    "voterMakeYourOwnPoll",
     "voterVideoPlace",
     "voterImagePlace",
     "voterStartAgain",

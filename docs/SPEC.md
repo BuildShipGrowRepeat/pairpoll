@@ -104,7 +104,7 @@ Complete means every path a real creator, voter or service owner meets is finish
 - **Account:** a settings page with the email, sign out, sign out everywhere, and "delete my account and all my polls".
 - **Polls:** edit a draft, reorder and remove items, preview as a voter before opening, duplicate a poll, close, delete. Clear empty, loading and error states.
 - **Results:** live refresh, export as CSV and JSON, and an optional read-only results link the creator can switch on and off to show the outcome to others (no voter names on it unless the creator chooses).
-- **Voter page states:** not found, not open yet, closed, full, expired, and "you already finished" with the voter's own top list.
+- **Voter page states:** not found, not open yet, closed, full, expired, and "you already finished" with the voter's own top list. After voting, a "Make your own poll" button leads to `/app/new`; not in previews.
 - **Service owner:** an owner-only page (accounts listed in an `OWNER_EMAILS` setting) with the report queue, take down a poll, block an account, and simple counts (accounts, polls, runs, stored bytes).
 - **Site basics:** 404 and error pages, favicon and app icons, Open Graph images, a contact and abuse address, terms and privacy.
 

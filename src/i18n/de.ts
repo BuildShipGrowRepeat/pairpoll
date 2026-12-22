@@ -621,6 +621,7 @@ export const de = {
   voterThisWasAPreviewNothingWasSaved: "Das war eine Vorschau. Es wurde nichts gespeichert.",
   voterYouAlreadyVotedInThisPollThis: "Du hast bei dieser Umfrage schon abgestimmt. Das ist deine Top-Liste.",
   voterYourPicksAreSavedYouCanClose: "Deine Wahl ist gespeichert. Du kannst diese Seite schließen.",
+  voterMakeYourOwnPoll: "Eigene Gratis-Umfrage erstellen",
   voterStartAgain: "Neu starten",
   voterBackToTheDraft: "Zurück zum Entwurf",
   voterSendReport: "Meldung senden",

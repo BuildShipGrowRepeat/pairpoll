@@ -620,6 +620,7 @@ export const en = {
   voterThisWasAPreviewNothingWasSaved: "This was a preview. Nothing was saved.",
   voterYouAlreadyVotedInThisPollThis: "You already voted in this poll. This is your top list.",
   voterYourPicksAreSavedYouCanClose: "Your picks are saved. You can close this page.",
+  voterMakeYourOwnPoll: "Make your own poll, free",
   voterStartAgain: "Start again",
   voterBackToTheDraft: "Back to the draft",
   voterSendReport: "Send report",

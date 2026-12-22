@@ -621,6 +621,7 @@ export const ru = {
   voterThisWasAPreviewNothingWasSaved: "Это был предпросмотр. Ничего не сохранено.",
   voterYouAlreadyVotedInThisPollThis: "Вы уже голосовали в этом опросе. Вот ваш личный топ.",
   voterYourPicksAreSavedYouCanClose: "Ваш голос сохранён. Страницу можно закрыть.",
+  voterMakeYourOwnPoll: "Создать опрос бесплатно",
   voterStartAgain: "Начать заново",
   voterBackToTheDraft: "Назад к черновику",
   voterSendReport: "Отправить жалобу",
