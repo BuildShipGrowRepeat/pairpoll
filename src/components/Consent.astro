@@ -11,8 +11,8 @@ const t = messagesFor(Astro.locals.language);
 ---
 {
   PUBLIC_GA_ID && (
-    <dialog class="consent" data-consent data-ga-id={PUBLIC_GA_ID} aria-labelledby="consent-title" autofocus>
-      <h2 id="consent-title">{t("consentAnalyticsCookies")}</h2>
+    <dialog class="consent" data-consent data-ga-id={PUBLIC_GA_ID} aria-labelledby="consent-title">
+      <h2 id="consent-title" tabindex="-1" autofocus>{t("consentAnalyticsCookies")}</h2>
       <p>
         <RichMessage message={t("consentExplanation")}><a slot="privacy" href="/privacy">{t("consentPrivacyLink")}</a></RichMessage>
       </p>
@@ -48,7 +48,7 @@ const t = messagesFor(Astro.locals.language);
 
   function ask() {
     if (!dialog) return;
-    // `autofocus` on the dialog puts focus on the dialog itself, so it is read from its title.
+    // `autofocus` on the title puts focus there, not on the privacy link.
     dialog.showModal();
   }
 
@@ -107,7 +107,7 @@ const t = messagesFor(Astro.locals.language);
     background: var(--scrim);
   }
 
-  .consent:focus {
+  .consent h2:focus {
     outline: none;
   }
 

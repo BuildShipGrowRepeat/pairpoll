@@ -18,6 +18,7 @@ test("the pop-up blocks the page until Accept, then loads GA and stays answered"
   await page.goto("/about");
   const dialog = page.getByRole("dialog", { name: "Analytics cookies" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("heading")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeVisible();
   // The page behind can't be clicked or scrolled while the pop-up is open.
