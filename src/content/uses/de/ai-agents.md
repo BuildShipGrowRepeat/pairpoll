@@ -45,7 +45,7 @@ Dasselbe geht über das Kommandozeilentool und die REST API. Beide können die D
 - Der Konnektor von Pairpoll nimmt keine Dateien an, die du an einen Chat anhängst. Der Assistent gibt dir stattdessen einen Upload-Link, und du fügst die Bilder oder Videos im Browser hinzu. Das Kommandozeilentool und die API laden Dateien direkt hoch.
 - Pairpoll ruft keine Dateien von Webadressen ab.
 - Pairpoll sucht keine Teilnehmenden für dich. Du teilst den Link mit deinem Publikum, deinen Kunden oder deinem Team.
-- Eine Umfrage enthält 2 bis 16 Bilder oder 2 bis 16 Videos und nimmt bis zu 200 Teilnehmende auf. Voreingestellt sind höchstens 50; erhöhe die Zahl, bevor du die Umfrage startest.
+- Eine Umfrage enthält 2 bis 16 Bilder oder 2 bis 16 Videos und nimmt bis zu 200 Teilnehmende auf. Voreingestellt sind 50; erhöhe die Zahl, bevor du die Umfrage startest.
 
 ## Pairpoll und MCP-Server mit Panel
 

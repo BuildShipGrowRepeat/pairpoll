@@ -496,7 +496,7 @@ export const pl = {
   alternativePictureELORating: "Punktacja ELO",
   alternativePictureOneKnockoutPerVoter: "System pucharowy dla każdej osoby",
   alternativePictureTop13Or5: "Top 1, 3 lub 5",
-  alternativePictureAllOptionsAtOnce: "Wszystkie opcje naraz",
+  alternativePictureMultipleChoice: "Wielokrotny wybór",
   alternativePictureTwoAtATime: "Po dwie opcje",
   alternativePictureUXtweakFree: "UXtweak za darmo",
   alternativePicture2Images: "2 obrazy",

@@ -495,7 +495,7 @@ export const en = {
   alternativePictureELORating: "ELO rating",
   alternativePictureOneKnockoutPerVoter: "One knockout per voter",
   alternativePictureTop13Or5: "Top 1, 3 or 5",
-  alternativePictureAllOptionsAtOnce: "All options at once",
+  alternativePictureMultipleChoice: "Multiple choice",
   alternativePictureTwoAtATime: "Two at a time",
   alternativePictureUXtweakFree: "UXtweak free",
   alternativePicture2Images: "2 images",

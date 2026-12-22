@@ -75,7 +75,7 @@ export const es = {
   homeVideosCanPlayOnce: "Videos que se ven una sola vez",
   homeTurnThisOnAndEachVideoPlays: "Activa esta opción y cada video se reproduce hasta el final antes de que se pueda elegir.",
   homeUpTo200Voters: "Hasta 200 votantes",
-  homeThatIsTheLimitForOnePoll: "Es el límite de cada encuesta. El predeterminado es 50; súbelo antes de iniciar la encuesta. Cada navegador vota una vez.",
+  homeThatIsTheLimitForOnePoll: "Es el límite de cada encuesta. El límite predeterminado es de 50; súbelo antes de iniciar la encuesta. Cada navegador vota una vez.",
   homeYourAIAgentCanRunThePoll: "Tu agente de IA puede encargarse de la encuesta",
   homeAskYourAssistantToSetUpA: "Pide a tu asistente de IA que prepare una encuesta, te envíe el enlace y lea los resultados.",
   // Screen reader label.
@@ -496,7 +496,7 @@ export const es = {
   alternativePictureELORating: "Puntuación ELO",
   alternativePictureOneKnockoutPerVoter: "Una eliminatoria por votante",
   alternativePictureTop13Or5: "Top 1, 3 o 5",
-  alternativePictureAllOptionsAtOnce: "Todas las opciones a la vez",
+  alternativePictureMultipleChoice: "Opción múltiple",
   alternativePictureTwoAtATime: "De dos en dos",
   alternativePictureUXtweakFree: "UXtweak gratis",
   alternativePicture2Images: "2 imágenes",

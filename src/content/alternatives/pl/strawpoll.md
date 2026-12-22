@@ -4,7 +4,7 @@ description: "Darmowa alternatywa dla StrawPoll do ankiet ze zdjęciami lub film
 title: "Darmowa alternatywa dla StrawPoll do ankiet z obrazami i filmami"
 tool: "StrawPoll"
 blurb: "Ankieta z obrazami lub filmami, w której ludzie porównują opcje po dwie."
-lead: "StrawPoll tworzy szybkie ankiety z tekstem, obrazami, rankingiem lub terminami spotkań. Pairpoll robi jedną rzecz: pokazuje każdemu głosującemu od 2 do 16 obrazów lub filmów, po dwa naraz. Głosujący wybiera jedną opcję z każdej pary, aż powstanie jego lista najlepszych. Jest bezpłatny."
+lead: "StrawPoll tworzy szybkie ankiety z tekstem, obrazami, rankingiem lub terminami spotkań. Ma też porównywanie parami. Pairpoll robi jedną rzecz: pokazuje każdemu głosującemu od 2 do 16 obrazów lub filmów, po dwa naraz. Głosujący wybiera jedną opcję z każdej pary, aż powstanie jego lista najlepszych. Jest bezpłatny."
 checked: 2026-12-22
 order: 5
 picture: "strawpoll"
@@ -40,14 +40,13 @@ comparison:
 
 ## Kiedy lepszym wyborem jest Pairpoll
 
-- Twoje opcje to obrazy lub filmy, a różnice między nimi są małe. Łatwiej je dostrzec, gdy dwie opcje stoją obok siebie.
+- Twoje opcje to obrazy lub filmy, a różnice między nimi są małe. Do rzeczy ocenianych wzrokiem StrawPoll [poleca ankietę z obrazami](https://strawpoll.com/solutions/pairwise-comparison) zamiast par. Pairpoll zawsze pokazuje tylko dwie opcje naraz, więc małe różnice łatwiej dostrzec.
 - Porównujesz filmy. Pairpoll przyjmuje pliki MP4 lub WebM i może odtworzyć każdy film raz w każdej parze, bez powtórki, pauzy i przewijania.
-- Masz więcej niż kilka opcji, maksymalnie 16. Trudno wybrać jedną z siatki dwunastu. Wybór jednej z dwóch trwa chwilę.
 - Chcesz mieć top 1, 3 lub 5 każdego głosującego i ranking ogólny.
 
 ## Czym różni się głosowanie
 
-Klasyczna ankieta pokazuje wszystkie opcje naraz i liczy głosy na każdą z nich. W Pairpoll głosujący nigdy nie widzi całej listy. Widzi dwie opcje i wybiera jedną. Opcje rywalizują w systemie pucharowym: wybrane przechodzą do kolejnych rund, aż powstanie lista najlepszych. W rankingu ogólnym każde miejsce na liście każdego, kto dokończył głosowanie, daje punkty. [Jak działa porównywanie parami](/guides/how-voting-in-pairs-works) wyjaśnia to krok po kroku, a [strona o porównywaniu parami](/for/pairwise-ranking) pokazuje, ilu wyborów dokonuje głosujący.
+Klasyczna ankieta pokazuje wszystkie opcje naraz i liczy głosy na każdą z nich. StrawPoll ma też [porównywanie parami](https://strawpoll.com/solutions/pairwise-comparison): głosujący wybiera w serii par, a wyniki porządkują opcje według tego, jak wypadły we wszystkich porównaniach. W Pairpoll głosujący nigdy nie widzi całej listy. Widzi dwie opcje i wybiera jedną. Opcje rywalizują w systemie pucharowym: wybrane przechodzą do kolejnych rund, aż powstanie lista najlepszych. W rankingu ogólnym każde miejsce na liście każdego, kto dokończył głosowanie, daje punkty. [Jak działa porównywanie parami](/guides/how-voting-in-pairs-works) wyjaśnia to krok po kroku, a [strona o porównywaniu parami](/for/pairwise-ranking) pokazuje, ilu wyborów dokonuje głosujący.
 
 Jak działa ankieta z zestawem zdjęć, pokazuje strona [Niech ludzie wybiorą najlepsze zdjęcie](/for/photos).
 

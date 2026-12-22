@@ -4,7 +4,7 @@ description: "A free StrawPoll alternative for image and video polls: people com
 title: "A free alternative to StrawPoll for image and video polls"
 tool: "StrawPoll"
 blurb: "A picture or video poll where people compare options two at a time."
-lead: "StrawPoll makes quick polls with text, image, ranking and meeting options. Pairpoll does one thing: people compare 2 to 16 images or videos two at a time, and each voter ends with their own top list. It's free."
+lead: "StrawPoll makes quick polls with text, image, ranking and meeting options, and has voting in pairs too. Pairpoll does one thing: people compare 2 to 16 images or videos two at a time, and each voter ends with their own top list. It's free."
 checked: 2026-12-22
 order: 5
 picture: "strawpoll"
@@ -40,14 +40,13 @@ comparison:
 
 ## When Pairpoll is the better choice
 
-- Your options are pictures or videos, and the differences between them are small. Side by side, two at a time, small differences are easier to see.
+- Your options are pictures or videos, and the differences between them are small. For options judged by eye, StrawPoll [recommends a picture poll](https://strawpoll.com/solutions/pairwise-comparison) rather than pairs. Pairpoll always shows two at a time, so small differences are easier to see.
 - You're comparing videos. Pairpoll takes MP4 or WebM files and can play each video once per pair, with no replay, pause or seeking.
-- You have more than a handful of options, up to 16. Choosing one from a grid of twelve is hard. Choosing one of two is quick.
 - You want each voter's own top 1, 3 or 5 as well as the overall ranking.
 
 ## How the voting differs
 
-A classic poll shows every option at once and counts the votes for each. In Pairpoll a voter never sees the whole list. They see two items and pick one. Items run through a knockout: the ones they pick move on to later rounds until their top list is settled. The overall ranking gives points for each place in every finished voter's list. [How voting in pairs works](/guides/how-voting-in-pairs-works) explains it step by step, and [the pairwise ranking page](/for/pairwise-ranking) shows how many picks a voter makes.
+A classic poll shows every option at once and counts the votes for each. StrawPoll also has [voting in pairs](https://strawpoll.com/solutions/pairwise-comparison): voters answer a series of matchups, and the results rank the options by how they did across all of them. In Pairpoll a voter never sees the whole list. They see two items and pick one. Items run through a knockout: the ones they pick move on to later rounds until their top list is settled. The overall ranking gives points for each place in every finished voter's list. [How voting in pairs works](/guides/how-voting-in-pairs-works) explains it step by step, and [the pairwise ranking page](/for/pairwise-ranking) shows how many picks a voter makes.
 
 For a set of photos, [let people pick the best photo](/for/photos) shows how a poll works.
 

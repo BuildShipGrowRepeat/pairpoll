@@ -4,7 +4,7 @@ description: "Alternativa gratis a StrawPoll para encuestas con imágenes o vide
 title: "Una alternativa gratis a StrawPoll para encuestas con imágenes o videos"
 tool: "StrawPoll"
 blurb: "Una encuesta con imágenes o videos en la que las opciones se comparan de dos en dos."
-lead: "StrawPoll crea encuestas rápidas con opciones de texto, imagen, ranking y fechas de reunión. Pairpoll hace una sola cosa: la gente compara de 2 a 16 imágenes o videos, de dos en dos, y cada votante termina con su propio top. Es gratis."
+lead: "StrawPoll crea encuestas rápidas con opciones de texto, imagen, ranking y fechas de reunión, y también tiene votación por pares. Pairpoll hace una sola cosa: la gente compara de 2 a 16 imágenes o videos, de dos en dos, y cada votante termina con su propio top. Es gratis."
 checked: 2026-12-22
 order: 5
 picture: "strawpoll"
@@ -40,14 +40,13 @@ comparison:
 
 ## Cuándo te conviene más Pairpoll
 
-- Tus opciones son imágenes o videos y las diferencias entre ellas son pequeñas. Los detalles se ven mejor si comparas las opciones de dos en dos, una al lado de la otra.
+- Tus opciones son imágenes o videos y las diferencias entre ellas son pequeñas. Para lo que se juzga a simple vista, StrawPoll [recomienda una encuesta con imágenes](https://strawpoll.com/solutions/pairwise-comparison) en lugar de los pares. Pairpoll siempre muestra las opciones de dos en dos, y así los detalles se ven mejor.
 - Comparas videos. Pairpoll admite archivos MP4 o WebM y puede reproducir cada video una vez por par, sin poder repetir, pausar, avanzar ni retroceder.
-- Tienes bastantes opciones, hasta 16. Elegir una en una cuadrícula de doce es difícil. Elegir una de dos es rápido.
 - Quieres el top 1, 3 o 5 de cada votante además del ranking general.
 
 ## En qué se diferencia la votación
 
-Una encuesta clásica muestra todas las opciones a la vez y cuenta los votos de cada una. En Pairpoll, el votante nunca ve la lista entera. Ve dos opciones y elige una. Las opciones pasan por una eliminatoria: las elegidas avanzan a las rondas siguientes hasta que el votante define su top. El ranking general da puntos por cada puesto en el top de cada votante que termina. [Cómo funciona la votación por pares](/guides/how-voting-in-pairs-works) lo explica paso a paso, y [la página de ranking por pares](/for/pairwise-ranking) muestra cuántas elecciones hace un votante.
+Una encuesta clásica muestra todas las opciones a la vez y cuenta los votos de cada una. StrawPoll también tiene [votación por pares](https://strawpoll.com/solutions/pairwise-comparison): cada votante responde a una serie de duelos y los resultados ordenan las opciones según cómo les fue en todos ellos. En Pairpoll, el votante nunca ve la lista entera. Ve dos opciones y elige una. Las opciones pasan por una eliminatoria: las elegidas avanzan a las rondas siguientes hasta que el votante define su top. El ranking general da puntos por cada puesto en el top de cada votante que termina. [Cómo funciona la votación por pares](/guides/how-voting-in-pairs-works) lo explica paso a paso, y [la página de ranking por pares](/for/pairwise-ranking) muestra cuántas elecciones hace un votante.
 
 Si tienes una serie de fotos, consulta [Deja que la gente elija la mejor foto](/for/photos) para ver cómo funciona una encuesta.
 

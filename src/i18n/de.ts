@@ -496,7 +496,7 @@ export const de = {
   alternativePictureELORating: "ELO-Wertung",
   alternativePictureOneKnockoutPerVoter: "Ein K.-o.-System pro Person",
   alternativePictureTop13Or5: "Top 1, 3 oder 5",
-  alternativePictureAllOptionsAtOnce: "Alle Optionen auf einmal",
+  alternativePictureMultipleChoice: "Multiple Choice",
   alternativePictureTwoAtATime: "Immer zwei auf einmal",
   alternativePictureUXtweakFree: "UXtweak kostenlos",
   alternativePicture2Images: "2 Bilder",

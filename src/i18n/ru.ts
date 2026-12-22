@@ -496,7 +496,7 @@ export const ru = {
   alternativePictureELORating: "Рейтинг ELO",
   alternativePictureOneKnockoutPerVoter: "У каждого свой турнир",
   alternativePictureTop13Or5: "Топ-1, топ-3 или топ-5",
-  alternativePictureAllOptionsAtOnce: "Все варианты сразу",
+  alternativePictureMultipleChoice: "Выбор из списка",
   alternativePictureTwoAtATime: "По два варианта",
   alternativePictureUXtweakFree: "UXtweak бесплатно",
   alternativePicture2Images: "2 изображения",

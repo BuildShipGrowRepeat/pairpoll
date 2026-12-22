@@ -4,7 +4,7 @@ description: "Kostenlose Alternative zu StrawPoll für Umfragen mit Bildern oder
 title: "Eine kostenlose Alternative zu StrawPoll für Umfragen mit Bildern oder Videos"
 tool: "StrawPoll"
 blurb: "Eine Umfrage mit Bildern oder Videos, in der man immer zwei Optionen vergleicht."
-lead: "StrawPoll macht schnelle Umfragen mit Text, Bildern, Rangfolgen oder Terminen. Pairpoll macht eine Sache: Menschen vergleichen 2 bis 16 Bilder oder Videos, immer zwei auf einmal, und am Ende hat jede Person ihre eigene Top-Liste. Es ist kostenlos."
+lead: "StrawPoll macht schnelle Umfragen mit Text, Bildern, Rangfolgen oder Terminen und bietet auch Paarvergleiche. Pairpoll macht eine Sache: Menschen vergleichen 2 bis 16 Bilder oder Videos, immer zwei auf einmal, und am Ende hat jede Person ihre eigene Top-Liste. Es ist kostenlos."
 checked: 2026-12-22
 order: 5
 picture: "strawpoll"
@@ -40,14 +40,13 @@ comparison:
 
 ## Wann Pairpoll die bessere Wahl ist
 
-- Deine Optionen sind Bilder oder Videos, die sich nur wenig unterscheiden. Nebeneinander, immer zwei auf einmal, sieht man kleine Unterschiede leichter.
+- Deine Optionen sind Bilder oder Videos, die sich nur wenig unterscheiden. Für alles, was man nach dem Aussehen beurteilt, [empfiehlt StrawPoll eine Bildumfrage](https://strawpoll.com/solutions/pairwise-comparison) statt Paaren. Pairpoll zeigt immer nur zwei Optionen auf einmal. So sieht man kleine Unterschiede leichter.
 - Du vergleichst Videos. Pairpoll nimmt MP4 oder WebM und kann jedes Video pro Paar einmal abspielen, ohne Wiederholen, Anhalten oder Spulen.
-- Du hast mehr als eine Handvoll Optionen, bis zu 16. Aus einem Raster mit zwölf Bildern eines zu wählen, ist schwer. Eines von zweien zu wählen, geht schnell.
 - Du willst neben dem Gesamtranking auch die Top 1, 3 oder 5 jeder Person.
 
 ## Worin sich die Abstimmungen unterscheiden
 
-Eine klassische Umfrage zeigt alle Optionen auf einmal und zählt die Stimmen für jede. In Pairpoll sieht man nie die ganze Liste, sondern immer zwei Optionen, und wählt eine. Das Ganze läuft im K.-o.-System: Die gewählten Optionen kommen in die nächsten Runden, bis die eigene Top-Liste feststeht. Das Gesamtranking vergibt Punkte für jeden Platz in jeder fertigen Liste. [So funktioniert die Abstimmung per Paarvergleich](/guides/how-voting-in-pairs-works) erklärt das Schritt für Schritt, und [die Seite zum Paarvergleich](/for/pairwise-ranking) zeigt, wie oft jede Person wählt.
+Eine klassische Umfrage zeigt alle Optionen auf einmal und zählt die Stimmen für jede. StrawPoll hat auch einen [Paarvergleich](https://strawpoll.com/solutions/pairwise-comparison): Man entscheidet eine Reihe von Duellen, und das Ergebnis ordnet die Optionen danach, wie sie in allen Duellen abgeschnitten haben. In Pairpoll sieht man nie die ganze Liste, sondern immer zwei Optionen, und wählt eine. Das Ganze läuft im K.-o.-System: Die gewählten Optionen kommen in die nächsten Runden, bis die eigene Top-Liste feststeht. Das Gesamtranking vergibt Punkte für jeden Platz in jeder fertigen Liste. [So funktioniert die Abstimmung per Paarvergleich](/guides/how-voting-in-pairs-works) erklärt das Schritt für Schritt, und [die Seite zum Paarvergleich](/for/pairwise-ranking) zeigt, wie oft jede Person wählt.
 
 Wie eine Umfrage für eine Fotoserie funktioniert, steht unter [Lass andere das beste Foto auswählen](/for/photos).
 

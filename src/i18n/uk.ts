@@ -496,7 +496,7 @@ export const uk = {
   alternativePictureELORating: "Рейтинг ELO",
   alternativePictureOneKnockoutPerVoter: "Кожному свій турнір на вибування",
   alternativePictureTop13Or5: "Топ-1, топ-3 або топ-5",
-  alternativePictureAllOptionsAtOnce: "Усі варіанти одразу",
+  alternativePictureMultipleChoice: "Вибір із кількох відповідей",
   alternativePictureTwoAtATime: "Щоразу два варіанти",
   alternativePictureUXtweakFree: "UXtweak безкоштовно",
   alternativePicture2Images: "2 зображення",
