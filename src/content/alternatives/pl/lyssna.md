@@ -5,7 +5,7 @@ title: "Darmowa alternatywa dla Lyssna do testów preferencji"
 tool: "Lyssna"
 blurb: "Darmowy test preferencji dla maksymalnie 16 obrazów lub filmów, z twoimi odbiorcami."
 lead: "Lyssna to platforma do badań z użytkownikami, a jej test preferencji porównuje maksymalnie 6 projektów. W Pairpoll jest jeden rodzaj testu: osoby, które zaprosisz, porównują od 2 do 16 obrazów lub filmów, po dwa naraz. Pairpoll jest bezpłatny."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 3
 picture: "lyssna"
 comparison:
@@ -26,7 +26,7 @@ comparison:
     pairpoll: "Za darmo; bez panelu, link wysyłasz do swoich odbiorców"
     source: "https://www.lyssna.com/pricing/"
   - topic: "Agenci AI"
-    them: "Serwer MCP w płatnych planach; domyślnie tylko do odczytu; tworzenie i edycja testów to funkcja beta, którą włącza administrator"
+    them: "Serwer MCP we wszystkich planach; może tworzyć i edytować wersje robocze badań, gdy włączony jest dostęp do zapisu (domyślnie w nowych przestrzeniach roboczych)"
     pairpoll: "API, narzędzie wiersza poleceń i serwer MCP, które tworzą ankiety i odczytują wyniki"
     source: "https://help.lyssna.com/en/articles/16071364-lyssna-mcp-server"
 ---

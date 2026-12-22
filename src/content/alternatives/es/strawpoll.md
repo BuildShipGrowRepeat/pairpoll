@@ -5,30 +5,30 @@ title: "Una alternativa gratis a StrawPoll para encuestas con imágenes o videos
 tool: "StrawPoll"
 blurb: "Una encuesta con imágenes o videos en la que las opciones se comparan de dos en dos."
 lead: "StrawPoll crea encuestas rápidas con opciones de texto, imagen, ranking y fechas de reunión. Pairpoll hace una sola cosa: la gente compara de 2 a 16 imágenes o videos, de dos en dos, y cada votante termina con su propio top. Es gratis."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 5
 picture: "strawpoll"
 comparison:
   - topic: "Tipos de encuesta"
-    them: "Opción múltiple, encuesta con imágenes, encuesta de ranking y encuesta para reuniones"
+    them: "Opción múltiple, encuesta con imágenes, de ranking, para reuniones y “This or that” (opciones de dos en dos), entre otras"
     pairpoll: "Un solo tipo de encuesta: votación por pares"
     source: "https://strawpoll.com/create/"
   - topic: "Qué puede ser una opción"
-    them: "Texto, imagen, fecha o franja horaria; su API no incluye opciones de video"
+    them: "Texto, imagen, fecha o franja horaria; el video figura como elemento insertado, no como opción"
     pairpoll: "Imágenes o videos, de 2 a 16 por encuesta; MP4 o WebM, y puedes hacer que cada video se reproduzca una vez"
-    source: "https://strawpoll.com/docs/api/strawpoll_api_v3.yml"
+    source: "https://strawpoll.com/question-types"
   - topic: "Plan gratis"
-    them: "Encuestas y participantes ilimitados, con anuncios; subir imágenes propias e insertar la encuesta aparecen a partir del plan Basic"
+    them: "Encuestas y votos ilimitados, inserción en sitios web; los anuncios aparecen cuando se agotan los créditos iniciales"
     pairpoll: "Gratis, sin anuncios y sin planes"
     source: "https://strawpoll.com/pricing"
   - topic: "Resultados"
-    them: "Resultados en vivo en gráfico circular o de barras"
+    them: "Resultados en vivo, con un gráfico según el tipo de pregunta, por ejemplo de barras para opción múltiple"
     pairpoll: "El top de cada votante y un ranking general, exportables en CSV o JSON"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/help/read-your-results"
   - topic: "Acceso para desarrollo y agentes"
-    them: "API para crear encuestas y analizar resultados"
+    them: "API y servidor MCP con el que los asistentes de IA crean encuestas y leen resultados"
     pairpoll: "API REST, herramienta de línea de comandos y servidor MCP para agentes de IA"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/docs/api"
 ---
 
 ## Cuándo te conviene más StrawPoll
@@ -44,7 +44,6 @@ comparison:
 - Comparas videos. Pairpoll admite archivos MP4 o WebM y puede reproducir cada video una vez por par, sin poder repetir, pausar, avanzar ni retroceder.
 - Tienes bastantes opciones, hasta 16. Elegir una en una cuadrícula de doce es difícil. Elegir una de dos es rápido.
 - Quieres el top 1, 3 o 5 de cada votante además del ranking general.
-- Quieres que un agente de IA cree la encuesta y lea los resultados.
 
 ## En qué se diferencia la votación
 

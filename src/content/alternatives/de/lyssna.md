@@ -5,7 +5,7 @@ title: "Eine kostenlose Alternative zu Lyssna für Präferenztests"
 tool: "Lyssna"
 blurb: "Ein kostenloser Präferenztest für bis zu 16 Bilder oder Videos, mit deinem eigenen Publikum."
 lead: "Lyssna ist eine Plattform für User Research, und ihr Präferenztest vergleicht bis zu 6 Designs. Pairpoll macht nur eine Art von Test: Menschen, die du auswählst, vergleichen 2 bis 16 Bilder oder Videos, immer zwei auf einmal. Es ist kostenlos."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 3
 picture: "lyssna"
 comparison:
@@ -26,7 +26,7 @@ comparison:
     pairpoll: "Kostenlos; kein Panel, du schickst den Link selbst an dein Publikum"
     source: "https://www.lyssna.com/pricing/"
   - topic: "KI-Agenten"
-    them: "MCP-Server in bezahlten Tarifen; standardmäßig nur lesend; Tests erstellen und bearbeiten ist eine Beta-Funktion, die ein Admin einschaltet"
+    them: "MCP-Server in allen Tarifen; er kann Studienentwürfe erstellen und bearbeiten, wenn der Schreibzugriff eingeschaltet ist (Standard bei neuen Workspaces)"
     pairpoll: "API, Kommandozeilentool und MCP-Server, die Umfragen erstellen und Ergebnisse auslesen"
     source: "https://help.lyssna.com/en/articles/16071364-lyssna-mcp-server"
 ---

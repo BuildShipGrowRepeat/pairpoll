@@ -5,30 +5,30 @@ title: "Darmowa alternatywa dla StrawPoll do ankiet z obrazami i filmami"
 tool: "StrawPoll"
 blurb: "Ankieta z obrazami lub filmami, w której ludzie porównują opcje po dwie."
 lead: "StrawPoll tworzy szybkie ankiety z tekstem, obrazami, rankingiem lub terminami spotkań. Pairpoll robi jedną rzecz: pokazuje każdemu głosującemu od 2 do 16 obrazów lub filmów, po dwa naraz. Głosujący wybiera jedną opcję z każdej pary, aż powstanie jego lista najlepszych. Jest bezpłatny."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 5
 picture: "strawpoll"
 comparison:
   - topic: "Rodzaje ankiet"
-    them: "Wielokrotny wybór, ankieta z obrazami, ankieta rankingowa i ankieta z terminami spotkań"
+    them: "Wielokrotny wybór, ankieta z obrazami, ankieta rankingowa, ankieta z terminami spotkań, „This or that” (po dwie opcje naraz) i inne"
     pairpoll: "Jeden rodzaj ankiety: porównywanie parami"
     source: "https://strawpoll.com/create/"
   - topic: "Co może być opcją"
-    them: "Tekst, obraz, data lub przedział czasu; API nie wymienia filmu jako opcji"
+    them: "Tekst, obraz, data lub przedział czasu; film jest wymieniony jako element osadzany, a nie jako opcja"
     pairpoll: "Obrazy lub filmy, od 2 do 16 w ankiecie; MP4 lub WebM, można ustawić, żeby każdy film odtwarzał się raz"
-    source: "https://strawpoll.com/docs/api/strawpoll_api_v3.yml"
+    source: "https://strawpoll.com/question-types"
   - topic: "Darmowy plan"
-    them: "Ankiety i uczestnicy bez limitu, z reklamami; przesyłanie własnych obrazów i osadzanie na stronie są wymienione od planu Basic wzwyż"
+    them: "Ankiety i głosy bez limitu, osadzanie na stronach; reklamy pojawiają się po wyczerpaniu kredytów startowych"
     pairpoll: "Za darmo, bez reklam i bez planów"
     source: "https://strawpoll.com/pricing"
   - topic: "Wyniki"
-    them: "Wyniki na żywo na wykresie kołowym lub słupkowym"
+    them: "Wyniki na żywo na wykresie dopasowanym do typu pytania, na przykład słupkowym dla wielokrotnego wyboru"
     pairpoll: "Lista najlepszych każdego głosującego i ranking ogólny, z eksportem do CSV lub JSON"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/help/read-your-results"
   - topic: "Dostęp dla programistów i agentów"
-    them: "API do tworzenia ankiet i analizy wyników"
+    them: "API i serwer MCP, przez który asystenci AI tworzą ankiety i odczytują wyniki"
     pairpoll: "REST API, narzędzie wiersza poleceń i serwer MCP dla agentów AI"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/docs/api"
 ---
 
 ## Kiedy lepszym wyborem jest StrawPoll
@@ -44,7 +44,6 @@ comparison:
 - Porównujesz filmy. Pairpoll przyjmuje pliki MP4 lub WebM i może odtworzyć każdy film raz w każdej parze, bez powtórki, pauzy i przewijania.
 - Masz więcej niż kilka opcji, maksymalnie 16. Trudno wybrać jedną z siatki dwunastu. Wybór jednej z dwóch trwa chwilę.
 - Chcesz mieć top 1, 3 lub 5 każdego głosującego i ranking ogólny.
-- Chcesz, żeby agent AI utworzył ankietę i odczytał wyniki.
 
 ## Czym różni się głosowanie
 

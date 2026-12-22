@@ -5,30 +5,30 @@ title: "A free alternative to StrawPoll for image and video polls"
 tool: "StrawPoll"
 blurb: "A picture or video poll where people compare options two at a time."
 lead: "StrawPoll makes quick polls with text, image, ranking and meeting options. Pairpoll does one thing: people compare 2 to 16 images or videos two at a time, and each voter ends with their own top list. It's free."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 5
 picture: "strawpoll"
 comparison:
   - topic: "Poll types"
-    them: "Multiple choice, image poll, ranking poll and meeting poll"
+    them: "Multiple choice, image, ranking, meeting and this-or-that polls (options two at a time), among others"
     pairpoll: "One kind of poll: voting in pairs"
     source: "https://strawpoll.com/create/"
   - topic: "What an option can be"
-    them: "Text, image, date or time range; its API lists no video option"
+    them: "Text, image, date or time range; video is listed as an embed, not as an option"
     pairpoll: "Images or videos, 2 to 16 in a poll; MP4 or WebM, with an option to let each video play once"
-    source: "https://strawpoll.com/docs/api/strawpoll_api_v3.yml"
+    source: "https://strawpoll.com/question-types"
   - topic: "Free plan"
-    them: "Unlimited polls and participants, with ads; custom image upload and embedding are listed from the Basic plan up"
+    them: "Unlimited polls and votes, website embeds; ads appear once the starter credits run out"
     pairpoll: "Free, with no ads and no plans"
     source: "https://strawpoll.com/pricing"
   - topic: "Results"
-    them: "Live results as a pie chart or bar graph"
+    them: "Live results, with a chart to suit each question type, such as bars for multiple choice"
     pairpoll: "Each voter's top list and an overall ranking, exportable as CSV or JSON"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/help/read-your-results"
   - topic: "Developer and agent access"
-    them: "API for poll creation and result analysis"
+    them: "API, and an MCP server that lets AI assistants create polls and read results"
     pairpoll: "REST API, a command line tool and an MCP server for AI agents"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/docs/api"
 ---
 
 ## When StrawPoll is the better choice
@@ -44,7 +44,6 @@ comparison:
 - You're comparing videos. Pairpoll takes MP4 or WebM files and can play each video once per pair, with no replay, pause or seeking.
 - You have more than a handful of options, up to 16. Choosing one from a grid of twelve is hard. Choosing one of two is quick.
 - You want each voter's own top 1, 3 or 5 as well as the overall ranking.
-- You want an AI agent to create the poll and read the results.
 
 ## How the voting differs
 

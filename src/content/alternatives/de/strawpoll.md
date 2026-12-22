@@ -5,30 +5,30 @@ title: "Eine kostenlose Alternative zu StrawPoll für Umfragen mit Bildern oder 
 tool: "StrawPoll"
 blurb: "Eine Umfrage mit Bildern oder Videos, in der man immer zwei Optionen vergleicht."
 lead: "StrawPoll macht schnelle Umfragen mit Text, Bildern, Rangfolgen oder Terminen. Pairpoll macht eine Sache: Menschen vergleichen 2 bis 16 Bilder oder Videos, immer zwei auf einmal, und am Ende hat jede Person ihre eigene Top-Liste. Es ist kostenlos."
-checked: 2026-11-19
+checked: 2026-12-22
 order: 5
 picture: "strawpoll"
 comparison:
   - topic: "Arten von Umfragen"
-    them: "Multiple Choice, Bildumfrage, Ranking-Umfrage und Terminumfrage"
+    them: "Multiple Choice, Bildumfrage, Ranking-Umfrage, Terminumfrage, „This or that“ (immer zwei Optionen auf einmal) und weitere"
     pairpoll: "Eine einzige Art von Umfrage: Abstimmung per Paarvergleich"
     source: "https://strawpoll.com/create/"
   - topic: "Was eine Option sein kann"
-    them: "Text, Bild, Datum oder Zeitraum; in der API ist keine Videooption aufgeführt"
+    them: "Text, Bild, Datum oder Zeitraum; Video ist als eingebettetes Element aufgeführt, nicht als Option"
     pairpoll: "Bilder oder Videos, 2 bis 16 pro Umfrage; MP4 oder WebM, auf Wunsch läuft jedes Video nur einmal"
-    source: "https://strawpoll.com/docs/api/strawpoll_api_v3.yml"
+    source: "https://strawpoll.com/question-types"
   - topic: "Kostenloser Tarif"
-    them: "Unbegrenzt viele Umfragen und Teilnehmende, mit Werbung; das Hochladen eigener Bilder und das Einbetten von Umfragen sind ab dem Tarif Basic aufgeführt"
+    them: "Unbegrenzt viele Umfragen und Stimmen, Einbetten auf Websites; Werbung erscheint, sobald das Startguthaben aufgebraucht ist"
     pairpoll: "Kostenlos, ohne Werbung und ohne Tarife"
     source: "https://strawpoll.com/pricing"
   - topic: "Ergebnisse"
-    them: "Live-Ergebnisse als Kreis- oder Balkendiagramm"
+    them: "Live-Ergebnisse mit einem Diagramm passend zum Fragetyp, zum Beispiel Balken bei Multiple Choice"
     pairpoll: "Die Top-Liste jeder Person und ein Gesamtranking, exportierbar als CSV oder JSON"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/help/read-your-results"
   - topic: "Zugang für Entwickler und Agenten"
-    them: "API zum Erstellen von Umfragen und Auswerten der Ergebnisse"
+    them: "API und ein MCP-Server, über den KI-Assistenten Umfragen erstellen und Ergebnisse auslesen"
     pairpoll: "REST API, ein Kommandozeilentool und ein MCP-Server für KI-Agenten"
-    source: "https://strawpoll.com/"
+    source: "https://strawpoll.com/docs/api"
 ---
 
 ## Wann StrawPoll die bessere Wahl ist
@@ -44,7 +44,6 @@ comparison:
 - Du vergleichst Videos. Pairpoll nimmt MP4 oder WebM und kann jedes Video pro Paar einmal abspielen, ohne Wiederholen, Anhalten oder Spulen.
 - Du hast mehr als eine Handvoll Optionen, bis zu 16. Aus einem Raster mit zwölf Bildern eines zu wählen, ist schwer. Eines von zweien zu wählen, geht schnell.
 - Du willst neben dem Gesamtranking auch die Top 1, 3 oder 5 jeder Person.
-- Ein KI-Agent soll die Umfrage erstellen und die Ergebnisse auslesen.
 
 ## Worin sich die Abstimmungen unterscheiden
 
