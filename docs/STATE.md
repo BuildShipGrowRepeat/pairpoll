@@ -1,6 +1,6 @@
 # State
 
-Updated 21 Dec 2026. Everything in `docs/SPEC.md` is built. Live at https://pairpoll.com; code public at https://github.com/BuildShipGrowRepeat/pairpoll (MIT).
+Updated 22 Dec 2026. Everything in `docs/SPEC.md` is built. Live at https://pairpoll.com; code public at https://github.com/BuildShipGrowRepeat/pairpoll (MIT).
 
 ## Production (Cloudflare, Vladimir's account)
 
