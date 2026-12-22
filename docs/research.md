@@ -19,7 +19,7 @@ Source material for the "alternative to" pages, use pages and guides. Recheck a 
 - Preference test with up to 6 options, MP4 accepted: https://www.lyssna.com/features/preference-testing/
 - Video up to 100 MB; voters must watch the file once in full, then can seek: https://help.lyssna.com/en/articles/5168458-test-video-and-audio-files
 - Free plan lists 15 self-recruited responses; Growth is $166 a month: https://www.lyssna.com/pricing/
-- MCP server is read-only by default; creating tests is a paid-plan beta: https://help.lyssna.com/en/articles/16071364-lyssna-mcp-server
+- MCP server on all plans; write access is on by default for new workspaces (checked 22 Dec 2026): https://help.lyssna.com/en/articles/16071364-lyssna-mcp-server
 
 **OpinionX**
 - Pair Rank: true pairwise, options can be images or GIFs, video not mentioned: https://knowledge.opinionx.co/en/articles/5866366-pair-rank

@@ -36,7 +36,7 @@ Meet the requirement as simply as possible. No speculative abstractions, no conf
 - Account caps: 10 new polls per day, 20 live polls. Voter cap per poll: default 50, maximum 200.
 - Email is sent through Resend; analytics are GA4 (after consent) and Cloudflare Web Analytics. Locally, the sign-in link is shown by a dev-only mailbox (console and a dev page). Keep one small function for "send email" and one place for an analytics snippet.
 - MCP and API authentication is a bearer API key. The Claude and ChatGPT chat apps use OAuth (built); verification from the real apps remains.
-- Chat apps cannot pass an attached video to a connector, and fetching files from URLs on the server is deferred (it opens the server to abuse). So the MCP tool that adds items returns a link to the browser upload page for that draft poll.
+- The MCP connector does not accept files attached in a chat, and fetching files from URLs on the server is deferred (it opens the server to abuse). So the MCP tool that adds items returns a link to the browser upload page for that draft poll.
 - Voter names are visible only to the poll's creator. Poll links are unlisted: `noindex`, unguessable code.
 - A "Report this poll" link on every voter page, stored for the owner of the service to review.
 
