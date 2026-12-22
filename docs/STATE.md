@@ -6,7 +6,7 @@ Updated 22 Dec 2026. Everything in `docs/SPEC.md` is built. Live at https://pair
 
 - Worker `pairpoll` on custom domain pairpoll.com (`www` redirects to it with a Cloudflare redirect rule and a proxied placeholder DNS record; no workers.dev URL), cron 03:00 daily, D1 `pairpoll` (weur), R2 `pairpoll-media` (weur), invisible Turnstile widget `pairpoll`. Zone settings: Always Use HTTPS on, HSTS six months (no subdomains, no preload).
 - Secrets on the Worker: `TURNSTILE_SECRET_KEY`, `OWNER_EMAILS`, `RESEND_API_KEY`.
-- Deploy from this checkout: `npx wrangler d1 migrations apply DB --remote` (if new migrations), `npm run build`, `npx wrangler deploy`. No staging environment.
+- Deploy from this checkout: `npx wrangler d1 migrations apply DB --remote` (if new migrations), then `npm run deploy`: it builds, deploys and sends the changed public pages to IndexNow (`scripts/deploy.mjs`; key file in `public/`). No staging environment.
 - Account is on the Workers Free plan. Uploads stop with `storage_full` when all files together reach 5 GB (`TOTAL_STORAGE_LIMIT`), to stay inside the free 10 GB of R2 shared with two other buckets.
 - Email: sign-in links go through Resend's HTTP API (`src/server/email.ts`), sender `signin@pairpoll.com`, free plan shared with another of the owner's domains (3,000 emails a month, 100 a day in total). Domain verified in Resend (Ireland); DKIM, two CNAMEs and DMARC `p=none` are in Cloudflare DNS. Delivery to an outside address checked 19 Nov. Cloudflare Email Routing forwards `hello@pairpoll.com` to the owner.
 
