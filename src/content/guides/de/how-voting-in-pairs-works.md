@@ -1,9 +1,9 @@
 ---
-seoTitle: "Paarweiser Vergleich: So funktioniert er | Pairpoll"
+seoTitle: "Abstimmung per Paarvergleich: So funktioniert sie | Pairpoll"
 description: "Was ein paarweiser Vergleich ist, wie Pairpoll aus Entscheidungen zwischen zwei Optionen Top-Listen und ein Gesamtranking macht und wann sich das eignet."
 title: "Paarvergleich: So funktioniert die Abstimmung"
 blurb: "Wie aus Entscheidungen zwischen zwei Optionen Top-Listen und ein Gesamtranking werden."
-published: 2026-11-19
+published: 2026-12-21
 order: 1
 picture: "pairwise"
 ---

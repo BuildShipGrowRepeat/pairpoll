@@ -3,7 +3,7 @@ seoTitle: "Präferenztest oder A/B-Test: Was passt wann? | Pairpoll"
 description: "Ein Präferenztest fragt, welche Version Menschen gefällt. Ein A/B-Test misst ihr Verhalten mit echtem Traffic. Wann du welchen nimmst und wie du beide verbindest."
 title: "Präferenztest oder A/B-Test"
 blurb: "Was jeder Test misst, wann welcher passt und wie du sie nacheinander einsetzt."
-published: 2026-11-19
+published: 2026-12-21
 order: 4
 picture: "preference-ab"
 ---

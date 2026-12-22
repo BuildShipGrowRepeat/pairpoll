@@ -3,7 +3,7 @@ seoTitle: "Test preferencji a test A/B: różnice i zastosowanie | Pairpoll"
 description: "W teście preferencji ludzie mówią, którą wersję wolą. Test A/B mierzy, co robią w rzeczywistych warunkach. Sprawdź, kiedy stosować każdy z nich i jak je połączyć."
 title: "Test preferencji a test A/B"
 blurb: "Co mierzy każdy z testów, kiedy użyć którego i jak przeprowadzić jeden po drugim."
-published: 2026-11-19
+published: 2026-12-21
 order: 4
 picture: "preference-ab"
 ---

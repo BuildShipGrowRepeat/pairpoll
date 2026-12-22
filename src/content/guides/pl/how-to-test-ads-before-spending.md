@@ -3,7 +3,7 @@ seoTitle: "Pretest reklamy: jak testować przed wydaniem budżetu | Pairpoll"
 description: "Pretest reklamy w sześciu krokach: przygotuj porównywalne wersje, zapytaj odpowiednie osoby, uczciwie odczytaj wynik i zapłać za emisję tylko najmocniejszych."
 title: "Jak testować reklamy przed wydaniem budżetu"
 blurb: "Skróć długą listę wersji reklamy, zanim zapłacisz za emisję którejkolwiek."
-published: 2026-11-19
+published: 2026-12-21
 order: 3
 picture: "ads"
 ---

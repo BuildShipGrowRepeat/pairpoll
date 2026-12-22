@@ -45,7 +45,7 @@ Now count the wins:
 
 C beat every other option, so it comes first. With a group, each person fills in their own grid, and you add up everyone's wins.
 
-## How many comparisons it takes
+## The formula: how many comparisons it takes
 
 Every option meets every other option once, so a list of n options has n × (n − 1) ÷ 2 pairs:
 

@@ -3,7 +3,7 @@ seoTitle: "Ilu głosujących potrzeba w ankiecie? | Pairpoll"
 description: "Ile osób zapytać, gdy porównujesz obrazy lub filmy: co mówi kilka głosów, kiedy różnica jest za mała i dlaczego najważniejsze jest, kto głosuje."
 title: "Ilu głosujących potrzebujesz?"
 blurb: "Co mówi kilka głosów i kiedy różnica jest za mała, żeby wskazać najlepszą opcję."
-published: 2026-11-19
+published: 2026-12-21
 order: 2
 picture: "voters"
 ---

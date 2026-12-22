@@ -1,5 +1,5 @@
 ---
-seoTitle: "Foto-Abstimmung: kostenlos das beste Bild finden | Pairpoll"
+seoTitle: "Foto-Voting: kostenlos das beste Bild finden | Pairpoll"
 description: "Kostenlose Foto-Abstimmung im Browser: 2 bis 16 Fotos hochladen, einen Link schicken und Freunde oder Kunden immer das bessere von zwei wählen lassen."
 title: "Lass andere das beste Foto auswählen"
 name: "Fotos"

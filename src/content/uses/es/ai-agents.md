@@ -42,10 +42,10 @@ Lo mismo se puede hacer con la herramienta de línea de comandos y la API REST, 
 
 ## Límites
 
-- Las apps de chat no pueden pasar a un conector los archivos que adjuntas. En su lugar, el asistente te da un enlace y subes las imágenes o los videos desde el navegador. La herramienta de línea de comandos y la API suben los archivos directamente.
+- El conector de Pairpoll no admite archivos adjuntos en un chat. En su lugar, el asistente te da un enlace y subes las imágenes o los videos desde el navegador. La herramienta de línea de comandos y la API suben los archivos directamente.
 - Pairpoll no descarga archivos desde direcciones web.
 - Pairpoll no busca votantes. Tú compartes el enlace con tu público, tus clientes o tu equipo.
-- Cada encuesta admite de 2 a 16 imágenes o de 2 a 16 videos, y hasta 200 votantes.
+- Cada encuesta admite de 2 a 16 imágenes o de 2 a 16 videos, y hasta 200 votantes. El límite predeterminado es de 50; súbelo antes de iniciar la encuesta.
 
 ## Pairpoll y los servidores MCP con panel
 

@@ -3,7 +3,7 @@ seoTitle: "Metoda porównywania parami z przykładem | Pairpoll"
 description: "Metoda porównywania parami krok po kroku: porównaj wszystkie pary opcji, policz wygrane i zobacz, jak szybko rośnie liczba par, gdy lista się wydłuża."
 title: "Metoda porównywania parami"
 blurb: "Ranking z porównania wszystkich par: jak zrobić go ręcznie i kiedy trwa to za długo."
-published: 2026-11-19
+published: 2026-12-21
 order: 6
 picture: "paired-method"
 ---

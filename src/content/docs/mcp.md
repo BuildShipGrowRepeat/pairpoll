@@ -20,7 +20,7 @@ Add `https://pairpoll.com/mcp` as a custom connector or remote MCP server. Choos
 
 The app can create and manage polls and read results in your Pairpoll account. Disconnect it at **Pairpoll → API keys → Connected apps**.
 
-Chat apps cannot pass attached images or videos to connectors. When a tool returns an upload link, open it and add the files in your browser. Pairpoll does not fetch files from URLs.
+Pairpoll's connector does not accept files attached in a chat. When a tool returns an upload link, open it and add the files in your browser. Pairpoll does not fetch files from URLs.
 
 ## Claude Code
 
@@ -79,7 +79,7 @@ The tool descriptions include each input and lifecycle rule. Results are also re
 
 ## File uploads
 
-The server does not fetch files from URLs. Use `get_upload_link` and add the local files in your browser. Claude and ChatGPT chat apps cannot pass their attachments to Pairpoll.
+The server does not fetch files from URLs. Use `get_upload_link` and add the local files in your browser. Pairpoll's connector does not accept files attached in a chat.
 
 For what an assistant can do with Pairpoll, in plain words, see [Let your AI assistant run the poll](/for/ai-agents).
 

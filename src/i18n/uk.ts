@@ -75,7 +75,7 @@ export const uk = {
   homeVideosCanPlayOnce: "Одноразове відтворення відео",
   homeTurnThisOnAndEachVideoPlays: "Якщо ввімкнути це налаштування, вибрати можна буде лише після того, як обидва відео в парі відтворяться до кінця.",
   homeUpTo200Voters: "До 200 учасників",
-  homeThatIsTheLimitForOnePoll: "Це межа для одного опитування. З одного браузера можна проголосувати один раз.",
+  homeThatIsTheLimitForOnePoll: "Це межа для одного опитування. Стандартний ліміт — 50; збільште його до запуску опитування. З одного браузера можна проголосувати один раз.",
   homeYourAIAgentCanRunThePoll: "Опитування може провести ваш ШІ-агент",
   homeAskYourAssistantToSetUpA: "Попросіть ШІ-асистента створити опитування, надіслати вам посилання й прочитати результати.",
   // Screen reader label.
@@ -644,7 +644,7 @@ export const uk = {
 
   // base
   baseAFreePollForImagesAndVideos: "Безкоштовне опитування, у якому зображення або відео порівнюють у парах.",
-  baseThePairpollLogoTwoCardsTheFront: "Логотип Pairpoll: дві картки, передня позначена жовтою крапкою.",
+  baseThePairpollLogoTwoCardsTheFront: "Логотип Pairpoll і напис англійською «Images and videos, ranked head to head» поруч із двома картинками: нічне місто й ракета, вибрана жовтою галочкою.",
   baseSkipToContent: "Перейти до вмісту",
   aboutOrigin: "Це особистий проєкт Vladimir Terekhov, створений в {company}. Він виріс із невеликого інструмента, який допоміг кільком людям вибрати найкраще з дев’яти рекламних відео.",
   aboutFreeAndPrivacy: "Pairpoll безкоштовний, а його {github}. Опитування, файли й голоси видаляються через 30 днів після створення опитування. Які дані зберігаються, описано в {privacy}.",

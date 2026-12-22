@@ -18,6 +18,7 @@ Pairpoll is a free, open-source poll for images and videos, ranked head to head.
 - A poll holds 2 to 16 images or 2 to 16 videos. One kind per poll.
 - Voters open one link, type a name and pick the better of two until their top 1, 3 or 5 is settled. Voters need no account.
 - The creator gets each voter's top list and an overall ranking.
+- The site and voter pages are in English, Spanish, German, Russian, Polish and Ukrainian; voter pages follow the browser's language, and the creator's question is not translated.
 - It's free. Polls, files and votes are deleted 30 days after the poll is created.
 
 Pairpoll does not find voters. The person shares the link with their own audience, team or friends. It has no text-only options, no voter comments and no live A/B testing on real traffic.

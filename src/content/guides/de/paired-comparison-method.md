@@ -1,9 +1,9 @@
 ---
-seoTitle: "Methode des Paarvergleichs mit Beispiel | Pairpoll"
+seoTitle: "Paarweiser Vergleich: Methode mit Beispiel und Tabelle | Pairpoll"
 description: "Der Paarvergleich Schritt für Schritt: jede Option mit jeder anderen vergleichen, Siege zählen und sehen, wie schnell die Zahl der Paare mit der Liste wächst."
 title: "Die Methode des Paarvergleichs"
 blurb: "Optionen ranken, indem du alle Paare vergleichst: wie das von Hand geht und wann es zu lang wird."
-published: 2026-11-19
+published: 2026-12-21
 order: 6
 picture: "paired-method"
 ---

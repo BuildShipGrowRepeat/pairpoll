@@ -3,7 +3,7 @@ seoTitle: "Pretest publicitario: probar anuncios sin gastar | Pairpoll"
 description: "Pretest publicitario en seis pasos: haz versiones comparables, pregunta a las personas adecuadas, lee bien el resultado y paga solo por las mejores."
 title: "Cómo probar anuncios antes de invertir"
 blurb: "Reduce una lista larga de anuncios antes de pagar por publicar alguno."
-published: 2026-11-19
+published: 2026-12-21
 order: 3
 picture: "ads"
 ---

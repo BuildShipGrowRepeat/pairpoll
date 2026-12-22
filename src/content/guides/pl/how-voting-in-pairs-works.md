@@ -3,7 +3,7 @@ seoTitle: "Porównywanie parami: jak to działa | Pairpoll"
 description: "Na czym polega porównywanie parami, jak Pairpoll zamienia wybory między dwiema opcjami w listy najlepszych i ranking ogólny oraz kiedy warto z tego korzystać."
 title: "Porównywanie parami: jak to działa"
 blurb: "Jak z wyborów między dwiema opcjami powstają listy najlepszych i ranking ogólny."
-published: 2026-11-19
+published: 2026-12-21
 order: 1
 picture: "pairwise"
 ---

@@ -3,7 +3,7 @@ seoTitle: "Werbung testen vor dem Schalten: Pretest-Anleitung | Pairpoll"
 description: "Werbemittel-Pretest in sechs Schritten: vergleichbare Versionen erstellen, die richtigen Leute fragen, ehrlich auswerten und nur die stärksten Anzeigen schalten."
 title: "Anzeigen testen, bevor du Geld ausgibst"
 blurb: "Kürze eine lange Liste von Anzeigen, bevor du für eine davon bezahlst."
-published: 2026-11-19
+published: 2026-12-21
 order: 3
 picture: "ads"
 ---

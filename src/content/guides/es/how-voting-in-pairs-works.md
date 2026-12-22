@@ -3,7 +3,7 @@ seoTitle: "Comparación por pares: cómo funciona la votación | Pairpoll"
 description: "Qué es la comparación por pares, cómo Pairpoll convierte elecciones entre dos opciones en el top de cada votante y un ranking general, y cuándo usarla."
 title: "Comparación por pares: cómo funciona la votación"
 blurb: "Cómo las elecciones entre dos opciones forman el top de cada votante y un ranking general."
-published: 2026-11-19
+published: 2026-12-21
 order: 1
 picture: "pairwise"
 ---

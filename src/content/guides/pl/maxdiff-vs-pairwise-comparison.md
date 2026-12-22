@@ -3,7 +3,7 @@ seoTitle: "MaxDiff, pytanie rankingowe czy porównywanie parami? | Pairpoll"
 description: "MaxDiff, pytanie rankingowe i porównywanie parami: jak działa każda metoda, ile wysiłku wymaga od badanych i co wybrać do tekstu, a co do obrazów."
 title: "MaxDiff, pytanie rankingowe czy porównywanie parami"
 blurb: "Trzy sposoby na ustalenie kolejności opcji i podpowiedź, który sprawdzi się u ciebie."
-published: 2026-11-19
+published: 2026-12-21
 order: 7
 picture: "maxdiff"
 ---

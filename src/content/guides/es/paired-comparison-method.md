@@ -3,7 +3,7 @@ seoTitle: "Método de comparación por pares, con ejemplo | Pairpoll"
 description: "El método de comparación por pares paso a paso: compara todos los pares, cuenta las victorias y mira cuánto aumenta el número de pares al alargar la lista."
 title: "El método de comparación por pares"
 blurb: "Ordena opciones comparando todos los pares: cómo hacerlo a mano y cuándo se hace demasiado largo."
-published: 2026-11-19
+published: 2026-12-21
 order: 6
 picture: "paired-method"
 ---

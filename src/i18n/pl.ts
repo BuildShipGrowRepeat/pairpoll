@@ -75,7 +75,7 @@ export const pl = {
   homeVideosCanPlayOnce: "Filmy mogą odtwarzać się raz",
   homeTurnThisOnAndEachVideoPlays: "Włącz to ustawienie, a każdy film odtworzy się do końca, zanim głosujący będzie mógł wybrać.",
   homeUpTo200Voters: "Do 200 głosujących",
-  homeThatIsTheLimitForOnePoll: "To limit jednej ankiety. Z jednej przeglądarki można zagłosować raz.",
+  homeThatIsTheLimitForOnePoll: "To limit jednej ankiety. Domyślnie jest to 50; zwiększ limit przed uruchomieniem ankiety. Z jednej przeglądarki można zagłosować raz.",
   homeYourAIAgentCanRunThePoll: "Agent AI może poprowadzić ankietę",
   homeAskYourAssistantToSetUpA: "Poproś asystenta AI, żeby przygotował ankietę, podał ci link i odczytał wyniki.",
   // Screen reader label.
@@ -644,7 +644,7 @@ export const pl = {
 
   // base
   baseAFreePollForImagesAndVideos: "Darmowa ankieta z obrazami lub filmami. Ranking powstaje z porównań w parach.",
-  baseThePairpollLogoTwoCardsTheFront: "Logo Pairpoll: dwie karty, przednia oznaczona żółtą kropką.",
+  baseThePairpollLogoTwoCardsTheFront: "Logo Pairpoll i angielski napis „Images and videos, ranked head to head” obok dwóch obrazów: miasta nocą i rakiety, wybranej żółtym znacznikiem.",
   baseSkipToContent: "Przejdź do treści",
   aboutOrigin: "To osobisty projekt, który Vladimir Terekhov tworzy w {company}. Wyrósł z małego narzędzia, dzięki któremu kilka osób mogło wybrać najlepszą z dziewięciu reklam wideo.",
   aboutFreeAndPrivacy: "Z Pairpoll korzystasz za darmo, a {github}. Ankiety, pliki i głosy są usuwane 30 dni po utworzeniu ankiety. Jakie dane są przechowywane, wyjaśnia {privacy}.",

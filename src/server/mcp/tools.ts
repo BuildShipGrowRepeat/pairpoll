@@ -59,7 +59,7 @@ export function createPairpollMcpServer(db: D1Database, ownerId: string, request
     ...oauthTool,
     title: "Get the browser upload link",
     annotations: { readOnlyHint: true, destructiveHint: false },
-    description: "Return the browser page for adding local files to a draft poll. Use this because MCP chat clients cannot pass attached images or videos to Pairpoll, and Pairpoll does not fetch remote URLs.",
+    description: "Return the browser page for adding local files to a draft poll. Use this because Pairpoll's connector does not accept files attached in a chat, and Pairpoll does not fetch remote URLs.",
     inputSchema: z.object({ pollId }),
   }, ({ pollId: id }) => run(async () => {
     await draftPollRow(db, ownerId, id);

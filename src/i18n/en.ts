@@ -74,7 +74,7 @@ export const en = {
   homeVideosCanPlayOnce: "Videos can play once",
   homeTurnThisOnAndEachVideoPlays: "Turn this on and each video plays to the end before a voter can pick.",
   homeUpTo200Voters: "Up to 200 voters",
-  homeThatIsTheLimitForOnePoll: "That is the limit for one poll. Each browser votes once.",
+  homeThatIsTheLimitForOnePoll: "That is the limit for one poll. The default is 50; raise it before you open the poll. Each browser votes once.",
   homeYourAIAgentCanRunThePoll: "Your AI agent can run the poll",
   homeAskYourAssistantToSetUpA: "Ask your assistant to set up a poll, send you the link and read the results.",
   // Screen reader label.
@@ -643,7 +643,7 @@ export const en = {
 
   // base
   baseAFreePollForImagesAndVideos: "A free poll for images and videos, ranked head to head.",
-  baseThePairpollLogoTwoCardsTheFront: "The Pairpoll logo: two cards, the front one marked with a yellow dot.",
+  baseThePairpollLogoTwoCardsTheFront: "The Pairpoll logo and the words “Images and videos, ranked head to head” beside two pictures, a city at night and a rocket. The rocket is picked with a yellow check mark.",
   baseSkipToContent: "Skip to content",
   aboutOrigin: "It's a personal project by Vladimir Terekhov, built at {company}. It grew out of a small tool he made so a few people could choose the best of nine ad videos.",
   aboutFreeAndPrivacy: "Pairpoll is free to use and its {github}. Polls, files and votes are deleted 30 days after a poll is created. Read what is stored in the {privacy}.",

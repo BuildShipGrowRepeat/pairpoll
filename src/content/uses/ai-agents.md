@@ -42,10 +42,10 @@ The same things work through the command line tool and the REST API, which can a
 
 ## Limits
 
-- Chat apps can't pass your attached files to a connector. The assistant gives you an upload link instead, and you add the images or videos in your browser. The command line tool and the API upload files directly.
+- Pairpoll's connector doesn't accept files attached in a chat. The assistant gives you an upload link instead, and you add the images or videos in your browser. The command line tool and the API upload files directly.
 - Pairpoll doesn't fetch files from web addresses.
 - Pairpoll doesn't find voters. You share the link with your own audience, customers or team.
-- A poll holds 2 to 16 images or 2 to 16 videos, and up to 200 voters.
+- A poll holds 2 to 16 images or 2 to 16 videos, and up to 200 voters. The default is 50 voters; raise it before you open the poll.
 
 ## Pairpoll and panel MCP servers
 

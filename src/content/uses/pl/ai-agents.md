@@ -42,10 +42,10 @@ To samo zrobisz w narzędziu wiersza poleceń i przez REST API. Oba pozwalają t
 
 ## Ograniczenia
 
-- Aplikacje do czatu nie mogą przekazać konektorowi załączonych plików. Asystent poda ci link do przesyłania, a obrazy lub filmy dodasz w przeglądarce. Narzędzie wiersza poleceń i API przesyłają pliki bezpośrednio.
+- Konektor Pairpoll nie przyjmuje plików załączonych na czacie. Asystent poda ci link do przesyłania, a obrazy lub filmy dodasz w przeglądarce. Narzędzie wiersza poleceń i API przesyłają pliki bezpośrednio.
 - Pairpoll nie pobiera plików z adresów internetowych.
 - Pairpoll nie szuka głosujących. Link udostępniasz swoim odbiorcom, klientom lub zespołowi.
-- Ankieta mieści od 2 do 16 obrazów albo od 2 do 16 filmów i do 200 głosujących.
+- Ankieta mieści od 2 do 16 obrazów albo od 2 do 16 filmów i do 200 głosujących. Domyślny limit to 50; zwiększ go przed uruchomieniem ankiety.
 
 ## Pairpoll a serwery MCP z panelem respondentów
 

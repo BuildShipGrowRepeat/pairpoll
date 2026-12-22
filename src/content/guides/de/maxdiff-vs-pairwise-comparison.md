@@ -3,7 +3,7 @@ seoTitle: "MaxDiff, Ranking oder Paarvergleich? | Pairpoll"
 description: "MaxDiff, Rangfolgefrage und Paarvergleich im Überblick: wie jede Methode funktioniert, wie viel Mühe sie macht und welche zu Texten, Bildern oder Videos passt."
 title: "MaxDiff, Rangfolgefragen und Paarvergleich"
 blurb: "Drei Wege, eine Liste ordnen zu lassen, und welcher zu deinen Optionen passt."
-published: 2026-11-19
+published: 2026-12-21
 order: 7
 picture: "maxdiff"
 ---

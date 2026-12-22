@@ -3,7 +3,7 @@ seoTitle: "MaxDiff, ranking o comparación por pares | Pairpoll"
 description: "MaxDiff, preguntas de ranking y comparación por pares: cómo funciona cada método, cuánto esfuerzo pide a quien responde y cuál usar con texto o imágenes."
 title: "MaxDiff, preguntas de ranking o comparación por pares"
 blurb: "Tres formas de pedir a la gente que ordene una lista, y cuál encaja con tus opciones."
-published: 2026-11-19
+published: 2026-12-21
 order: 7
 picture: "maxdiff"
 ---

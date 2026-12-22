@@ -75,7 +75,7 @@ export const de = {
   homeVideosCanPlayOnce: "Videos nur einmal abspielen",
   homeTurnThisOnAndEachVideoPlays: "Schalte das ein, und jedes Video läuft bis zum Ende, bevor gewählt werden kann.",
   homeUpTo200Voters: "Bis zu 200 Teilnehmende",
-  homeThatIsTheLimitForOnePoll: "Das ist die Obergrenze für eine Umfrage. Jeder Browser kann einmal abstimmen.",
+  homeThatIsTheLimitForOnePoll: "Das ist die Obergrenze für eine Umfrage. Voreingestellt sind 50; erhöhe die Zahl, bevor du die Umfrage startest. Jeder Browser kann einmal abstimmen.",
   homeYourAIAgentCanRunThePoll: "Dein KI-Agent kann die Umfrage übernehmen",
   homeAskYourAssistantToSetUpA: "Bitte deinen KI-Assistenten, eine Umfrage anzulegen, dir den Link zu schicken und die Ergebnisse auszulesen.",
   // Screen reader label.
@@ -644,7 +644,7 @@ export const de = {
 
   // base
   baseAFreePollForImagesAndVideos: "Eine kostenlose Umfrage für Bilder oder Videos im direkten Vergleich.",
-  baseThePairpollLogoTwoCardsTheFront: "Das Logo von Pairpoll: zwei Karten, auf der vorderen ein gelber Punkt.",
+  baseThePairpollLogoTwoCardsTheFront: "Das Logo von Pairpoll und der englische Text „Images and videos, ranked head to head“ neben zwei Bildern: eine Stadt bei Nacht und eine Rakete, die mit einem gelben Häkchen gewählt ist.",
   baseSkipToContent: "Zum Inhalt springen",
   aboutOrigin: "Pairpoll ist ein persönliches Projekt von Vladimir Terekhov, entwickelt bei {company}. Entstanden ist es aus einem kleinen Tool, mit dem ein paar Leute das beste von neun Werbevideos wählen konnten.",
   aboutFreeAndPrivacy: "Pairpoll ist kostenlos, und der {github}. Umfragen, Dateien und Stimmen werden 30 Tage nach dem Erstellen der Umfrage gelöscht. Was gespeichert wird, steht in den {privacy}.",

@@ -3,7 +3,7 @@ seoTitle: "Test de preferencia o test A/B: cuál usar | Pairpoll"
 description: "Un test de preferencia pregunta qué versión gusta más. Un test A/B mide lo que la gente hace con tráfico real. Cuándo usar cada uno y cómo combinarlos."
 title: "Test de preferencia o test A/B"
 blurb: "Qué mide cada test, cuándo usar uno u otro y cómo hacerlos uno después del otro."
-published: 2026-11-19
+published: 2026-12-21
 order: 4
 picture: "preference-ab"
 ---

@@ -3,7 +3,7 @@ seoTitle: "¿Cuántos votantes necesita una encuesta? | Pairpoll"
 description: "A cuántas personas preguntar para comparar imágenes o videos: qué te dicen unos pocos votos, cuándo la diferencia es muy pequeña y por qué importa quién vota."
 title: "¿Cuántos votantes necesitas?"
 blurb: "Qué pueden decirte unos pocos votos y cuándo la diferencia es demasiado pequeña."
-published: 2026-11-19
+published: 2026-12-21
 order: 2
 picture: "voters"
 ---

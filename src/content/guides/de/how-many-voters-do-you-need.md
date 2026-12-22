@@ -3,7 +3,7 @@ seoTitle: "Wie viele Teilnehmende braucht eine Umfrage? | Pairpoll"
 description: "Wie viele Menschen du fragen solltest, wenn du Bilder oder Videos vergleichst: was wenige Stimmen verraten, wann ein Ergebnis zu knapp ist und warum zählt, wer abstimmt."
 title: "Wie viele Teilnehmende brauchst du?"
 blurb: "Was dir wenige Stimmen sagen können und wann ein Ergebnis zu knapp ist."
-published: 2026-11-19
+published: 2026-12-21
 order: 2
 picture: "voters"
 ---

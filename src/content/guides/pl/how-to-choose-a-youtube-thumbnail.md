@@ -3,7 +3,7 @@ seoTitle: "Miniatura na YouTube: jak wybrać najlepszą | Pairpoll"
 description: "Jak wybrać miniaturę na YouTube krok po kroku: wersje różniące się jedną rzeczą, sprawdzenie na telefonie, głosowanie widzów i test najlepszych w YouTube."
 title: "Jak wybrać miniaturę na YouTube"
 blurb: "Przygotuj kilka wersji, zawęź wybór z widzami, a najlepsze przetestuj w YouTube."
-published: 2026-11-19
+published: 2026-12-21
 order: 5
 picture: "thumbnails"
 ---
